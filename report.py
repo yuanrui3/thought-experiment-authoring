@@ -157,45 +157,99 @@ def strip_svg(p):
 # ------------------------------------------------------------------ small markdown renderer (for METHODS.md)
 
 def md_inline(s):
+    """Inline markdown: `code`, **bold**, *italic*, [text](url). Code spans are protected from the other rules."""
+    codes = []
+
+    def keep(m):
+        codes.append(m.group(1))
+        return "\x00%d\x00" % (len(codes) - 1)
+    s = re.sub(r"`([^`]+)`", keep, s)
     s = esc(s)
-    s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
     s = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", s)
+    s = re.sub(r"(?<![\w*])\*(?=\S)([^*]+?)(?<=\S)\*(?![\w*])", r"<em>\1</em>", s)
     s = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", r'<a href="\2">\1</a>', s)
     s = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", r"\1 (<code>\2</code>)", s)
-    return s
+    return re.sub("\x00(\\d+)\x00", lambda m: "<code>%s</code>" % esc(codes[int(m.group(1))]), s)
 
 
 def md_to_html(text):
-    out, para, lst = [], [], None
+    """Block markdown for METHODS.md: headings, paragraphs, and nested lists.
 
-    def flush():
-        nonlocal para, lst
+    A list item's number is kept (<ol start=N>), sub-lists nest inside their parent item by indentation, an indented
+    paragraph after a blank line stays inside the item it is indented under, and unindented text after a blank line
+    ends every open list."""
+    root, stack, para = [], [], []
+    blank = False
+
+    def flush_para():
         if para:
-            out.append("<p>%s</p>" % md_inline(" ".join(para))); para = []
-        if lst:
-            out.append("<%s>%s</%s>" % (lst[0], "".join("<li>%s</li>" % md_inline(i) for i in lst[1]), lst[0])); lst = None
+            root.append(("p", " ".join(para)))
+            para.clear()
 
     for line in text.splitlines():
+        if not line.strip():
+            blank = True
+            continue
         m = re.match(r"^(#{1,4})\s+(.*)$", line)
         if m:
-            flush(); lvl = min(len(m.group(1)) + 1, 5)
-            out.append("<h%d>%s</h%d>" % (lvl, md_inline(m.group(2)), lvl)); continue
-        m = re.match(r"^\s*(?:[-*]|\d+\.)\s+(.*)$", line)
+            flush_para()
+            stack.clear()
+            root.append(("h", min(len(m.group(1)) + 1, 5), m.group(2)))
+            blank = False
+            continue
+        ind = len(line) - len(line.lstrip(" "))
+        m = re.match(r"^\s*(?:([-*])|(\d+)\.)\s+(.*)$", line)
         if m:
-            kind = "ol" if re.match(r"^\s*\d+\.", line) else "ul"
-            if para:
-                out.append("<p>%s</p>" % md_inline(" ".join(para))); para = []
-            if lst and lst[0] != kind:
-                flush()
-            if not lst:
-                lst = (kind, [])
-            lst[1].append(m.group(1)); continue
-        if not line.strip():
-            flush(); continue
-        if lst and line.startswith("  "):
-            lst[1][-1] += " " + line.strip(); continue
-        para.append(line.strip())
-    flush()
+            flush_para()
+            kind = "ol" if m.group(2) else "ul"
+            while stack and stack[-1]["indent"] > ind:
+                stack.pop()
+            if stack and stack[-1]["indent"] == ind and stack[-1]["kind"] == kind:
+                stack[-1]["items"].append([("t", m.group(3))])
+            else:
+                if stack and stack[-1]["indent"] == ind:
+                    stack.pop()
+                node = {"kind": kind, "start": int(m.group(2)) if m.group(2) else 1, "indent": ind, "items": [[("t", m.group(3))]]}
+                (stack[-1]["items"][-1] if stack else root).append(("list", node))
+                stack.append(node)
+        elif stack and not blank:
+            blocks = stack[-1]["items"][-1]
+            if blocks[-1][0] in ("t", "p"):
+                blocks[-1] = (blocks[-1][0], blocks[-1][1] + " " + line.strip())
+            else:
+                blocks.append(("p", line.strip()))
+        elif stack:
+            while stack and stack[-1]["indent"] >= ind:
+                stack.pop()
+            if stack:
+                stack[-1]["items"][-1].append(("p", line.strip()))
+            else:
+                para.append(line.strip())
+        else:
+            if blank:
+                flush_para()
+            para.append(line.strip())
+        blank = False
+    flush_para()
+
+    def render_list(node):
+        attr = ' start="%d"' % node["start"] if node["kind"] == "ol" and node["start"] != 1 else ""
+        items = []
+        for blocks in node["items"]:
+            parts = []
+            for b in blocks:
+                parts.append(md_inline(b[1]) if b[0] == "t" else "<p>%s</p>" % md_inline(b[1]) if b[0] == "p" else render_list(b[1]))
+            items.append("<li>%s</li>" % "".join(parts))
+        return "<%s%s>%s</%s>" % (node["kind"], attr, "".join(items), node["kind"])
+
+    out = []
+    for b in root:
+        if b[0] == "h":
+            out.append("<h%d>%s</h%d>" % (b[1], md_inline(b[2]), b[1]))
+        elif b[0] == "p":
+            out.append("<p>%s</p>" % md_inline(b[1]))
+        else:
+            out.append(render_list(b[1]))
     return "\n".join(out)
 
 
@@ -481,6 +535,8 @@ def build(R, root):
     S = []
     # ---- header
     S.append('<header class="top"><p class="eyebrow">Pilot results · %s</p><h1>Thought-experiment authoring</h1>' % esc(comm.get("date", R["release"])))
+    if comm.get("standard_panel_note"):
+        S.append('<div class="update">%s</div>' % "".join("<p>%s</p>" % md_inline(x) for x in comm["standard_panel_note"]))
     S.append('<p class="lede">Can a language model design a philosophical thought experiment that works? Each author model was given one factor, wrote a pair of short scenarios that differ only in that factor, and predicted how readers would judge them. A panel then rated the scenarios, each judge seeing one version only.</p>')
     S.append('<div class="caveat"><strong>What this pilot measures: whether a model can predict how a panel of Claude models will judge its thought experiment. It does not yet show that the pairs work on people.</strong> No human has judged them; a human run is the next step. Until then, read this as a test of the pipeline. Every judge and every author here is a Claude model, so the panel shares the authors\' blind spots. %s%s</div></header>' % (
         md_inline(comm.get("caveat", "Published work finds that language-model panels exaggerate effect sizes and often find effects where people show none.")),
@@ -730,6 +786,8 @@ a:focus-visible, .row:focus-visible, summary:focus-visible { outline: 2px solid 
 code { font-family: var(--mono); font-size: 0.9em; background: var(--band); padding: 1px 5px; border-radius: 4px; }
 .caveat { border: 1px solid var(--base); border-left: 4px solid var(--warn); background: var(--surface); padding: 14px 16px; border-radius: 6px; max-width: 80ch; color: var(--ink-2); }
 .caveat strong { color: var(--ink); }
+.update { border: 1px solid var(--base); border-left: 4px solid var(--series-a); background: var(--surface); padding: 12px 16px; border-radius: 6px; max-width: 80ch; color: var(--ink-2); }
+.update strong { color: var(--ink); } .update p { margin: 0; } .update p + p { margin-top: 6px; }
 .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
 .tile { background: var(--surface); border: 1px solid var(--hair); border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .tl { font-size: 13px; color: var(--ink-2); } .tn { font-size: 12px; color: var(--muted); }
@@ -800,6 +858,7 @@ details ul { margin: 6px 0 10px; padding-left: 20px; } details p { margin-top: 8
 .methods { background: var(--surface); border: 1px solid var(--hair); border-radius: 10px; padding: 24px; gap: 10px; }
 .methods h2 { font-size: 22px; } .methods h3 { font-size: 16px; margin-top: 10px; } .methods p, .methods li { max-width: 78ch; color: var(--ink-2); font-size: 14.5px; }
 .methods ul, .methods ol { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 5px; }
+.methods li > ul, .methods li > ol { margin-top: 5px; } .methods li > p { margin: 6px 0 0; }
 .files { margin: 0; padding-left: 20px; color: var(--ink-2); display: flex; flex-direction: column; gap: 4px; max-width: 80ch; }
 @media (prefers-reduced-motion: no-preference) { .forest .hit { transition: opacity .12s; } }
 </style>

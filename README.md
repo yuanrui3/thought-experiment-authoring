@@ -16,7 +16,7 @@ This release is a pilot of the pipeline. All authors and judges are Claude model
 
 | File | What it is |
 |---|---|
-| `results.html` | Results page (open in a browser). |
+| `results.html` | Results page (open in a browser). It shows the pilot's original panel; a banner at the top gives the current two-panel headline, and the methods note at the bottom is current. |
 | `METHODS.md` | One-page methods note: judgment calls, limitations, next steps. |
 | `docs/prior-art.md` | Prior-art check and verdict. |
 | `docs/control-references.md` | Check of the classic controls' references against their source papers. |

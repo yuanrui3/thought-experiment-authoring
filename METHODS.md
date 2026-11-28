@@ -63,7 +63,7 @@
       - Round 2 has one panel and stays as published. The pilot now meets the standard (item 22).
       - Bringing the pilot up to the standard takes two new 80-judge persona panels (20 ratings per model and version pooled). *(Corrected 28 November: this line first said 40-judge panels, which would give only 10 ratings.)* Done on 28 November; see item 22.
 22. **On 28 November the pilot was judged again under the two-panel standard.** Two new panels of 80 persona judges each (runs `pilot-std` and `pilot-std-p2`) gave 20 ratings per model and version, pooled. The design and the headline decision were committed before any judge ran.
-    - **New headline (pooled; decided in advance):** Fable 83.9, Opus 80.6, Sonnet 73.2, Haiku 56.8. The published order was Sonnet, Fable, Opus, Haiku. `results.html` stays as the record of the original publication.
+    - **New headline (pooled; decided in advance):** Fable 83.9, Opus 80.6, Sonnet 73.2, Haiku 56.8. The published order was Sonnet, Fable, Opus, Haiku. `results.html` stays as the record of the original publication. *(Changed by item 25: the page was rebuilt with a banner giving this headline.)*
     - **What moved:** three doing-vs-allowing pairs and Fable's norm pair. Sonnet's doing-vs-allowing gap (+0.45 pooled, consistent across all four models) falls under the 0.5 bar. Opus's (+0.57) and Fable's norm pair (+0.68) clear it. Each pair is worth up to 8 composite points, so Opus's 7-point lead over Sonnet is one verdict on gaps 0.12 apart.
     - **The panels agree on effects** (correlation 0.993, noise ratio 0.84) but not on verdicts. Panel 2 moved Fable and Opus up 8 points each against panel 1, and the pooled scores side with panel 2 for every author.
     - **Only Haiku's last place is solid.** Fable is first in 89% of judge-level resamples, but that resampling undercounts reruns: it expected 1.1 changed scores, and the rerun changed 2. Round 2c showed the same pattern (1.0 expected, 3 changed), but round 2b went the other way (1.6 expected, 1 changed). Over all three reruns, 3.7 were expected and 6 happened, which on its own proves little. *(Corrected 28 November: this first cited only rounds 2c and the pilot.)* A simulation shows why. Resampling measures one draw of noise around the observed panel, while a rerun differs from it by two, so near the bar the estimate is low by a factor of up to 2. The metric is unchanged; this is a candidate fix. *(Both were later tested. The rerun count was fixed (item 23). The share stays, and in the simulation it was mildly optimistic for Fable: 86% against a true 81% (item 24).)*
@@ -88,6 +88,11 @@
     - **The summary score's "Opus first in 96%" passes** as the chance that a replication with new pairs and new judges puts Opus first, so it stays with that meaning. In the simulation it ran slightly high (0.85 against 0.82). With the same pairs judged again, Opus is first in all draws.
     - **Caveats:** the new-pairs population is only the 3 observed pairs per author and factor; both tests ran at single-panel size; six real rerun events can't separate the estimators.
     - Details: `reports/First- and last-place shares.md`.
+25. **On 28 November, at your request, the results page was fixed and rebuilt.**
+    - **The bug:** the renderer for this note (`report.py`) restarted the numbering at every item that has sub-points, so items 16 onward all showed as "1.". It also flattened nested points and printed italics as raw asterisks. It now keeps the numbers, nests sub-points under their item, and renders italics.
+    - **The page:** `results.html` now embeds the current methods note; it previously stopped at item 15. A banner at the top gives the pilot's two-panel headline and says that the tables and commentary below describe the original panel.
+    - **What didn't change:** no score on the page. `out/results.json` changed only in float rounding.
+    - This reverses item 22's plan to leave the page untouched. The original page stays in git history.
 
 ## What the checks showed
 
