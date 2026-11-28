@@ -65,7 +65,7 @@ The committed analysis resampled judges within each panel (300 × 400 draws) to 
 | Panel 1 alone (10 ratings) | 1.1 | Fable 4.1, Opus 3.6, Sonnet 3.7, Haiku 1.0 | Fable 70%, Sonnet 16%, Opus 14% | Haiku 100% |
 | Pooled (20 ratings) | 0.6 | Fable 2.9, Opus 3.2, Sonnet 3.4, Haiku 0.6 | Fable 89%, Opus 8%, Sonnet 3% | Haiku 100% |
 
-**The real rerun changed 2 authored scores where panel 1's resampling expected 1.1.** That is the second time: round 2c's rerun changed 3 where 1.0 were expected. Over both, 2.1 changes were expected and 5 happened (about a 6% chance if the estimate were right).
+**The real rerun changed 2 authored scores where panel 1's resampling expected 1.1.** Round 2c's rerun changed 3 where 1.0 were expected, but round 2b's went the other way: 1.6 expected, 1 changed. Over all three real reruns, 3.7 changes were expected and 6 happened. That would happen about 17% of the time if the estimate were right, so the reruns alone don't prove a bias. *(Corrected 28 November: this paragraph first left out round 2b and said "2.1 expected and 5 happened, about a 6% chance". That overstated the evidence. The mechanism below doesn't depend on it. The fix is tested in `reports/Rerun estimate fix.md`.)*
 
 There is a mechanical reason, which I checked with a short simulation (not part of the committed analysis). Resampling draws new panels around the **observed** panel, so it measures one draw of noise. A real rerun differs from the observed panel by **two** draws: the first panel's noise and its own. For a pair whose true gap sits exactly at the bar, a resample crosses back about 25% of the time and an independent rerun about 50%. Near the bar, the resampling estimate is low by a factor of 1.6 to 2. Pairs far from the bar rarely flip either way.
 
