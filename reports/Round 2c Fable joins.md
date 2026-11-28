@@ -2,6 +2,8 @@
 
 *26 November 2026. Pairs in `round2/vignettes_c.json`; run `round2c` in `judgments.csv` and `audits.csv`; scores in `out/round2c/`. Composite and own-pair numbers are in `reports/round2c_numbers.json`, rebuilt by `pipeline/round2/analyse_c.py`. Shared-pool numbers are in `reports/shared_pool_round2c_numbers.json`, rebuilt by `pipeline/shared_pool.py score`. All four authors' shared-pool predictions were committed before any judging (commit 9bf8007). Current rules throughout: the distance prediction score and the two-thirds agreement rule, which with four judge models means 3 of 4.*
 
+*Update, 28 November: first- and last-place shares of judge-level resamples in this report are resampling support, not rerun probabilities. On the composite, round 2c's last place is close to a coin flip in a rerun (55% in the simulation), and the real rerun put Sonnet last instead of Haiku. See `reports/First- and last-place shares.md`.*
+
 *Update, later on 26 November: a second, independent 80-judge panel rejudged round 2c (`reports/More ratings per judge model.md`). As fixed in advance, round 2c's headline numbers are now those of the two panels pooled (20 ratings per model and version).*
 
 | Author | Summary | Composite | Shared-pool score | Own-pair prediction |

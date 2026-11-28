@@ -115,7 +115,7 @@ Simulated reruns, resampling ratings within each judge-model × version cell as 
   | Opus > Haiku > Sonnet | 16% |
   | Other orders | 9% |
 
-  Haiku is last in 76% of reruns, and Opus first in 64%.
+  Haiku is last in 76% of reruns, and Opus first in 64%. *(Correction, 28 November: these are shares of judge-level resamples, not of reruns, and they are not the chance a rerun gives the same order; see `reports/First- and last-place shares.md`.)*
 - **Single pairs:** 11 of the 27 authored pairs keep their score (within 0.25) in fewer than 80% of reruns.
 - **This simulation understates real reruns.** On the nine repeated pairs, round 2's version of it predicted about 1.6 score changes; the real second run produced 5.
 

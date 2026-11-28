@@ -2,6 +2,8 @@
 
 *Adopted 26 November 2026 at the owner's request ("go ahead with equal weight for the shared-pool score"). The definition is in `pipeline/summary_score.py`; round-2c numbers are in `reports/summary_round2c_numbers.json`, rebuilt by that script.*
 
+*Update, 28 November: the first-place share ("Opus is first in 96.5% of draws") was tested against a simulation with a known answer (see `reports/First- and last-place shares.md`). As an estimate of the chance that a replication with new pairs and new judges puts the same author first, the current share passed and is kept. In the simulation it ran slightly high (0.85 against a true 0.82). With the same pairs judged again, Opus is first in all draws of the pooled panel.*
+
 **This was decided after the round-2c results were known.** The weights are now fixed and apply unchanged to every later round. Under them, Fable moves from third to second in round 2c, and Opus stays first.
 
 ## What changes

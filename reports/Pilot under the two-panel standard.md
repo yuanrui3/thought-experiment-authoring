@@ -73,6 +73,8 @@ So read the pooled panel's "0.6 expected changes" as roughly 1, and Fable's 89% 
 
 *Update, 28 November: the fix was tested against criteria set in advance and adopted (see `reports/Rerun estimate fix.md`). With the corrected estimator (E2), panel 1 expects 1.9 changes in a rerun, panel 2 0.8, and the pooled panels 1.3. The old estimator undercounted by a factor of about 1.7, and by 2.2 on the pilot's own data.*
 
+*Update, 28 November: the first-place share was tested too (see `reports/First- and last-place shares.md`). No corrected estimator beat it, so it stays, read as resampling support rather than a rerun probability. In the simulation, when Fable led, a rerun agreed 81% of the time and the share said 86%. So "89%" is mildly optimistic, not badly.*
+
 ## Controls
 
 | | Classic controls reproduced (of 5) | Null controls confirmed as gaps (of 5) |
