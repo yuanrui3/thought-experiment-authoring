@@ -31,6 +31,12 @@ audits everyone else's, so every pair has four auditors:
     python3 pipeline/round2/build.py auditors --tag c --out DIR --models haiku sonnet opus fable
     python3 pipeline/round2/build.py ingest   --tag c --judges DIR --auditors DIR --run-id round2c
 
+With --tag p (28 November), the judges, check and ingest steps work on the pilot's 30 items (vignettes.json), to bring
+the pilot up to the two-panel standard; the pilot's audits (run main) are kept, and batch ids start with "pil":
+
+    python3 pipeline/round2/build.py judges --tag p           --out DIR --models fable opus sonnet haiku --repeats 10 --seed 20261130 --run-id pilot-std
+    python3 pipeline/round2/build.py judges --tag p --panel 2 --out DIR --models fable opus sonnet haiku --repeats 10 --seed 20261201 --run-id pilot-std-p2
+
 STANDARD FROM 28 NOVEMBER 2026 (owner's decision; see reports/More ratings per judge model.md): every round is judged
 by two independent panels with the same design and different seeds (the first panel, then --panel 2), and the round's
 scores, shared-pool targets and summary use both panels pooled (score.py --run RUN,RUN-p2). With the round-2c design
@@ -82,11 +88,13 @@ args = ap.parse_args()
 TAG = args.tag
 SFX = ("_" + TAG) if TAG else ""
 VIGN = os.path.join(R2, "vignettes%s.json" % SFX)
+if TAG == "p":  # the pilot's 30 items, rejudged to the two-panel standard (28 November); the pilot's own audits stay
+    VIGN = os.path.join(ROOT, "vignettes.json")
 JB = os.path.join(HERE, "judge_batches%s.json" % SFX)
 AB = os.path.join(HERE, "audit_batches%s.json" % SFX)
 PROV = os.path.join(RAW, "provenance%s.json" % SFX)
 AUTH = os.path.join(RAW, "authoring%s" % SFX)
-PFX = "r2" + TAG  # batch-id prefix, and the prefix of the scratch folders the agents read and write
+PFX = "r2" + TAG if TAG != "p" else "pil"  # batch-id prefix, and the prefix of the scratch folders the agents read and write
 if args.panel:
     PFX += "p" + args.panel
     JB = os.path.join(HERE, "judge_batches%s_p%s.json" % (SFX, args.panel))
@@ -510,8 +518,9 @@ if args.step == "ingest":
         w.writeheader()
         w.writerows(keep + new)
     print("judgments.csv: %d rows for run %r%s" % (len(new), args.run_id, ("; not ingested: " + " ".join(missing)) if missing else ""))
-    if args.panel:
-        print("audits.csv: unchanged (panel %s reuses the audits of the tag's pairs)" % args.panel)
+    if args.panel or TAG == "p":
+        print("audits.csv: unchanged (%s)" % ("the pilot keeps its own audits, run main" if TAG == "p" else
+                                             "panel %s reuses the audits of the tag's pairs" % args.panel))
         sys.exit(0)
     am = json.load(open(AB))
     apath = os.path.join(ROOT, "audits.csv")

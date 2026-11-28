@@ -61,7 +61,7 @@
     - **Earlier rounds:**
       - Round 2b also has two panels, but of its older design: three models, 5 ratings per model and version each.
       - Round 2 and the pilot have one panel each and stay as published.
-      - Bringing the pilot up to the standard would take two new 40-judge persona panels; it isn't scheduled.
+      - Bringing the pilot up to the standard takes two new 80-judge persona panels (20 ratings per model and version pooled). *(Corrected 28 November: this line first said 40-judge panels, which would give only 10 ratings.)* Started on 28 November; see item 22 when done.
 
 ## What the checks showed
 
