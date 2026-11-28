@@ -6,6 +6,10 @@
     python3 pipeline/rerun_estimate.py estimate --vignettes FILE --runs RUN[,RUN2] [--method E1]
                                                           # the estimate for any panel, for future rounds
 
+RESULT (added after the run, 28 November 2026): E2 passed all three criteria and is adopted; `estimate` now defaults to
+it. E0 undercounted by a factor of 1.71 (fails C1 and C2). E1 was 1.05 pooled but 1.51 on the pilot (fails C2 by
+0.013). See reports/Rerun estimate fix.md.
+
 This file was committed BEFORE any of its numbers were computed.
 
 THE PROBLEM
@@ -311,7 +315,7 @@ def main():
     ap.add_argument("step", choices=["validate", "smoke", "estimate"])
     ap.add_argument("--vignettes")
     ap.add_argument("--runs")
-    ap.add_argument("--method", default="E1", choices=["E0", "E1", "E2"])
+    ap.add_argument("--method", default="E2", choices=["E0", "E1", "E2"])
     a = ap.parse_args()
     if a.step == "smoke":
         validate({"V1": (4, 2, 3, 2, 3), "V2": (3, 2, 3)}, quiet=True)

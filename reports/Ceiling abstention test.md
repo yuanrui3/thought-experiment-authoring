@@ -2,6 +2,8 @@
 
 *26 November 2026, at the owner's request ("go ahead with the cheaper fix"). The rule and the pass criteria were committed before the test was run (commit 436ac50, `pipeline/test_ceiling_abstain.py`). Numbers are in `reports/ceiling_abstain_numbers.json` and `reports/calibration_numbers_ceiling_abstain.json`, both rebuilt by that script. The rule stays available as `--agreement-rule ceiling_abstain` in `score.py` and `pipeline/calibration/analyse.py`. It is not the default.*
 
+*Update, 28 November: the "expected score changes in a rerun" figures in this report come from an estimator that undercounts by a factor of about 1.7 (see `reports/Rerun estimate fix.md`). Every comparison here applies it to both sides, so the conclusions stand, but the absolute numbers are too low.*
+
 ## Bottom line
 
 **The fix fails all three criteria set in advance, so the two-thirds rule stays.**

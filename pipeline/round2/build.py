@@ -46,6 +46,9 @@ STANDARD FROM 28 NOVEMBER 2026 (owner's decision; see reports/More ratings per j
 by two independent panels with the same design and different seeds (the first panel, then --panel 2), and the round's
 scores, shared-pool targets and summary use both panels pooled (score.py --run RUN,RUN-p2). With the round-2c design
 that is 2 x 80 persona judges: four judge models x 10 repeats x 2 arms per panel, 20 ratings per model and version.
+The expected score changes in a rerun are reported with `python3 pipeline/rerun_estimate.py estimate --vignettes FILE
+--runs RUN` for each panel and `--runs RUN,RUN-p2` for both pooled (method E2, adopted 28 November; see
+reports/Rerun estimate fix.md).
 
 With --panel 2 (round 2b: --tag b; round 2c: --tag c), the judges, check and ingest steps build and read a second,
 independent judge panel on the same pairs (new personas and batch orders from its own seed), with its own manifest

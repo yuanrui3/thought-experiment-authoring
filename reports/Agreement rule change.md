@@ -2,6 +2,8 @@
 
 *24 November 2026. The rule is in `score.py` (`RULES["agreement_rule"]`, `set_agreement_rule`). `python3 score.py --agreement-rule three_quarters` reproduces every earlier score exactly; this was checked against all ten scored panels. Numbers below are in `reports/agreement_rule_numbers.json`, rebuilt by `python3 pipeline/compare_agreement_rules.py`. Calibration numbers under the new rule are in `reports/calibration_numbers_two_thirds.json`.*
 
+*Update, 28 November: the "expected score changes in a rerun" figures in this report come from an estimator that undercounts by a factor of about 1.7 (see `reports/Rerun estimate fix.md`). Every comparison here applies it to both sides, so the conclusions stand, but the absolute numbers are too low.*
+
 ## What changed
 
 | | Old rule ("three_quarters") | New rule ("two_thirds") |

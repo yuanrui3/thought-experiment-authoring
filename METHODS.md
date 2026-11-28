@@ -71,6 +71,17 @@
     - **Provenance:** all 160 judges are usable. Twelve Haiku judges made stray calls after answering. The ones that would have done something (sending a message, queuing a task) failed or were denied, the rest only read, and none wrote anything.
     - **Disclosed:** panel 1 reused round 2c's seed, so it has round 2c's 80 personas, on different items. The build docstring had round 2c's seed wrong; it is now corrected.
     - Details: `reports/Pilot under the two-panel standard.md`.
+23. **On 28 November the rerun estimate was fixed, by a test set in advance.** "Expected authored score changes in a rerun" had compared resampled panels with the observed panel (E0). A resample is one draw of noise from it, while a real rerun is two.
+    - **The test:** three estimators, checked by a simulation with a known truth for each of rounds 2b, 2c and the pilot (each round's two real panels as the population), and against the three real reruns. The criteria were committed first: commit 21b4742, `pipeline/rerun_estimate.py`.
+    - **E0 undercounts by a factor of 1.7** (1.6 to 2.2 by round) and fails.
+    - **E2 is adopted,** the only estimator to pass all three criteria: pooled ratio 0.90, by round 0.86, 0.81 and 1.25. It is E1 (two resamples compared with each other) scaled by its own shortfall in a second round of resampling. E1 was better calibrated overall (1.05) but missed the pilot's band, 1.51 against a limit of 1.50; the rule picks E2.
+    - **Corrected estimates:** round 2b 3.7 per panel and 1.2 pooled (was 1.6 and 0.7); round 2c 2.4 and 1.2 (was 1.0 and 0.7); pilot 1.9 and 1.3 (was 1.1 and 0.6).
+    - **What follows:**
+      - Even two pooled panels are expected to change about one authored score in a full rerun.
+      - Round 2c's "more ratings" criterion C1 would now pass narrowly. That check is post hoc, but it agrees with item 21.
+      - The rule comparisons in items 14, 18 and 19 used E0 on both sides, so they stand, though their absolute numbers are too low.
+      - First- and last-place shares are out of scope and unchanged.
+    - Details: `reports/Rerun estimate fix.md`. Future rounds report `pipeline/rerun_estimate.py estimate`, which defaults to E2.
 
 ## What the checks showed
 

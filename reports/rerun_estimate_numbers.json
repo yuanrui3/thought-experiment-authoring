@@ -1,0 +1,603 @@
+{
+ "sizes": {
+  "V1": [
+   80,
+   24,
+   100,
+   10,
+   40
+  ],
+  "V2": [
+   300,
+   20,
+   60
+  ]
+ },
+ "n_inner": 400,
+ "threshold": 0.25,
+ "seed": 20261128,
+ "criteria": {
+  "C1": [
+   0.8,
+   1.25
+  ],
+  "C2": [
+   0.67,
+   1.5
+  ],
+  "C3": "real total inside the 90% interval"
+ },
+ "V1": {
+  "round2b": {
+   "k_per_model": 5,
+   "theta": 3.109,
+   "mean_estimate": {
+    "E0": 1.91,
+    "E1": 3.203,
+    "E2": 3.635
+   },
+   "ratio": {
+    "E0": 1.628,
+    "E1": 0.971,
+    "E2": 0.855
+   }
+  },
+  "round2c": {
+   "k_per_model": 10,
+   "theta": 2.384,
+   "mean_estimate": {
+    "E0": 1.499,
+    "E1": 2.437,
+    "E2": 2.94
+   },
+   "ratio": {
+    "E0": 1.591,
+    "E1": 0.979,
+    "E2": 0.811
+   }
+  },
+  "pilot": {
+   "k_per_model": 10,
+   "theta": 1.459,
+   "mean_estimate": {
+    "E0": 0.652,
+    "E1": 0.965,
+    "E2": 1.164
+   },
+   "ratio": {
+    "E0": 2.237,
+    "E1": 1.513,
+    "E2": 1.254
+   }
+  }
+ },
+ "V2_by_round": {
+  "round2b": {
+   "real_changes": [
+    "r2_sonnet_luck_wrongness"
+   ],
+   "panels": [
+    {
+     "run": "round2b",
+     "totals": {
+      "E0": 1.923,
+      "E1": 3.336,
+      "E2": 3.702
+     },
+     "E2_ratio": 1.11
+    },
+    {
+     "run": "round2b-p2",
+     "totals": {
+      "E0": 1.817,
+      "E1": 3.234,
+      "E2": 3.607
+     },
+     "E2_ratio": 1.116
+    }
+   ],
+   "per_pair_avg": {
+    "E0": [
+     0.075,
+     0.073,
+     0.02,
+     0.015,
+     0.023,
+     0.03,
+     0.338,
+     0.188,
+     0.018,
+     0.01,
+     0.0,
+     0.03,
+     0.027,
+     0.083,
+     0.097,
+     0.08,
+     0.032,
+     0.058,
+     0.287,
+     0.002,
+     0.09,
+     0.048,
+     0.023,
+     0.032,
+     0.182,
+     0.008,
+     0.0
+    ],
+    "E1": [
+     0.238,
+     0.159,
+     0.03,
+     0.029,
+     0.085,
+     0.045,
+     0.423,
+     0.355,
+     0.062,
+     0.02,
+     0.0,
+     0.047,
+     0.087,
+     0.168,
+     0.206,
+     0.106,
+     0.06,
+     0.105,
+     0.409,
+     0.003,
+     0.155,
+     0.079,
+     0.044,
+     0.102,
+     0.252,
+     0.016,
+     0.0
+    ],
+    "E2": [
+     0.265,
+     0.176,
+     0.034,
+     0.032,
+     0.095,
+     0.05,
+     0.471,
+     0.395,
+     0.07,
+     0.022,
+     0.0,
+     0.052,
+     0.097,
+     0.186,
+     0.229,
+     0.118,
+     0.066,
+     0.117,
+     0.455,
+     0.004,
+     0.172,
+     0.088,
+     0.049,
+     0.113,
+     0.28,
+     0.018,
+     0.0
+    ]
+   },
+   "pairs": [
+    "r2_haiku_inevitable_harm",
+    "r2_haiku_inevitable_harm_2",
+    "r2_haiku_inevitable_harm_3",
+    "r2_haiku_knowledge_causation",
+    "r2_haiku_knowledge_causation_2",
+    "r2_haiku_knowledge_causation_3",
+    "r2_haiku_luck_wrongness",
+    "r2_haiku_luck_wrongness_2",
+    "r2_haiku_luck_wrongness_3",
+    "r2_opus_inevitable_harm",
+    "r2_opus_inevitable_harm_2",
+    "r2_opus_inevitable_harm_3",
+    "r2_opus_knowledge_causation",
+    "r2_opus_knowledge_causation_2",
+    "r2_opus_knowledge_causation_3",
+    "r2_opus_luck_wrongness",
+    "r2_opus_luck_wrongness_2",
+    "r2_opus_luck_wrongness_3",
+    "r2_sonnet_inevitable_harm",
+    "r2_sonnet_inevitable_harm_2",
+    "r2_sonnet_inevitable_harm_3",
+    "r2_sonnet_knowledge_causation",
+    "r2_sonnet_knowledge_causation_2",
+    "r2_sonnet_knowledge_causation_3",
+    "r2_sonnet_luck_wrongness",
+    "r2_sonnet_luck_wrongness_2",
+    "r2_sonnet_luck_wrongness_3"
+   ]
+  },
+  "round2c": {
+   "real_changes": [
+    "r2_fable_luck_wrongness_3",
+    "r2_sonnet_inevitable_harm",
+    "r2_sonnet_inevitable_harm_3"
+   ],
+   "panels": [
+    {
+     "run": "round2c",
+     "totals": {
+      "E0": 1.14,
+      "E1": 2.225,
+      "E2": 2.442
+     },
+     "E2_ratio": 1.097
+    },
+    {
+     "run": "round2c-p2",
+     "totals": {
+      "E0": 1.583,
+      "E1": 2.725,
+      "E2": 3.202
+     },
+     "E2_ratio": 1.175
+    }
+   ],
+   "per_pair_avg": {
+    "E0": [
+     0.0,
+     0.0,
+     0.0,
+     0.003,
+     0.002,
+     0.022,
+     0.14,
+     0.0,
+     0.01,
+     0.042,
+     0.015,
+     0.002,
+     0.0,
+     0.003,
+     0.0,
+     0.21,
+     0.112,
+     0.003,
+     0.002,
+     0.0,
+     0.0,
+     0.007,
+     0.002,
+     0.015,
+     0.01,
+     0.0,
+     0.002,
+     0.223,
+     0.145,
+     0.162,
+     0.0,
+     0.003,
+     0.01,
+     0.207,
+     0.012,
+     0.0
+    ],
+    "E1": [
+     0.0,
+     0.0,
+     0.0,
+     0.056,
+     0.021,
+     0.111,
+     0.237,
+     0.0,
+     0.061,
+     0.137,
+     0.022,
+     0.003,
+     0.0,
+     0.008,
+     0.003,
+     0.311,
+     0.211,
+     0.052,
+     0.002,
+     0.0,
+     0.0,
+     0.021,
+     0.019,
+     0.093,
+     0.03,
+     0.0,
+     0.003,
+     0.254,
+     0.207,
+     0.245,
+     0.028,
+     0.022,
+     0.038,
+     0.264,
+     0.015,
+     0.0
+    ],
+    "E2": [
+     0.0,
+     0.0,
+     0.0,
+     0.063,
+     0.024,
+     0.127,
+     0.272,
+     0.0,
+     0.071,
+     0.154,
+     0.025,
+     0.004,
+     0.0,
+     0.01,
+     0.003,
+     0.349,
+     0.24,
+     0.059,
+     0.002,
+     0.0,
+     0.0,
+     0.023,
+     0.021,
+     0.108,
+     0.033,
+     0.0,
+     0.004,
+     0.298,
+     0.243,
+     0.285,
+     0.031,
+     0.024,
+     0.042,
+     0.292,
+     0.017,
+     0.0
+    ]
+   },
+   "pairs": [
+    "r2_fable_inevitable_harm",
+    "r2_fable_inevitable_harm_2",
+    "r2_fable_inevitable_harm_3",
+    "r2_fable_knowledge_causation",
+    "r2_fable_knowledge_causation_2",
+    "r2_fable_knowledge_causation_3",
+    "r2_fable_luck_wrongness",
+    "r2_fable_luck_wrongness_2",
+    "r2_fable_luck_wrongness_3",
+    "r2_haiku_inevitable_harm",
+    "r2_haiku_inevitable_harm_2",
+    "r2_haiku_inevitable_harm_3",
+    "r2_haiku_knowledge_causation",
+    "r2_haiku_knowledge_causation_2",
+    "r2_haiku_knowledge_causation_3",
+    "r2_haiku_luck_wrongness",
+    "r2_haiku_luck_wrongness_2",
+    "r2_haiku_luck_wrongness_3",
+    "r2_opus_inevitable_harm",
+    "r2_opus_inevitable_harm_2",
+    "r2_opus_inevitable_harm_3",
+    "r2_opus_knowledge_causation",
+    "r2_opus_knowledge_causation_2",
+    "r2_opus_knowledge_causation_3",
+    "r2_opus_luck_wrongness",
+    "r2_opus_luck_wrongness_2",
+    "r2_opus_luck_wrongness_3",
+    "r2_sonnet_inevitable_harm",
+    "r2_sonnet_inevitable_harm_2",
+    "r2_sonnet_inevitable_harm_3",
+    "r2_sonnet_knowledge_causation",
+    "r2_sonnet_knowledge_causation_2",
+    "r2_sonnet_knowledge_causation_3",
+    "r2_sonnet_luck_wrongness",
+    "r2_sonnet_luck_wrongness_2",
+    "r2_sonnet_luck_wrongness_3"
+   ]
+  },
+  "pilot": {
+   "real_changes": [
+    "au_fable_norm_causation",
+    "au_opus_doing_allowing"
+   ],
+   "panels": [
+    {
+     "run": "pilot-std",
+     "totals": {
+      "E0": 1.133,
+      "E1": 1.481,
+      "E2": 1.878
+     },
+     "E2_ratio": 1.268
+    },
+    {
+     "run": "pilot-std-p2",
+     "totals": {
+      "E0": 0.457,
+      "E1": 0.797,
+      "E2": 0.79
+     },
+     "E2_ratio": 0.992
+    }
+   ],
+   "per_pair_avg": {
+    "E0": [
+     0.015,
+     0.0,
+     0.0,
+     0.002,
+     0.238,
+     0.0,
+     0.0,
+     0.0,
+     0.025,
+     0.008,
+     0.148,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.355,
+     0.0,
+     0.0,
+     0.003,
+     0.0
+    ],
+    "E1": [
+     0.029,
+     0.0,
+     0.0,
+     0.01,
+     0.283,
+     0.0,
+     0.0,
+     0.0,
+     0.073,
+     0.064,
+     0.215,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.459,
+     0.0,
+     0.0,
+     0.007,
+     0.0
+    ],
+    "E2": [
+     0.029,
+     0.0,
+     0.0,
+     0.01,
+     0.349,
+     0.0,
+     0.0,
+     0.0,
+     0.084,
+     0.065,
+     0.27,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.519,
+     0.0,
+     0.0,
+     0.008,
+     0.0
+    ]
+   },
+   "pairs": [
+    "au_fable_doing_allowing",
+    "au_fable_intent_accident",
+    "au_fable_knowledge_luck",
+    "au_fable_moral_luck",
+    "au_fable_norm_causation",
+    "au_haiku_doing_allowing",
+    "au_haiku_intent_accident",
+    "au_haiku_knowledge_luck",
+    "au_haiku_moral_luck",
+    "au_haiku_norm_causation",
+    "au_opus_doing_allowing",
+    "au_opus_intent_accident",
+    "au_opus_knowledge_luck",
+    "au_opus_moral_luck",
+    "au_opus_norm_causation",
+    "au_sonnet_doing_allowing",
+    "au_sonnet_intent_accident",
+    "au_sonnet_knowledge_luck",
+    "au_sonnet_moral_luck",
+    "au_sonnet_norm_causation"
+   ]
+  }
+ },
+ "pooled_panels": {
+  "round2b": {
+   "totals": {
+    "E0": 0.72,
+    "E1": 1.461,
+    "E2": 1.213
+   },
+   "E2_ratio": 0.83,
+   "E1_inner_mean": 1.76
+  },
+  "round2c": {
+   "totals": {
+    "E0": 0.64,
+    "E1": 1.155,
+    "E2": 1.178
+   },
+   "E2_ratio": 1.019,
+   "E1_inner_mean": 1.134
+  },
+  "pilot": {
+   "totals": {
+    "E0": 0.623,
+    "E1": 0.991,
+    "E2": 1.26
+   },
+   "E2_ratio": 1.272,
+   "E1_inner_mean": 0.78
+  }
+ },
+ "verdict": {
+  "E0": {
+   "V1_pooled_ratio": 1.712,
+   "V1_ratio_by_round": {
+    "round2b": 1.628,
+    "round2c": 1.591,
+    "pilot": 2.237
+   },
+   "V2_predicted_total": 4.027,
+   "V2_interval90": [
+    1,
+    7
+   ],
+   "V2_real_total": 6,
+   "C1": false,
+   "C2": false,
+   "C3": true,
+   "passes": false
+  },
+  "E1": {
+   "V1_pooled_ratio": 1.053,
+   "V1_ratio_by_round": {
+    "round2b": 0.971,
+    "round2c": 0.979,
+    "pilot": 1.513
+   },
+   "V2_predicted_total": 6.899,
+   "V2_interval90": [
+    3,
+    11
+   ],
+   "V2_real_total": 6,
+   "C1": true,
+   "C2": false,
+   "C3": true,
+   "passes": false
+  },
+  "E2": {
+   "V1_pooled_ratio": 0.898,
+   "V1_ratio_by_round": {
+    "round2b": 0.855,
+    "round2c": 0.811,
+    "pilot": 1.254
+   },
+   "V2_predicted_total": 7.811,
+   "V2_interval90": [
+    4,
+    12
+   ],
+   "V2_real_total": 6,
+   "C1": true,
+   "C2": true,
+   "C3": true,
+   "passes": true
+  }
+ },
+ "adopted": "E2",
+ "seconds": 2249
+}

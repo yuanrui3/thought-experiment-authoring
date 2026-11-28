@@ -71,6 +71,8 @@ There is a mechanical reason, which I checked with a short simulation (not part 
 
 So read the pooled panel's "0.6 expected changes" as roughly 1, and Fable's 89% first place as an upper bound. I haven't changed the metric. A fix, such as counting disagreements between two independent resamples, or simply reporting the ratio, is a candidate for the next methods change. Round 2b's and round 2c's committed estimates use the same method, so they carry the same bias.
 
+*Update, 28 November: the fix was tested against criteria set in advance and adopted (see `reports/Rerun estimate fix.md`). With the corrected estimator (E2), panel 1 expects 1.9 changes in a rerun, panel 2 0.8, and the pooled panels 1.3. The old estimator undercounted by a factor of about 1.7, and by 2.2 on the pilot's own data.*
+
 ## Controls
 
 | | Classic controls reproduced (of 5) | Null controls confirmed as gaps (of 5) |

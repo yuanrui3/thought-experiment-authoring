@@ -2,6 +2,8 @@
 
 *26 November 2026, at the owner's request ("go ahead with weighting judge models by how well they track people"). The weights, the rule and the pass criteria were committed before the test ran (commit e91e970, `pipeline/test_judge_weights.py`). Numbers are in `reports/judge_weights_numbers.json` and `reports/calibration_numbers_weighted.json`, both rebuilt by that script. The rule stays available as `--agreement-rule weighted --judge-weights FILE` in `score.py` and `pipeline/calibration/analyse.py`. It is not the default.*
 
+*Update, 28 November: the "expected score changes in a rerun" figures in this report come from an estimator that undercounts by a factor of about 1.7 (see `reports/Rerun estimate fix.md`). Every comparison here applies it to both sides, so the conclusions stand, but the absolute numbers are too low.*
+
 ## Bottom line
 
 **Weighting fails two of the three criteria set in advance, so the two-thirds rule stays.**
