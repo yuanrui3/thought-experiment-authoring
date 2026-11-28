@@ -53,6 +53,15 @@
     - The four-model persona panel round 2c uses is backed by people on 42% of the gaps it confirms.
     - Round 2c's headline is now the pooled panel: summary Opus 77.0, Fable 73.6, Sonnet 70.0, Haiku 63.8.
     - One deviation from the committed analysis: the 5-judge calibration halves were redrawn until every story was covered. Details: `reports/More ratings per judge model.md`.
+21. **On 28 November you made two panels per round the standard,** overriding item 20's criterion after seeing its results.
+    - **What it means:** every round is judged by two independent panels of the same design with different seeds, and all its scores use both pooled. That covers the composite, the shared-pool targets and the summary.
+    - **Size:** with the round-2c design, 2 × 80 persona judges (four models × 10 repeats × 2 arms), 20 ratings per model and version. Round 2c meets it.
+    - **Why:** a single panel can flip an author's pairs that sit near the 0.5 bar, and can confirm a gap on a null control. The one real rerun did both, and resampling within one panel underestimated how often.
+    - **Cost:** twice the judges per round.
+    - **Earlier rounds:**
+      - Round 2b also has two panels, but of its older design: three models, 5 ratings per model and version each.
+      - Round 2 and the pilot have one panel each and stay as published.
+      - Bringing the pilot up to the standard would take two new 40-judge persona panels; it isn't scheduled.
 
 ## What the checks showed
 

@@ -31,9 +31,15 @@ audits everyone else's, so every pair has four auditors:
     python3 pipeline/round2/build.py auditors --tag c --out DIR --models haiku sonnet opus fable
     python3 pipeline/round2/build.py ingest   --tag c --judges DIR --auditors DIR --run-id round2c
 
-With --panel 2 (and --tag b), the judges, check and ingest steps build and read a second, independent judge panel on
-the same pairs (new personas and batch orders from its own seed), with its own manifest (judge_batches_b_p2.json),
-provenance (raw/provenance_b_p2.json) and batch-id prefix; the pairs and their audits are those of the tag:
+STANDARD FROM 28 NOVEMBER 2026 (owner's decision; see reports/More ratings per judge model.md): every round is judged
+by two independent panels with the same design and different seeds (the first panel, then --panel 2), and the round's
+scores, shared-pool targets and summary use both panels pooled (score.py --run RUN,RUN-p2). With the round-2c design
+that is 2 x 80 persona judges: four judge models x 10 repeats x 2 arms per panel, 20 ratings per model and version.
+
+With --panel 2 (round 2b: --tag b; round 2c: --tag c), the judges, check and ingest steps build and read a second,
+independent judge panel on the same pairs (new personas and batch orders from its own seed), with its own manifest
+(judge_batches<tag>_p2.json), provenance (raw/provenance<tag>_p2.json) and batch-id prefix; the pairs and their audits
+are those of the tag:
 
     python3 pipeline/round2/build.py judges   --tag b --panel 2 --out DIR --models haiku sonnet opus --seed 20261128 --run-id round2b-p2
     python3 pipeline/round2/build.py check    --tag b --panel 2 --transcripts DIR

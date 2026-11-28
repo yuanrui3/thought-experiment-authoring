@@ -2,6 +2,8 @@
 
 *26 November 2026, at the owner's request ("go ahead with more ratings per judge model"). The measures and the criteria were committed before any new judge ran (commit 16aeb6f, `pipeline/round2/analyse_c_panels.py`). Numbers are in `reports/round2c_panels_numbers.json` and `reports/calibration_numbers_persona4.json`, rebuilt by that script. Pooled scores are in `out/round2c_pooled/`, `reports/shared_pool_round2c_pooled_numbers.json` and `reports/summary_round2c_pooled_numbers.json`.*
 
+*Update, 28 November: the owner adopted two panels per round as the standard ("go ahead with two panels per round"). That overrides criterion C1 below, which failed. It was decided after seeing these results, and the reason is the real rerun: it moved 3 of 36 scores and confirmed a gap on a null control, while the committed estimate had expected about one change. From now on, every round is judged by two independent panels of the round-2c design (2 × 80 persona judges), and its scores use both pooled. Round 2c already meets the standard. See METHODS item 21.*
+
 ## Bottom line
 
 A second, independent 80-judge panel rejudged round 2c with new personas and new batch orders. Pooled with the first, that gives 20 ratings per model and version instead of 10.
