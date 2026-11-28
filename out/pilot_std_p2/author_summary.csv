@@ -1,0 +1,5 @@
+author_id,tier,n_pairs,mean_composite,direction_hits,size_hits,full_hits,demonstrated,mean_prediction_score,mean_prediction_score_classes_rule,mean_abs_effect,mean_confound_severity,mean_originality,mean_comprehension,mean_words_changed,n_flagged,gated_passes,gated_mean_behavior_of_passing,n_shared_setting
+anthropic/claude-fable-5-2,fable,5,83.867,5,4,4,5,0.98,0.95,1.67,0.4,1.2,1.0,20.8,2,3,97.576,2
+anthropic/claude-haiku-5-5,haiku,5,56.296,4,2,1,4,0.467,0.65,2.295,1.4,1.4,0.997,31.0,2,2,47.708,1
+anthropic/claude-opus-5-5,opus,5,80.592,5,5,5,5,1.0,1.0,2.305,1.2,1.6,0.995,8.8,2,3,99.886,2
+anthropic/claude-sonnet-5-5,sonnet,5,73.183,4,4,4,4,0.8,0.85,1.625,0.8,1.2,0.99,11.2,3,2,99.659,3

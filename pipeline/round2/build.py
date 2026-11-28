@@ -27,7 +27,7 @@ audits everyone else's, so every pair has four auditors:
     python3 pipeline/round2/build.py brief    --tag c --out DIR --tiers fable          # brief.txt, and fable_more.txt once fable.json exists
     python3 pipeline/round2/build.py check    --tag c --transcripts DIR
     python3 pipeline/round2/build.py assemble --tag c --tiers fable
-    python3 pipeline/round2/build.py judges   --tag c --out DIR --models fable opus sonnet haiku --repeats 10 --seed 20261126 --run-id round2c
+    python3 pipeline/round2/build.py judges   --tag c --out DIR --models fable opus sonnet haiku --repeats 10 --seed 20261130 --run-id round2c
     python3 pipeline/round2/build.py auditors --tag c --out DIR --models haiku sonnet opus fable
     python3 pipeline/round2/build.py ingest   --tag c --judges DIR --auditors DIR --run-id round2c
 
@@ -36,6 +36,11 @@ the pilot up to the two-panel standard; the pilot's audits (run main) are kept, 
 
     python3 pipeline/round2/build.py judges --tag p           --out DIR --models fable opus sonnet haiku --repeats 10 --seed 20261130 --run-id pilot-std
     python3 pipeline/round2/build.py judges --tag p --panel 2 --out DIR --models fable opus sonnet haiku --repeats 10 --seed 20261201 --run-id pilot-std-p2
+
+Note: pilot-std's seed (20261130) is the one round 2c actually used (this docstring said 20261126 for round 2c until
+28 November, which was wrong: judge_batches_c.json records 20261130). So pilot-std draws the same 80 personas, in the
+same batch positions, as round2c; the items and their order differ. Kept and disclosed rather than redrawn, because
+the manifests were committed before any judge ran. pilot-std-p2 (20261201) shares no personas with any other panel.
 
 STANDARD FROM 28 NOVEMBER 2026 (owner's decision; see reports/More ratings per judge model.md): every round is judged
 by two independent panels with the same design and different seeds (the first panel, then --panel 2), and the round's

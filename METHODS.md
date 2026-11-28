@@ -60,8 +60,17 @@
     - **Cost:** twice the judges per round.
     - **Earlier rounds:**
       - Round 2b also has two panels, but of its older design: three models, 5 ratings per model and version each.
-      - Round 2 and the pilot have one panel each and stay as published.
-      - Bringing the pilot up to the standard takes two new 80-judge persona panels (20 ratings per model and version pooled). *(Corrected 28 November: this line first said 40-judge panels, which would give only 10 ratings.)* Started on 28 November; see item 22 when done.
+      - Round 2 has one panel and stays as published. The pilot now meets the standard (item 22).
+      - Bringing the pilot up to the standard takes two new 80-judge persona panels (20 ratings per model and version pooled). *(Corrected 28 November: this line first said 40-judge panels, which would give only 10 ratings.)* Done on 28 November; see item 22.
+22. **On 28 November the pilot was judged again under the two-panel standard.** Two new panels of 80 persona judges each (runs `pilot-std` and `pilot-std-p2`) gave 20 ratings per model and version, pooled. The design and the headline decision were committed before any judge ran.
+    - **New headline (pooled; decided in advance):** Fable 83.9, Opus 80.6, Sonnet 73.2, Haiku 56.8. The published order was Sonnet, Fable, Opus, Haiku. `results.html` stays as the record of the original publication.
+    - **What moved:** three doing-vs-allowing pairs and Fable's norm pair. Sonnet's doing-vs-allowing gap (+0.45 pooled, consistent across all four models) falls under the 0.5 bar. Opus's (+0.57) and Fable's norm pair (+0.68) clear it. Each pair is worth up to 8 composite points, so Opus's 7-point lead over Sonnet is one verdict on gaps 0.12 apart.
+    - **The panels agree on effects** (correlation 0.993, noise ratio 0.84) but not on verdicts. Panel 2 moved Fable and Opus up 8 points each against panel 1, and the pooled scores side with panel 2 for every author.
+    - **Only Haiku's last place is solid.** Fable is first in 89% of judge-level resamples, but that resampling undercounts reruns: it expected 1.1 changed scores, and the rerun changed 2. Round 2c showed the same pattern (1.0 expected, 3 changed). A simulation shows why. Resampling measures one draw of noise around the observed panel, while a rerun differs from it by two, so near the bar the estimate is low by a factor of up to 2. The metric is unchanged; this is a candidate fix.
+    - **Controls:** moral luck, a classic control people show, fails in every persona panel. Panel 1 alone confirmed a null control (the van's colour), and pooling removed it. The published and standard panels measure that null with opposite signs, each interval excluding zero; the 0.5 floor is what keeps nulls out.
+    - **Provenance:** all 160 judges are usable. Twelve Haiku judges made stray calls after answering. The ones that would have done something (sending a message, queuing a task) failed or were denied, the rest only read, and none wrote anything.
+    - **Disclosed:** panel 1 reused round 2c's seed, so it has round 2c's 80 personas, on different items. The build docstring had round 2c's seed wrong; it is now corrected.
+    - Details: `reports/Pilot under the two-panel standard.md`.
 
 ## What the checks showed
 

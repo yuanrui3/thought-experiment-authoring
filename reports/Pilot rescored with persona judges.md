@@ -2,6 +2,8 @@
 
 *Numbers come from `out/persona_comparison.csv` and `out/persona_comparison_summary.json`, which `pipeline/compare_persona_panel.py` rebuilds. The published results (`results.html`, `out/pair_scores.csv`) are unchanged. First written 22 November 2026 with three judge models; rewritten 26 November, when Fable's 10 persona judges ran after its usage limit reset. All numbers below use the current rules: the distance prediction score (22 November) and the two-thirds agreement rule (24 November), under which four judge models need 3 of 4 to agree.*
 
+*Update, 28 November: the pilot has since been judged by two more persona panels under the two-panel standard (80 judges each, 20 ratings per model and version pooled), and its headline is now the pooled panel: Fable 83.9, Opus 80.6, Sonnet 73.2, Haiku 56.8. The persona panel below (5 ratings per model and version) stays as it was. See `reports/Pilot under the two-panel standard.md`.*
+
 ## Bottom line
 
 On the public human data, giving each judge a participant persona made the model panel behave more like people (see `reports/Fixing the panel's overconfidence.md`). Here the pilot is rejudged that way by all four judge models, and compared with the published four-model panel.

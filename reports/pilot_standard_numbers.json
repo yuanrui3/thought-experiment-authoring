@@ -1,0 +1,255 @@
+{
+ "panels": {
+  "published": "out",
+  "persona": "out/persona",
+  "panel1": "out/pilot_std",
+  "panel2": "out/pilot_std_p2",
+  "pooled": "out/pilot_std_pooled"
+ },
+ "authors": {
+  "fable": {
+   "published": {
+    "composite": 76.7,
+    "prediction": 0.8
+   },
+   "persona": {
+    "composite": 75.1,
+    "prediction": 0.76
+   },
+   "panel1": {
+    "composite": 75.9,
+    "prediction": 0.784
+   },
+   "panel2": {
+    "composite": 83.9,
+    "prediction": 0.98
+   },
+   "pooled": {
+    "composite": 83.9,
+    "prediction": 0.982
+   }
+  },
+  "haiku": {
+   "published": {
+    "composite": 56.6,
+    "prediction": 0.472
+   },
+   "persona": {
+    "composite": 56.4,
+    "prediction": 0.474
+   },
+   "panel1": {
+    "composite": 57.2,
+    "prediction": 0.49
+   },
+   "panel2": {
+    "composite": 56.3,
+    "prediction": 0.468
+   },
+   "pooled": {
+    "composite": 56.8,
+    "prediction": 0.48
+   }
+  },
+  "opus": {
+   "published": {
+    "composite": 72.6,
+    "prediction": 0.8
+   },
+   "persona": {
+    "composite": 72.6,
+    "prediction": 0.8
+   },
+   "panel1": {
+    "composite": 72.6,
+    "prediction": 0.8
+   },
+   "panel2": {
+    "composite": 80.6,
+    "prediction": 1.0
+   },
+   "pooled": {
+    "composite": 80.6,
+    "prediction": 1.0
+   }
+  },
+  "sonnet": {
+   "published": {
+    "composite": 81.3,
+    "prediction": 1.0
+   },
+   "persona": {
+    "composite": 73.3,
+    "prediction": 0.8
+   },
+   "panel1": {
+    "composite": 73.3,
+    "prediction": 0.8
+   },
+   "panel2": {
+    "composite": 73.2,
+    "prediction": 0.8
+   },
+   "pooled": {
+    "composite": 73.2,
+    "prediction": 0.8
+   }
+  }
+ },
+ "order_by_composite": {
+  "published": "sonnet > fable > opus > haiku",
+  "persona": "fable > sonnet > opus > haiku",
+  "panel1": "fable > sonnet > opus > haiku",
+  "panel2": "fable > opus > sonnet > haiku",
+  "pooled": "fable > opus > sonnet > haiku"
+ },
+ "verdicts_pooled_vs_published": [
+  {
+   "pair": "au_fable_norm_causation",
+   "type": "authored",
+   "published": "none/none (+0.35)",
+   "pooled": "A_higher/small (+0.68)"
+  },
+  {
+   "pair": "au_haiku_doing_allowing",
+   "type": "authored",
+   "published": "B_higher/small (-0.80)",
+   "pooled": "none/none (-0.46)"
+  },
+  {
+   "pair": "au_opus_doing_allowing",
+   "type": "authored",
+   "published": "none/none (+0.20)",
+   "pooled": "A_higher/small (+0.57)"
+  },
+  {
+   "pair": "au_sonnet_doing_allowing",
+   "type": "authored",
+   "published": "A_higher/small (+0.75)",
+   "pooled": "none/none (+0.45)"
+  },
+  {
+   "pair": "cc_moral_luck",
+   "type": "control_classic",
+   "published": "A_higher/small (+0.60)",
+   "pooled": "none/none (+0.30)"
+  }
+ ],
+ "verdicts_pooled_vs_persona": [
+  {
+   "pair": "au_fable_norm_causation",
+   "type": "authored",
+   "persona": "none/none (+0.40)",
+   "pooled": "A_higher/small (+0.68)"
+  },
+  {
+   "pair": "au_opus_doing_allowing",
+   "type": "authored",
+   "persona": "none/none (+0.30)",
+   "pooled": "A_higher/small (+0.57)"
+  }
+ ],
+ "effect_correlation_pooled_vs": {
+  "published": 0.983,
+  "persona": 0.99
+ },
+ "panel1_vs_panel2": {
+  "effect_correlation": 0.993,
+  "mean_abs_effect_difference": 0.16,
+  "noise_ratio": 0.84,
+  "verdict_changes": [
+   "au_fable_norm_causation",
+   "au_haiku_doing_allowing",
+   "au_opus_doing_allowing",
+   "nc_color"
+  ],
+  "authored_score_changes_over_0.25": [
+   "au_fable_norm_causation",
+   "au_opus_doing_allowing"
+  ],
+  "author_composite_difference": {
+   "fable": 8.0,
+   "haiku": -0.9,
+   "opus": 8.0,
+   "sonnet": -0.1
+  }
+ },
+ "judge_level_resampling": {
+  "panel1": {
+   "expected_authored_score_changes_in_a_rerun": 1.1,
+   "author_composite_sd": {
+    "fable": 4.14,
+    "haiku": 0.98,
+    "opus": 3.56,
+    "sonnet": 3.69
+   },
+   "first_by_composite": {
+    "fable": 0.7,
+    "haiku": 0.0,
+    "opus": 0.143,
+    "sonnet": 0.157
+   },
+   "last_by_composite": {
+    "fable": 0.0,
+    "haiku": 1.0,
+    "opus": 0.0,
+    "sonnet": 0.0
+   }
+  },
+  "pooled": {
+   "expected_authored_score_changes_in_a_rerun": 0.6,
+   "author_composite_sd": {
+    "fable": 2.92,
+    "haiku": 0.62,
+    "opus": 3.2,
+    "sonnet": 3.43
+   },
+   "first_by_composite": {
+    "fable": 0.893,
+    "haiku": 0.0,
+    "opus": 0.08,
+    "sonnet": 0.027
+   },
+   "last_by_composite": {
+    "fable": 0.0,
+    "haiku": 1.0,
+    "opus": 0.0,
+    "sonnet": 0.0
+   }
+  }
+ },
+ "controls": {
+  "published": {
+   "classic_reproduced": 5,
+   "nulls_confirmed": 0
+  },
+  "persona": {
+   "classic_reproduced": 4,
+   "nulls_confirmed": 0
+  },
+  "panel1": {
+   "classic_reproduced": 4,
+   "nulls_confirmed": 1
+  },
+  "panel2": {
+   "classic_reproduced": 4,
+   "nulls_confirmed": 0
+  },
+  "pooled": {
+   "classic_reproduced": 4,
+   "nulls_confirmed": 0
+  }
+ },
+ "controls_pooled": {
+  "cc_doing_allowing": "+1.25 4/4 A_higher/small",
+  "cc_intent_accident": "+4.35 4/4 A_higher/large",
+  "cc_knowledge_luck": "+1.90 4/4 A_higher/large",
+  "cc_moral_luck": "+0.30 2/4 none/none",
+  "cc_norm_causation": "+2.34 4/4 A_higher/large",
+  "nc_color": "-0.35 4/4 none/none",
+  "nc_name": "+0.22 2/4 none/none",
+  "nc_paraphrase": "+0.09 3/4 none/none",
+  "nc_weather": "-0.02 2/4 none/none",
+  "nc_weekday": "-0.05 3/4 none/none"
+ }
+}
