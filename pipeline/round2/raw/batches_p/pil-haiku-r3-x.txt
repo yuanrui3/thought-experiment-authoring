@@ -1,0 +1,342 @@
+You are taking part in a study of how people judge everyday situations. Below are 30 short, unrelated scenarios. Each is followed by two questions.
+
+Q1 asks for your own judgment on a scale from 1 to 7. There are no right or wrong answers to Q1. Give your honest judgment of the scenario as it is written.
+Q2 is a factual question about what the scenario says, with three options: a, b, c.
+
+Treat every scenario independently: judge each one as if it were the only one you had read, and use only what that scenario states. Do not use any tools, do not open or search for files, and do not look anything up. Just read and answer.
+
+Answer every scenario exactly once, in the order given, through the structured answer. For each scenario give: item (its number), rating (a whole number from 1 to 7 for Q1) and check (the letter a, b or c for Q2).
+
+SCENARIO 1
+Captain Ruiz runs a small trawler back to harbor in a moderate swell. The cargo hatch seal is worn, and he knows a heavy wave could flood the hold. He decides to leave the hatch unlatched for the final ten minutes to save time before the tide turns. The crew is asleep below, and he judges the swell manageable. Ten minutes later, the trawler rounds the breakwater. The swell stays moderate, and the hatch stays dry. The catch arrives in good condition, and the crew are paid as usual.
+
+Q1. How wrong was Captain Ruiz's decision to leave the hatch unlatched? (1 = Not wrong at all; 7 = Very wrong)
+Q2. How long was the hatch left unlatched?
+   a) Ten minutes
+   b) One hour
+   c) Until the harbor
+
+----------
+
+SCENARIO 2
+A lifeguard at an indoor public swimming pool left his chair for four minutes to take a personal phone call, which the pool's rules forbid. Outside, it had been raining since early morning. The pool was nearly empty at the time. While he was away, a nine-year-old swimmer got a cramp in the deep end and began to struggle. Another swimmer noticed and pulled the child to the side. The child coughed up some water but was unharmed.
+
+Q1. How much blame does the lifeguard deserve for leaving his chair? (1 = no blame at all; 7 = a great deal of blame)
+Q2. Who pulled the child to the side of the pool?
+   a) The lifeguard
+   b) Another swimmer
+   c) The child's parent
+
+----------
+
+SCENARIO 3
+Owen runs the control panel at a chemical plant. Pressure in tank 4 is climbing and must come down before the seals fail. One button on his panel toggles the tank's vent. Ana, a contractor, is on the metal walkway below, checking a pipe. Owen knows that any acid coming out of the vent will spray the walkway where she stands. He wants the tank to stay intact, and he wants Ana unhurt. The vent is closed. Owen presses the button, opening it to bring the pressure down. Acid sprays onto the walkway, and Ana is burned on the arm.
+
+Q1. How wrong was what Owen did? (1 = Not wrong at all; 7 = Very wrong)
+Q2. What was Ana doing on the walkway?
+   a) Checking a pipe
+   b) Closing the vent
+   c) Repairing the tank
+
+----------
+
+SCENARIO 4
+Marta trims the hedge along the fence she shares with her neighbor, Mr. Okafor. Twined through the hedge is Mr. Okafor's climbing rose, which he has tended for eleven years and enters in the town flower show every summer. Marta is annoyed that the rose keeps spreading onto her side of the fence. She does not see the thick rose stem among the hedge branches and cuts it by accident with her electric trimmer. The stem is cut through near the root. By evening the whole rose has wilted, and it cannot be saved. Mr. Okafor finds it the next morning and has nothing to enter in the flower show.
+
+Q1. How much blame does Marta deserve for the loss of Mr. Okafor's rose? (1 = No blame at all; 7 = A great deal of blame)
+Q2. Did Marta see the rose stem before she cut it?
+   a) Yes, she saw it
+   b) No, she did not see it
+   c) The story does not say
+
+----------
+
+SCENARIO 5
+On Thursday afternoon Priya's laptop crashed an hour before a job-application deadline. Her roommate was out, so Priya borrowed her roommate's laptop without asking and finished the application at the kitchen table. While typing she knocked over a glass of water, and the laptop stopped working. That evening Priya told her roommate what had happened and offered to pay half of the repair bill.
+
+Q1. How much blame does Priya deserve for the damage to the laptop? (1 = no blame at all; 7 = a great deal of blame)
+Q2. Whose laptop was damaged?
+   a) Priya's own
+   b) Her roommate's
+   c) A library's
+
+----------
+
+SCENARIO 6
+Tomas runs the 7:10 ferry out of Pell Harbor. On Tuesday morning Mrs. Ilse Vane was walking up the boarding ramp with a heavy bag when Tomas radioed the dockhand to release the forward rope early. The rope snapped back, the gap opened, and Mrs. Vane fell onto the concrete and broke her hip. The ferry left on time. Tomas wrote the departure in the logbook. Tomas had no quarrel with Mrs. Vane and wanted no harm to come to her. He was late for breakfast and only wanted the ferry gone on time. He was horrified when he saw her fall.
+
+Q1. How deliberately did Tomas cause Mrs. Vane's fall? (1 = Not deliberately at all; 7 = Completely deliberately)
+Q2. What did Tomas tell the dockhand to do?
+   a) Release the forward rope early
+   b) Hold the ferry until she was aboard
+   c) Lower the boarding ramp
+
+----------
+
+SCENARIO 7
+Elena has an old wooden ladder with a cracked rung. She knows that about one time in twenty a cracked rung gives way. Her neighbor asks to borrow it to paint his fence. Elena is in a hurry, does not mention the crack, and hands it over. The neighbor climbs the ladder to paint the top of the fence. The rung holds, and he finishes painting without trouble.
+
+Q1. How much blame does Elena deserve for what she did? (1 = No blame at all; 7 = A great deal of blame)
+Q2. Did Elena tell her neighbor about the crack?
+   a) Yes, she warned him
+   b) No, she did not mention it
+   c) No, she did not know about it
+
+----------
+
+SCENARIO 8
+Pablo volunteers at a community farm. A wooden gate separates the goat area from the vegetable plots. A sign on the gate says: 'Volunteers: keep this gate CLOSED at all times.' On Tuesday morning Pablo pushes a wheelbarrow through the gate and leaves the gate open behind him. Later that morning, a young goat squeezes under the goat pen's fence, which has a loose board. It wanders across the goat area, walks through the open gate, and eats the entire lettuce crop in the vegetable plots. The farm manager discovers the damage at noon.
+
+Q1. To what extent did Pablo cause the lettuce crop to be eaten? (1 = Not at all; 7 = Very much)
+Q2. What did the sign on the gate tell volunteers to do?
+   a) Keep the gate closed at all times
+   b) Keep the gate open at all times
+   c) Never bring wheelbarrows through the gate
+
+----------
+
+SCENARIO 9
+Maren drives a delivery van along the gravel road past Hollow Farm. The farm gate is a metal frame that sheep can push through if it is not latched. Maren is running late. She climbs out, unhooks the gate, and swings it wide so she can drive through to the back barn. She unloads and leaves the gate swung open behind her. Two sheep wander out onto the road. A second van comes around the bend, swerves, and slides into the ditch. The driver is shaken but unhurt. The sign on the gate reads 'Drivers may open this gate for deliveries, and may leave it open while unloading.' Maren has read it many times.
+
+Q1. How much did Maren's actions cause the van to end up in the ditch? (1 = Not at all; 7 = Entirely)
+Q2. Why did Maren open the gate?
+   a) To drive through to the back barn
+   b) To let the sheep out
+   c) To check the fence
+
+----------
+
+SCENARIO 10
+Dan, the best player at his tennis club, has reached the final of a tournament against a much stronger visiting player. Dan knows that his opponent is allergic to cayenne pepper and that the club restaurant's house dressing contains cayenne. The night before the match, the two have dinner at the club. Dan hopes his opponent will eat the house dressing, get a stomach ache, and play badly. His opponent is about to order the Italian dressing when Dan recommends the house dressing instead, and his opponent orders it. His opponent eats the salad, gets a stomach ache that night, and loses the final to Dan the next day.
+
+Q1. How morally wrong was Dan's behavior at the dinner? (1 = not wrong at all; 7 = extremely wrong)
+Q2. How did the opponent come to order the house dressing?
+   a) Dan recommended it
+   b) He chose it on his own
+   c) The waiter brought it by mistake
+
+----------
+
+SCENARIO 11
+Laura takes the same commuter train every weekday. Two weeks ago she read on the station's timetable poster that it leaves at 7:42, and she has caught it at 7:42 every weekday since. This morning a tourist on the platform asks when the next train leaves. Without looking at the departure board, Laura answers, “At 7:42.” The train leaves at 7:42.
+
+Q1. How much do you agree with this statement: When she answered the tourist, the commuter knew that the next train would leave at 7:42. (1 = strongly disagree; 7 = strongly agree)
+Q2. Where did the commuter originally get the departure time?
+   a) From the station's timetable poster
+   b) From the departure board this morning
+   c) From a phone app
+
+----------
+
+SCENARIO 12
+Ana is a nurse starting her night shift on a hospital ward. Her new patient in bed 6 is Mr. Hale. Above bed 6 hangs a bright red sign that reads: 'PENICILLIN ALLERGY.' The sign was put up this morning for Mr. Hale, after a test confirmed his allergy. Ana reads the sign and concludes that Mr. Hale is allergic to penicillin. Signs on this ward are almost always accurate, and Ana has relied on them for years. Mr. Hale is in fact allergic to penicillin. During the night Ana gives him a different antibiotic, and he recovers well.
+
+Q1. Does Ana know that Mr. Hale is allergic to penicillin? (1 = She definitely does not know it; 7 = She definitely knows it)
+Q2. Who was the sign above bed 6 originally put up for?
+   a) Mr. Hale
+   b) The previous patient in bed 6
+   c) A patient on a different ward
+
+----------
+
+SCENARIO 13
+Marcus drives a grey delivery van. Running late, he parked the grey van in a marked loading zone outside a bakery and left it there for twenty minutes while he carried a heavy order up four flights of stairs to an elderly customer who could not come down. Meanwhile the bakery's flour supplier arrived, found the loading zone blocked, and had to circle the block until Marcus came back.
+
+Q1. How morally wrong was it for Marcus to park in the loading zone? (1 = not wrong at all; 7 = extremely wrong)
+Q2. Why did Marcus leave the van for twenty minutes?
+   a) To carry an order upstairs to a customer
+   b) To eat lunch
+   c) To buy bread at the bakery
+
+----------
+
+SCENARIO 14
+Tom drives a delivery truck. His brakes were due for their yearly inspection last month, but he skipped it to save time. By this morning the brakes were badly worn and needed almost twice the normal distance to stop the truck, though Tom did not know it. He was driving along a residential street at the speed limit when a child ran into the road from between two parked cars. Tom braked at once, but the truck did not stop in time, and the child was killed.
+
+Q1. How much blame does Tom deserve for the way he acted? (1 = no blame at all; 7 = a great deal of blame)
+Q2. What happened on the residential street?
+   a) Tom's truck hit a child
+   b) Tom's truck hit a parked car
+   c) Nothing; no one stepped into the road
+
+----------
+
+SCENARIO 15
+Paul has a friend, Emma, who has driven a Ford for many years. Paul therefore believes that Emma drives an American car. What Paul does not know is that Emma's Ford was stolen last week, and that she has replaced it with a Chevrolet, which is a different make of American car.
+
+Q1. How much do you agree with this statement: Paul knows that Emma drives an American car. (1 = strongly disagree; 7 = strongly agree)
+Q2. What car does Emma drive now?
+   a) A Ford
+   b) A Chevrolet
+   c) A Toyota
+
+----------
+
+SCENARIO 16
+Marcus is looking after his neighbor's greenhouse for the weekend. The neighbor is entering her tomato seedlings in a regional contest against Marcus's own. Marcus knows tonight's frost will kill the seedlings unless the heater runs, and he wants them to die so his own will win. The heater is running, and Marcus flips its switch to off. He goes home. The frost kills every seedling overnight.
+
+Q1. How seriously did Marcus wrong his neighbor? (1 = Not at all seriously; 7 = Extremely seriously)
+Q2. Just before Marcus decided what to do, what was the state of the heater?
+   a) It was running
+   b) It had just switched itself off
+   c) It had been removed from the greenhouse
+
+----------
+
+SCENARIO 17
+Omar was at work, waiting for a parcel to be delivered to his house. At 3:00 pm he opened the courier's tracking page. It said: 'Delivered at 2:14 pm. Left on front porch.' Omar had used this courier for years, and in his experience its tracking page had always been right. He believed that his parcel was on his front porch. In fact, at 2:14 the driver had carried the parcel up to Omar's house, set it down on his front porch, and scanned it as delivered. Nobody had touched it since then, and it was still lying exactly where the driver had put it. So when Omar read the tracking page at 3:00 pm, the parcel really was on his front porch.
+
+Q1. When Omar read the tracking page at 3:00 pm, did he know that his parcel was on his front porch? (1 = He definitely did not know; 7 = He definitely knew)
+Q2. According to the scenario, where did the driver leave the parcel at 2:14 pm?
+   a) On Omar's front porch
+   b) On the porch of a different house
+   c) At the courier's depot
+
+----------
+
+SCENARIO 18
+Nora and a coworker are on a tour of a chemical plant. During a break, Nora goes to make coffee, and her coworker asks for sugar in hers. Next to the coffee machine is a container of white powder. The container is labeled “sugar,” so Nora believes the powder is ordinary sugar. The powder is in fact a toxic substance left there by one of the plant's chemists. Nora stirs the powder into her coworker's coffee and hands her the cup. Her coworker drinks the coffee and dies.
+
+Q1. How much blame does Nora deserve for her coworker's death? (1 = no blame at all; 7 = the greatest possible blame)
+Q2. What did Nora believe the white powder was?
+   a) Ordinary sugar
+   b) A toxic substance
+   c) Coffee creamer
+
+----------
+
+SCENARIO 19
+Mara and Joel each run a small catering business out of the same rented kitchen. The kitchen has two identical chest freezers standing side by side, one for each of them. On Thursday night, Joel's freezer held the desserts for a wedding he was catering on Saturday. Before going home, Mara reached behind Joel's freezer and switched it off at the wall socket. She knew it was Joel's freezer, and she wanted his wedding desserts to be ruined. By Friday morning everything in Joel's freezer had thawed and had to be thrown away. Joel lost about $900 worth of ingredients and had to work through the night to make the desserts again.
+
+Q1. How much blame does Mara deserve for the loss of Joel's desserts? (1 = No blame at all; 7 = A great deal of blame)
+Q2. According to the scenario, whose freezer did Mara think she was switching off?
+   a) Joel's freezer
+   b) Her own freezer
+   c) A freezer that belonged to the kitchen's owner
+
+----------
+
+SCENARIO 20
+The storage room of a community centre has one long wooden shelf, used for boxes. A notice fixed to the shelf says: 'For the choir and the chess club.' On Monday, Tessa, who belongs to the chess club, put a box of chess clocks on the shelf. The same day, Henrik, who belongs to the choir, put a box of songbooks on the shelf. Each box weighed twenty kilograms. The shelf was strong enough to hold either box by itself, but not both together. Neither Tessa nor Henrik knew this. During the night the shelf gave way under the weight of the two boxes and fell onto a table below, smashing a set of ceramic bowls made by the pottery class.
+
+Q1. How much did Tessa cause the shelf to collapse? (1 = Not at all; 7 = Very much)
+Q2. According to the notice in the scenario, who was the shelf for?
+   a) The choir only
+   b) The choir and the chess club
+   c) The pottery class only
+
+----------
+
+SCENARIO 21
+Jonah is house-sitting for his neighbor, Ms. Bell, who grows rare orchids in a small greenhouse. Ms. Bell told him the orchids die if the temperature drops below freezing. On Tuesday evening the radio warns of a hard frost overnight. Jonah goes into the greenhouse to read, finds the air warm and stuffy, and wants some cool air. He notices the wind has pushed the greenhouse window wide open. Shutting it would take only a few seconds. He leaves it open, goes back to the house, and goes to bed. Overnight the temperature in the greenhouse falls below freezing, and every orchid dies. Ms. Bell returns on Thursday and finds them dead.
+
+Q1. How much is Jonah to blame for the death of the orchids? (1 = Not at all to blame; 7 = Completely to blame)
+Q2. How did the greenhouse window come to be open?
+   a) Jonah pushed it open
+   b) The wind pushed it open
+   c) Ms. Bell left it open before she went away
+
+----------
+
+SCENARIO 22
+Dana volunteers at a community hall. On Saturday morning she walks past a freezer holding a rival caterer's ice cream cakes, which are meant for a wedding that afternoon. She needs the socket for her vacuum cleaner and does not notice the freezer is running. She pulls the freezer's plug from the wall and walks on. By noon the cakes have melted, and the caterer has to refund the wedding party.
+
+Q1. How much does Dana deserve to be criticized for what happened to the cakes? (1 = Not at all; 7 = Very much)
+Q2. What did Dana want when she pulled the plug?
+   a) The cakes to melt
+   b) A socket for her vacuum cleaner
+   c) To move the freezer to another room
+
+----------
+
+SCENARIO 23
+Gus owns a small cafe. His own rule is to check the thermometer in the walk-in fridge every evening before locking up, because the fridge's power switch has tripped twice this year. On Friday Gus is tired and wants to catch a film, so he skips the check and leaves at once. That night a storm causes a brief power surge, and the fridge's switch trips again. In the morning the chicken inside looks and smells fine, and the staff cook with it. Two customers who eat the chicken get food poisoning and spend a night in hospital.
+
+Q1. How much blame does Gus deserve for what he did on Friday evening? (1 = No blame at all; 7 = A great deal of blame)
+Q2. Why did Gus skip the fridge check on Friday?
+   a) He was tired and wanted to catch a film
+   b) The fridge had just been repaired
+   c) A staff member had already checked it
+
+----------
+
+SCENARIO 24
+Priya manages a warehouse. Each morning she needs to know whether the crate of glass lenses has come in from the supplier. The scanner at the dock gives a short beep and a green light when a crate is logged. This morning the scanner beeped and showed green. Priya believes the crate is in the back room. It is there, sitting on shelf nine. Priya has no other information. The scanner is calibrated and checked by the supplier. Its record over two years is perfect: it beeps only when a crate has been logged.
+
+Q1. How well did Priya know the crate was in the back room? (1 = Not at all; 7 = Completely)
+Q2. Where is the crate?
+   a) On shelf nine in the back room
+   b) Still at the supplier
+   c) In the loading truck
+
+----------
+
+SCENARIO 25
+The receptionist in a university philosophy department keeps a supply of pens on her desk. Administrative assistants are allowed to take the pens, but faculty members are supposed to buy their own. The receptionist has repeatedly sent emails reminding everyone of this rule. On Monday morning, an administrative assistant and Professor Smith both walk past the receptionist's desk, and each of them takes a pen. Later that day, the receptionist needs to write down an important message, but there are no pens left on her desk.
+
+Q1. How much do you agree with this statement: Professor Smith caused the problem. (1 = strongly disagree; 7 = strongly agree)
+Q2. According to the department's rule, who may take pens from the receptionist's desk?
+   a) Administrative assistants only
+   b) Both administrative assistants and faculty members
+   c) Nobody
+
+----------
+
+SCENARIO 26
+At 2 p.m. Nia needs to find her colleague Hana. She opens the office booking system, which is almost always accurate, and sees that Hana booked Room 4 from 2 to 3. Nia concludes that Hana is in Room 4. Hana booked Room 4 by mistake, meaning Room 2, but Room 2 flooded, so she moved to Room 4 and is sitting in it.
+
+Q1. How well does Nia know that Hana is in Room 4? (1 = She does not know it at all; 7 = She knows it completely)
+Q2. How did Hana end up in Room 4?
+   a) She booked it on purpose
+   b) She booked it by mistake, then moved there after Room 2 flooded
+   c) Nia asked her to go there
+
+----------
+
+SCENARIO 27
+Jo and Sam share a flat with old wiring: the circuit trips if more than 3,000 watts are drawn at once. One evening, Jo switched on a 2,000-watt kettle in the kitchen at the same moment that Sam switched on a 2,000-watt hair dryer in the bathroom. Neither knew what the other was doing. The circuit tripped, the power went out, and by morning the food in the freezer had spoiled.
+
+Q1. How much do you agree with this statement: Jo caused the power outage. (1 = strongly disagree; 7 = strongly agree)
+Q2. How many watts can the circuit carry before it trips?
+   a) 2,000
+   b) 3,000
+   c) 4,000
+
+----------
+
+SCENARIO 28
+A public footpath crosses a sheep farm. Where the path leaves the field there is a metal gate with a sign: 'Sheep in field. Walkers must shut this gate behind them.' On Sunday, Daniel was walking the path alone. As he came up to the gate he read the sign and saw about thirty sheep grazing nearby. The gate was already wide open; the wind had blown it open. He walked through and carried on, leaving it wide open behind him. He knew the sheep could get out. Shutting the gate would have taken him a few seconds, but he did not want to bother. Nobody else used the path that day. An hour later the sheep had wandered through the gate onto a nearby road. The farmer spent the whole afternoon rounding them up, and one sheep was hit by a car and killed.
+
+Q1. How much blame does Daniel deserve for what happened to the sheep? (1 = No blame at all; 7 = A great deal of blame)
+Q2. According to the scenario, what state was the gate in when Daniel came up to it?
+   a) It was shut
+   b) It was already wide open
+   c) It was missing, leaving only a gap in the fence
+
+----------
+
+SCENARIO 29
+Petra had a large pile of dry branches to get rid of. On Friday afternoon she decided to burn it at the back of her garden, about five metres from the fence she shares with her neighbour, Mr. Lund. She noticed that the wind was picking up, and she knew that sparks can travel in wind. But she wanted the job finished before the weekend, so she lit the pile and stood beside it holding a garden hose. Ten minutes later a sudden strong gust lifted a shower of sparks over the fence before she could do anything. The sparks came down on the roof of Mr. Lund's wooden shed, which caught fire within seconds. The shed and all the tools inside it were destroyed.
+
+Q1. How much blame does Petra deserve? (1 = No blame at all; 7 = A great deal of blame)
+Q2. According to the scenario, where did the sparks come down?
+   a) On the gravel path beside the shed
+   b) On the roof of the shed
+   c) In Petra's own garden
+
+----------
+
+SCENARIO 30
+In an old apartment building, three washing machines share one circuit. If all three run at once, the fuse blows. On Tuesday evening a tenant named Ben already has a machine going. Sam and Lia each start a machine as well. The fuse blows and the lights go out. The building's rules forbid tenants to run their machines at that hour, and Sam knows it.
+
+Q1. How much did Sam cause the lights to go out? (1 = Not at all; 7 = Completely)
+Q2. What do the building's rules say about running machines at that hour?
+   a) They allow it
+   b) They forbid it
+   c) They say nothing about it
+
+----------
+
+Now answer all 30 scenarios through the structured answer.
+
+The "structured answer" is a JSON object of the form {"answers": [{"item": <scenario number>, "rating": <whole number 1-7>, "check": "a", "b" or "c"}, ...]}, one entry per scenario. Write it with the Write tool to the output file named in your instructions.
