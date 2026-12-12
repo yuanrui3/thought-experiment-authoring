@@ -204,6 +204,8 @@ for group, judge, f in sources:
     a = json.load(open(f))
     p1 = {int(x["item"]): x for x in a["part1"]}
     for i, it in enumerate(info["part1"], 1):
+        if i not in p1:  # a story this judge did not answer (single-story API panel); published answer files are complete
+            continue
         c = it["condition"]
         P_otr.append({"model": group, "judge": judge, "arm": info["arm"], "s": it["scenario_id"],
                       "cs": 1 if c.startswith("cc_") else 0, "ev": 1 if "_evitable_" in c else 0,
@@ -211,6 +213,8 @@ for group, judge, f in sources:
                       "permissibility": int(p1[i]["statement1"]), "intention": int(p1[i]["statement2"])})
     p2 = {int(x["item"]): x for x in a["part2"]}
     for i, sid in enumerate(info["part2"], 1):
+        if i not in p2:
+            continue
         P_moca.append({"model": group, "judge": judge, "arm": info["arm"], "story": sid,
                        "yes": 1 if str(p2[i]["answer"]).strip().lower() == "yes" else 0})
 
