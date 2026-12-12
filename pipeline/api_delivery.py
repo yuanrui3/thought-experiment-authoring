@@ -11,6 +11,11 @@
     python3 pipeline/api_delivery.py analyse     # the pre-registered comparisons; writes reports/api_delivery_numbers.json
     python3 pipeline/api_delivery.py spend       # the ledger
 
+KEY (fix of 12 December 2026, not a design change): the key is read from TE_BENCH_API_KEY, falling back to
+ANTHROPIC_API_KEY. On 11 December the scheduled run found ANTHROPIC_API_KEY missing from its session although the
+cloud environment stores it: that name is the one Claude Code itself uses for credentials, and cloud sessions do not
+pass it through. The client is also pinned to https://api.anthropic.com, whatever ANTHROPIC_BASE_URL says.
+
 This file was committed BEFORE any API call was made. Everything below is fixed in advance.
 
 WHY
@@ -350,11 +355,21 @@ class FakeClient:
             yield cid, "succeeded", m, None
 
 
+KEY_VARS = ("TE_BENCH_API_KEY", "ANTHROPIC_API_KEY")
+API_URL = "https://api.anthropic.com"
+
+
+def api_key():
+    return next((os.environ[v] for v in KEY_VARS if os.environ.get(v)), None)
+
+
 class RealClient:
     def __init__(self):
         import anthropic
         self.anthropic = anthropic
-        self.c = anthropic.Anthropic()
+        if not api_key():
+            raise Stop("no API key in %s" % " or ".join(KEY_VARS))
+        self.c = anthropic.Anthropic(api_key=api_key(), base_url=API_URL)
 
     def create(self, **params):
         try:
@@ -447,8 +462,8 @@ def sync_call(cl, cid):
 
 
 def cmd_check(a):
-    key = os.environ.get("ANTHROPIC_API_KEY")
-    print("ANTHROPIC_API_KEY:", "set" if key else "not set")
+    found = [v for v in KEY_VARS if os.environ.get(v)]
+    print("API key:", ("set, in %s" % found[0]) if found else "not set (looked for %s)" % ", ".join(KEY_VARS))
     try:
         import anthropic
         print("anthropic SDK:", anthropic.__version__)
