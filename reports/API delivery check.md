@@ -6,7 +6,7 @@
 
 **Q1, the agent wrapper: no detectable delivery effect.** The same 80 batches, sent as bare Messages API calls with no tools and no Claude Code prompt, give the same item gaps as the subagent panels. They agree with panel 2 as well as panel 1 does.
 
-**Q2, batching: a batching effect for all three models tested (Haiku, Sonnet, Opus).** Asked about one scenario per call, each model's item gaps move away from its own batched answers by two to five times what panel-to-panel noise allows. The overall size of the gaps does not shift. It is which items get the bigger gaps that changes.
+**Q2, batching: a batching effect for all three models tested (Haiku, Sonnet, Opus).** Asked about one scenario per call, each model's item gaps move away from its own batched answers by two to five times what panel-to-panel noise allows. The overall size of the gaps does not shift. It is which items get the bigger gaps that changes. **Fable, added afterwards at the owner's request, shows a batching effect too, by the other route.** Its item ordering holds (noise ratio 1.4× its reference), but its gaps shrink by 0.20 points [−0.38, −0.04] when it reads one scenario at a time (see the addendum).
 
 **As fixed in advance, no score, verdict or headline changes.** The pilot's headline stays the pooled two-panel subagent result: Fable 83.9, Opus 80.6, Sonnet 73.2, Haiku 56.8. Whether future rounds use API judges is the owner's decision.
 
@@ -156,11 +156,36 @@ Each item's share of a model's NR(C, B) is its squared gap difference over the s
 
 The fix: a model counts in C, for both `score.py` and Q2, only if its single-scenario answers cover every pair in both versions. In the event single-opus ran, so the fix excluded nothing (`C_models_excluded_incomplete` is empty). It is recorded in commit 732acd2. Nothing else in the script, the prompts, the batch texts, `score.py` or any existing score was changed.
 
+## Addendum: Fable's single-scenario panel (12 December)
+
+*Run at the owner's request after seeing the results above: "go ahead with the single-scenario panel for Fable too". The addendum to the design (C-F, same prompts, settings, retry rule, budget cap and verdict rule as C) was committed in 21464c1 before any Fable single call. Numbers are in `reports/api_delivery_fable_numbers.json`, built by `python3 pipeline/api_delivery.py analyse-fable` (seed 20261212). The answers are run `pilot-api-single-fable` in `judgments.csv`. Nothing above was recomputed.*
+
+**What ran.** A1's 20 Fable judges, with the same personas and versions as B, one scenario per call: 2 synchronous smoke calls, then 598 through the Batches API. All 600 scenarios were answered, and every call ended normally. There were no refusals, no API errors, no retries, no missing scenarios and no bug fixes.
+
+**Q2, Fable: batching effect, but by the other route.**
+
+| Model | Scenarios | NR(C, B) | NR(A1, A2) | Ratio | Correlation C vs B | Magnitude C − B | Verdict |
+|---|---|---|---|---|---|---|---|
+| Fable | 600 | 0.90 | 0.63 | 1.4× | 0.969 | −0.20 [−0.38, −0.04] | batching effect |
+| Haiku *(above)* | 600 | 1.90 | 0.87 | 2.2× | 0.817 | +0.22 [−0.12, +0.56] | batching effect |
+| Sonnet *(above)* | 600 | 3.83 | 0.76 | 5.0× | 0.908 | +0.03 [−0.28, +0.35] | batching effect |
+| Opus *(above)* | 600 | 2.39 | 0.82 | 2.9× | 0.956 | −0.05 [−0.28, +0.17] | batching effect |
+
+- **Fable's item-by-item gaps hold up when it reads one scenario at a time.** Its noise ratio is 1.4 times its panel-to-panel reference, under the 1.5× bar for "no detectable" and well under the 2× bar for an effect. Its correlation with its batched gaps (0.969) is the highest of the four models.
+- **But its gaps shrink overall.** Over the 25 authored and classic items, Fable's mean |gap| is 0.20 points smaller alone than batched, and the interval excludes 0. That passes the fixed rule's magnitude test (|shift| ≥ 0.15, interval excluding 0), so the verdict is **batching effect**.
+- **So all four models show a batching effect, but not the same one.** Haiku, Sonnet and Opus reshuffle which items get the bigger gaps while the overall size stays put. Fable keeps its ordering and shrinks the gaps. The interval's upper end (−0.04) is close to 0, so this verdict is less firm than Sonnet's or Opus's.
+- **Rating profile, C-F against B:** mean rating 5.07 against 4.96 (+0.11, the same direction as the other three models). 22% of ratings are at 1 or 7, against 21%. Cells with all ratings identical: 0% under both.
+- **Comprehension:** 100% (600 of 600).
+
+**Context only, not a test, and it changes nothing:** `score.py` on all four models' single-scenario answers (`out/pilot_api_single_all/`) gives Fable 84.1, Sonnet 73.3, Opus 72.7, Haiku 53.7. With Fable as a fourth judge, Sonnet's composite comes back to its batched level (65.3 on three judges above). Like the three-model figures, these are not comparable to the headline.
+
+**Spend.** This stage cost $4.16: the smoke test $0.03 and the batch $4.13 (projected $3.88, 6% over). The new total is **$10.02 of the $16.70 cap**, at list price × 1.25 (about $8.02 at list price).
+
 ## Caveats
 
 - **One API panel.** B is a single 80-judge panel on A1's personas and orders. Its agreement with A2 is the real test, and that is one comparison of 30 items.
 - **The wrapper test covers delivery, not reasoning effort.** The subagent judges of A1 and A2 ran at Claude Code's default settings (`effort` = `default` in `judgments.csv`; only the original 15 November panel ran at low effort). The API calls used each model's API default, with structured output. *(Corrected 12 December: this line first said the subagents ran at low reasoning effort.)* Q1 finds no difference, but it can't separate these parts of the wrapper from each other.
 - **C changes two things at once:** one scenario per call, and the header reworded for one scenario (SINGLE_EDITS). The reword is minimal, but it is not zero.
 - **Q2's thresholds are per model, with 20 judges each.** NR estimates on 30 items are noisy. Haiku's verdict is near its threshold; Sonnet's and Opus's are not.
-- **No Fable under C, by design.** The batching question is open for Fable.
+- **No Fable under C, by design.** The batching question was open for Fable until the addendum above. There it was answered by a separate run (C-F), added after the other results were seen, though under a design committed before any Fable call.
 - **Accounting prices.** All spend figures are list prices of 3 November × 1.25, as the design fixed. The bill can differ if prices changed.

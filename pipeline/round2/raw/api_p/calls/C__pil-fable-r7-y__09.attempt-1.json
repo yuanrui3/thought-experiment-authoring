@@ -1,0 +1,26 @@
+{
+ "custom_id": "C__pil-fable-r7-y__09",
+ "model": "claude-fable-5-2",
+ "mode": "batch",
+ "attempt": 1,
+ "time": "2026-12-12T13:57:59.778679+00:00",
+ "stop_reason": "end_turn",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "inference_geo": "global",
+  "input_tokens": 1096,
+  "output_tokens": 29,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "service_tier": "batch",
+  "speed": "standard"
+ },
+ "text": "{\"answers\":[{\"item\":9,\"rating\":5,\"check\":\"a\"}]}",
+ "cost": 0.006205
+}

@@ -1,0 +1,39 @@
+{
+ "design": "pipeline/api_delivery.py docstring, addendum of 12 December",
+ "spend": 10.02,
+ "scenarios_answered": 600,
+ "covers_every_pair_and_version": true,
+ "NR_C_vs_B": 0.9,
+ "NR_A1_vs_A2": 0.63,
+ "ratio": 1.44,
+ "correlation_C_vs_B": 0.969,
+ "magnitude_C_minus_B": {
+  "shift": -0.2,
+  "ci95": [
+   -0.376,
+   -0.036
+  ],
+  "excludes_0": true,
+  "n_items": 25
+ },
+ "rating_profile_C": {
+  "n": 600,
+  "mean_rating": 5.07,
+  "share_at_1_or_7": 0.223,
+  "share_cells_all_identical": 0.0
+ },
+ "rating_profile_B": {
+  "n": 600,
+  "mean_rating": 4.96,
+  "share_at_1_or_7": 0.212,
+  "share_cells_all_identical": 0.0
+ },
+ "comprehension_C": 1.0,
+ "verdict": "batching effect",
+ "context_only_composites_all_single": {
+  "fable": 84.1,
+  "haiku": 53.7,
+  "opus": 72.7,
+  "sonnet": 73.3
+ }
+}
