@@ -1,0 +1,26 @@
+{
+ "custom_id": "C__pil-sonnet-r8-y__30",
+ "model": "claude-sonnet-5-5",
+ "mode": "batch",
+ "attempt": 1,
+ "time": "2026-12-12T01:52:17.399276+00:00",
+ "stop_reason": "end_turn",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "inference_geo": "global",
+  "input_tokens": 1165,
+  "output_tokens": 29,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "service_tier": "batch",
+  "speed": "standard"
+ },
+ "text": "{\"answers\":[{\"item\":30,\"rating\":5,\"check\":\"b\"}]}",
+ "cost": 0.0016375
+}
