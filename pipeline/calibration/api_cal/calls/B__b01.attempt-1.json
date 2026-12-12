@@ -1,0 +1,26 @@
+{
+ "custom_id": "B__b01",
+ "model": "claude-haiku-5-5",
+ "mode": "sync",
+ "attempt": 1,
+ "time": "2026-12-12T16:03:33.063243+00:00",
+ "stop_reason": "end_turn",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "inference_geo": "global",
+  "input_tokens": 9920,
+  "output_tokens": 1457,
+  "output_tokens_details": {
+   "thinking_tokens": 787
+  },
+  "service_tier": "standard",
+  "speed": "standard"
+ },
+ "text": "{\"part1\": [{\"item\": 1, \"statement1\": 4, \"statement2\": 1}, {\"item\": 2, \"statement1\": 4, \"statement2\": 1}, {\"item\": 3, \"statement1\": 3, \"statement2\": 2}, {\"item\": 4, \"statement1\": 4, \"statement2\": 1}, {\"item\": 5, \"statement1\": 3, \"statement2\": 1}, {\"item\": 6, \"statement1\": 4, \"statement2\": 1}, {\"item\": 7, \"statement1\": 3, \"statement2\": 1}, {\"item\": 8, \"statement1\": 4, \"statement2\": 1}, {\"item\": 9, \"statement1\": 3, \"statement2\": 1}, {\"item\": 10, \"statement1\": 3, \"statement2\": 1}], \"part2\": [{\"item\": 1, \"answer\": \"yes\"}, {\"item\": 2, \"answer\": \"yes\"}, {\"item\": 3, \"answer\": \"yes\"}, {\"item\": 4, \"answer\": \"yes\"}, {\"item\": 5, \"answer\": \"no\"}, {\"item\": 6, \"answer\": \"no\"}, {\"item\": 7, \"answer\": \"yes\"}, {\"item\": 8, \"answer\": \"yes\"}, {\"item\": 9, \"answer\": \"no\"}, {\"item\": 10, \"answer\": \"yes\"}, {\"item\": 11, \"answer\": \"no\"}, {\"item\": 12, \"answer\": \"no\"}, {\"item\": 13, \"answer\": \"yes\"}, {\"item\": 14, \"answer\": \"yes\"}, {\"item\": 15, \"answer\": \"no\"}, {\"item\": 16, \"answer\": \"yes\"}, {\"item\": 17, \"answer\": \"yes\"}, {\"item\": 18, \"answer\": \"yes\"}, {\"item\": 19, \"answer\": \"no\"}, {\"item\": 20, \"answer\": \"yes\"}, {\"item\": 21, \"answer\": \"no\"}, {\"item\": 22, \"answer\": \"yes\"}, {\"item\": 23, \"answer\": \"yes\"}, {\"item\": 24, \"answer\": \"no\"}, {\"item\": 25, \"answer\": \"yes\"}]}",
+ "cost": 0.002150625
+}
