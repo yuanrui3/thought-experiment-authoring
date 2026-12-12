@@ -1,0 +1,111 @@
+{
+ "entries": [
+  {
+   "custom_id": "B__pil-fable-r1-x",
+   "attempt": 1,
+   "model": "claude-fable-5-2",
+   "mode": "sync",
+   "cost": 0.12442999999999999
+  },
+  {
+   "custom_id": "B__pil-fable-r1-y",
+   "attempt": 1,
+   "model": "claude-fable-5-2",
+   "mode": "sync",
+   "cost": 0.15502
+  },
+  {
+   "custom_id": "B__pil-opus-r1-x",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "sync",
+   "cost": 0.062045
+  },
+  {
+   "custom_id": "B__pil-opus-r1-y",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "sync",
+   "cost": 0.06225
+  },
+  {
+   "custom_id": "B__pil-sonnet-r1-x",
+   "attempt": 1,
+   "model": "claude-sonnet-5-5",
+   "mode": "sync",
+   "cost": 0.03116
+  },
+  {
+   "custom_id": "B__pil-sonnet-r1-y",
+   "attempt": 1,
+   "model": "claude-sonnet-5-5",
+   "mode": "sync",
+   "cost": 0.031035
+  },
+  {
+   "custom_id": "B__pil-haiku-r1-x",
+   "attempt": 1,
+   "model": "claude-haiku-5-5",
+   "mode": "sync",
+   "cost": 0.002163875
+  },
+  {
+   "custom_id": "B__pil-haiku-r1-y",
+   "attempt": 1,
+   "model": "claude-haiku-5-5",
+   "mode": "sync",
+   "cost": 0.002094625
+  },
+  {
+   "custom_id": "C__pil-opus-r1-x__01",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "sync",
+   "cost": 0.007775
+  },
+  {
+   "custom_id": "C__pil-opus-r1-x__02",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "sync",
+   "cost": 0.00618
+  },
+  {
+   "custom_id": "C__pil-sonnet-r1-x__01",
+   "attempt": 1,
+   "model": "claude-sonnet-5-5",
+   "mode": "sync",
+   "cost": 0.0031474999999999997
+  },
+  {
+   "custom_id": "C__pil-sonnet-r1-x__02",
+   "attempt": 1,
+   "model": "claude-sonnet-5-5",
+   "mode": "sync",
+   "cost": 0.0032875
+  },
+  {
+   "custom_id": "C__pil-haiku-r1-x__01",
+   "attempt": 1,
+   "model": "claude-haiku-5-5",
+   "mode": "sync",
+   "cost": 0.00021575
+  },
+  {
+   "custom_id": "C__pil-haiku-r1-x__02",
+   "attempt": 1,
+   "model": "claude-haiku-5-5",
+   "mode": "sync",
+   "cost": 0.000225125
+  }
+ ],
+ "pending": [
+  {
+   "batch": "msgbatch_01AZM4N89CH6LnEzBBaC3DnJ",
+   "stage": "batched",
+   "n": 72,
+   "projected": 2.115893250000001,
+   "submitted": "2026-12-12T01:46:56.354877+00:00"
+  }
+ ]
+}

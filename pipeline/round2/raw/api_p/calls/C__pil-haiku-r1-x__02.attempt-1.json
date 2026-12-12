@@ -1,0 +1,26 @@
+{
+ "custom_id": "C__pil-haiku-r1-x__02",
+ "model": "claude-haiku-5-5",
+ "mode": "sync",
+ "attempt": 1,
+ "time": "2026-12-12T01:46:48.394184+00:00",
+ "stop_reason": "end_turn",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "inference_geo": "global",
+  "input_tokens": 1091,
+  "output_tokens": 142,
+  "output_tokens_details": {
+   "thinking_tokens": 111
+  },
+  "service_tier": "standard",
+  "speed": "standard"
+ },
+ "text": "{\"answers\": [{\"item\": 2, \"rating\": 7, \"check\": \"b\"}]}",
+ "cost": 0.000225125
+}

@@ -743,9 +743,30 @@ def cmd_analyse(a):
     res["B_models"] = [alias[m] for m in models_b]
     res["B_judges"] = len({r["judge_id"] for r in rb})
     # score.py outputs (author composites); all four models, or B's models only if Fable is missing
-    for run, out in ((RUN_B, "pilot_api"), (RUN_C, "pilot_api_single")):
-        if score.load_judgments(JUDGMENTS, run):
-            subprocess.run([sys.executable, os.path.join(ROOT, "score.py"), "--judgments", JUDGMENTS, "--run", run, "--audit-run", "main",
+    # Bug fix (12 December 2026, no design change): a model in run C counts only if its single-scenario answers cover
+    # every pair in both versions. Otherwise the smoke test's two Opus singles, when stage single-opus did not run,
+    # made score.py crash (a judge group with no ratings on most pairs) and made Q2 compare Opus on no items.
+    rc_all = score.load_judgments(JUDGMENTS, RUN_C)
+    cover = {}
+    for r in rc_all:
+        cover.setdefault(r["judge_group"].split("/")[-1], set()).add((r["pair_id"], r["version"]))
+    models_c = sorted(m for m, s in cover.items() if len(s) == 2 * len(V))
+    res["C_models"] = [alias[m] for m in models_c]
+    res["C_models_excluded_incomplete"] = {alias[m]: len([r for r in rc_all if r["judge_group"].endswith("/" + m)])
+                                           for m in cover if m not in models_c}
+    jc = JUDGMENTS
+    if res["C_models_excluded_incomplete"] and models_c:
+        jc = os.path.join(OUT, "judgments_c_complete_models.csv")
+        with open(JUDGMENTS, newline="", encoding="utf-8") as f, open(jc, "w", newline="", encoding="utf-8") as g:
+            rd = csv.DictReader(f)
+            w = csv.DictWriter(g, fieldnames=rd.fieldnames)
+            w.writeheader()
+            for r in rd:
+                if r["run_id"] == RUN_C and r["judge_group"].split("/")[-1] in models_c:
+                    w.writerow(r)
+    for run, out, jf, ok in ((RUN_B, "pilot_api", JUDGMENTS, bool(rb)), (RUN_C, "pilot_api_single", jc, bool(models_c))):
+        if ok:
+            subprocess.run([sys.executable, os.path.join(ROOT, "score.py"), "--judgments", jf, "--run", run, "--audit-run", "main",
                             "--out", os.path.join(SCORE_OUT, out), "--no-report"], check=True, stdout=subprocess.DEVNULL)
     # Q1
     B, rowsB = item_stats([RUN_B], models_b, V, rng)
@@ -777,9 +798,9 @@ def cmd_analyse(a):
             ", ".join(alias[m] for m in sorted(set(MODEL_ID.values()) - set(models_b))), ", ".join(res["B_models"]))
     res["Q1"] = q1
     # Q2
-    rc = score.load_judgments(JUDGMENTS, RUN_C)
+    rc = rc_all
     q2 = {}
-    for m in sorted({r["judge_group"].split("/")[-1] for r in rc}):
+    for m in models_c:
         al = alias[m]
         C_ = model_gaps([RUN_C], m, V, rng)
         B_ = model_gaps([RUN_B], m, V, rng)
