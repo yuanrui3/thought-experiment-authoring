@@ -9827,17 +9827,261 @@
    "model": "claude-fable-5-2",
    "mode": "batch",
    "cost": 0.004654999999999999
-  }
- ],
- "pending": [
+  },
   {
-   "batch": "msgbatch_01TVxsjS8169ruMQ7fhmbYX5",
-   "stage": "batched",
-   "n": 36,
-   "projected": 1.0324265625,
-   "submitted": "2026-12-12T16:07:56.586445+00:00"
+   "custom_id": "B__b34",
+   "attempt": 1,
+   "model": "claude-fable-5-2",
+   "mode": "batch",
+   "cost": 0.06393
+  },
+  {
+   "custom_id": "B__b04",
+   "attempt": 1,
+   "model": "claude-haiku-5-5",
+   "mode": "batch",
+   "cost": 0.0011439375000000002
+  },
+  {
+   "custom_id": "B__b32",
+   "attempt": 1,
+   "model": "claude-fable-5-2",
+   "mode": "batch",
+   "cost": 0.06462
+  },
+  {
+   "custom_id": "B__b36",
+   "attempt": 1,
+   "model": "claude-fable-5-2",
+   "mode": "batch",
+   "cost": 0.06365
+  },
+  {
+   "custom_id": "B__b13",
+   "attempt": 1,
+   "model": "claude-sonnet-5-5",
+   "mode": "batch",
+   "cost": 0.015969999999999998
+  },
+  {
+   "custom_id": "B__b37",
+   "attempt": 1,
+   "model": "claude-fable-5-2",
+   "mode": "batch",
+   "cost": 0.06434999999999999
+  },
+  {
+   "custom_id": "B__b08",
+   "attempt": 1,
+   "model": "claude-haiku-5-5",
+   "mode": "batch",
+   "cost": 0.0011564375000000001
+  },
+  {
+   "custom_id": "B__b26",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0316025
+  },
+  {
+   "custom_id": "B__b40",
+   "attempt": 1,
+   "model": "claude-fable-5-2",
+   "mode": "batch",
+   "cost": 0.06408
+  },
+  {
+   "custom_id": "B__b24",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.03263
+  },
+  {
+   "custom_id": "B__b25",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.032425
+  },
+  {
+   "custom_id": "B__b02",
+   "attempt": 1,
+   "model": "claude-haiku-5-5",
+   "mode": "batch",
+   "cost": 0.0010880625
+  },
+  {
+   "custom_id": "B__b35",
+   "attempt": 1,
+   "model": "claude-fable-5-2",
+   "mode": "batch",
+   "cost": 0.064785
+  },
+  {
+   "custom_id": "B__b22",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0316025
+  },
+  {
+   "custom_id": "B__b30",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.031685
+  },
+  {
+   "custom_id": "B__b10",
+   "attempt": 1,
+   "model": "claude-haiku-5-5",
+   "mode": "batch",
+   "cost": 0.0010462499999999999
+  },
+  {
+   "custom_id": "B__b06",
+   "attempt": 1,
+   "model": "claude-haiku-5-5",
+   "mode": "batch",
+   "cost": 0.0011258750000000001
+  },
+  {
+   "custom_id": "B__b12",
+   "attempt": 1,
+   "model": "claude-sonnet-5-5",
+   "mode": "batch",
+   "cost": 0.0160275
+  },
+  {
+   "custom_id": "B__b29",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.032659999999999995
+  },
+  {
+   "custom_id": "B__b39",
+   "attempt": 1,
+   "model": "claude-fable-5-2",
+   "mode": "batch",
+   "cost": 0.06541
+  },
+  {
+   "custom_id": "B__b18",
+   "attempt": 1,
+   "model": "claude-sonnet-5-5",
+   "mode": "batch",
+   "cost": 0.0161075
+  },
+  {
+   "custom_id": "B__b16",
+   "attempt": 1,
+   "model": "claude-sonnet-5-5",
+   "mode": "batch",
+   "cost": 0.016087499999999998
+  },
+  {
+   "custom_id": "B__b15",
+   "attempt": 1,
+   "model": "claude-sonnet-5-5",
+   "mode": "batch",
+   "cost": 0.0162625
+  },
+  {
+   "custom_id": "B__b23",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.032142500000000004
+  },
+  {
+   "custom_id": "B__b07",
+   "attempt": 1,
+   "model": "claude-haiku-5-5",
+   "mode": "batch",
+   "cost": 0.000845125
+  },
+  {
+   "custom_id": "B__b28",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.032205
+  },
+  {
+   "custom_id": "B__b20",
+   "attempt": 1,
+   "model": "claude-sonnet-5-5",
+   "mode": "batch",
+   "cost": 0.01600375
+  },
+  {
+   "custom_id": "B__b05",
+   "attempt": 1,
+   "model": "claude-haiku-5-5",
+   "mode": "batch",
+   "cost": 0.0011429374999999999
+  },
+  {
+   "custom_id": "B__b03",
+   "attempt": 1,
+   "model": "claude-haiku-5-5",
+   "mode": "batch",
+   "cost": 0.0010685
+  },
+  {
+   "custom_id": "B__b19",
+   "attempt": 1,
+   "model": "claude-sonnet-5-5",
+   "mode": "batch",
+   "cost": 0.0161975
+  },
+  {
+   "custom_id": "B__b33",
+   "attempt": 1,
+   "model": "claude-fable-5-2",
+   "mode": "batch",
+   "cost": 0.06464
+  },
+  {
+   "custom_id": "B__b14",
+   "attempt": 1,
+   "model": "claude-sonnet-5-5",
+   "mode": "batch",
+   "cost": 0.015932500000000002
+  },
+  {
+   "custom_id": "B__b17",
+   "attempt": 1,
+   "model": "claude-sonnet-5-5",
+   "mode": "batch",
+   "cost": 0.0161875
+  },
+  {
+   "custom_id": "B__b27",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0319525
+  },
+  {
+   "custom_id": "B__b38",
+   "attempt": 1,
+   "model": "claude-fable-5-2",
+   "mode": "batch",
+   "cost": 0.06335
+  },
+  {
+   "custom_id": "B__b09",
+   "attempt": 1,
+   "model": "claude-haiku-5-5",
+   "mode": "batch",
+   "cost": 0.0010828125
   }
  ],
+ "pending": [],
  "done": [
   {
    "batch": "msgbatch_01CUb2n2NeZyXeB123mdAFWf",
@@ -9846,6 +10090,14 @@
    "projected": 2.55824718749999,
    "submitted": "2026-12-12T16:04:10.945422+00:00",
    "ended": "2026-12-12T16:07:30.667461+00:00"
+  },
+  {
+   "batch": "msgbatch_01TVxsjS8169ruMQ7fhmbYX5",
+   "stage": "batched",
+   "n": 36,
+   "projected": 1.0324265625,
+   "submitted": "2026-12-12T16:07:56.586445+00:00",
+   "ended": "2026-12-12T16:10:02.076652+00:00"
   }
  ]
 }

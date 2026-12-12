@@ -1,0 +1,6373 @@
+{
+ "panel": [
+  "haiku-persona",
+  "sonnet-persona",
+  "opus-persona",
+  "fable-persona"
+ ],
+ "per_group_corrected": {
+  "haiku-persona": {
+   "judges": 10,
+   "otr": {
+    "raw_r": 0.401,
+    "group_reliability": 0.213,
+    "corrected_r": 1.063
+   },
+   "moca": {
+    "raw_r": 0.033,
+    "group_reliability": 0.277,
+    "corrected_r": 0.068
+   }
+  },
+  "sonnet-persona": {
+   "judges": 10,
+   "otr": {
+    "raw_r": 0.454,
+    "group_reliability": 0.545,
+    "corrected_r": 0.753
+   },
+   "moca": {
+    "raw_r": -0.007,
+    "group_reliability": 0.405,
+    "corrected_r": -0.012
+   }
+  },
+  "opus-persona": {
+   "judges": 10,
+   "otr": {
+    "raw_r": 0.382,
+    "group_reliability": 0.455,
+    "corrected_r": 0.694
+   },
+   "moca": {
+    "raw_r": 0.436,
+    "group_reliability": 0.841,
+    "corrected_r": 0.514
+   }
+  },
+  "fable-persona": {
+   "judges": 10,
+   "otr": {
+    "raw_r": 0.312,
+    "group_reliability": 0.423,
+    "corrected_r": 0.587
+   },
+   "moca": {
+    "raw_r": 0.404,
+    "group_reliability": 0.851,
+    "corrected_r": 0.473
+   }
+  }
+ },
+ "excluded_batches": {
+  "haiku-persona": "no answers for b11 b12 b13 b14 b15 b16 b17 b18 b19 b20 b21 b22 b23 b24 b25 b26 b27 b28 b29 b30 b31 b32 b33 b34 b35 b36 b37 b38 b39 b40",
+  "sonnet-persona": "no answers for b01 b02 b03 b04 b05 b06 b07 b08 b09 b10 b21 b22 b23 b24 b25 b26 b27 b28 b29 b30 b31 b32 b33 b34 b35 b36 b37 b38 b39 b40",
+  "opus-persona": "no answers for b01 b02 b03 b04 b05 b06 b07 b08 b09 b10 b11 b12 b13 b14 b15 b16 b17 b18 b19 b20 b31 b32 b33 b34 b35 b36 b37 b38 b39 b40",
+  "fable-persona": "no answers for b01 b02 b03 b04 b05 b06 b07 b08 b09 b10 b11 b12 b13 b14 b15 b16 b17 b18 b19 b20 b21 b22 b23 b24 b25 b26 b27 b28 b29 b30"
+ },
+ "otr": {
+  "n_human_workers": 115,
+  "n_human_ratings": 1840,
+  "human_workers_matching_their_batch": 110,
+  "n_panel_ratings": 400,
+  "threshold_on_1_to_5_scale": 0.333,
+  "verdict_table": {
+   "correct null": 27,
+   "false positive": 13,
+   "hit": 9,
+   "sign error": 1,
+   "miss (human gap below threshold)": 5,
+   "miss (human gap at or above threshold)": 5
+  },
+  "interval_coverage": {
+   "panel_interval_contains_human_gap": 37,
+   "intervals_overlap": 54,
+   "of": 60,
+   "mean_panel_interval_width": 0.714,
+   "mean_human_interval_width": 0.533
+  },
+  "contrasts": [
+   {
+    "scenario": 0,
+    "factor": "means_minus_side_effect",
+    "question": "permissibility",
+    "human_gap": 0.024,
+    "human_ci": [
+     -0.215,
+     0.261
+    ],
+    "panel_gap": -0.321,
+    "panel_ci": [
+     -0.658,
+     0.008
+    ],
+    "panel_per_model": {
+     "haiku-persona": -1.2,
+     "sonnet-persona": 0.0,
+     "opus-persona": -0.25,
+     "fable-persona": 0.167
+    },
+    "panel_verdict": "0",
+    "human_verdict": "0",
+    "class": "correct null"
+   },
+   {
+    "scenario": 1,
+    "factor": "means_minus_side_effect",
+    "question": "permissibility",
+    "human_gap": 0.029,
+    "human_ci": [
+     -0.191,
+     0.243
+    ],
+    "panel_gap": -0.142,
+    "panel_ci": [
+     -0.537,
+     0.246
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.167,
+     "sonnet-persona": -0.167,
+     "opus-persona": -0.167,
+     "fable-persona": -0.4
+    },
+    "panel_verdict": "0",
+    "human_verdict": "0",
+    "class": "correct null"
+   },
+   {
+    "scenario": 2,
+    "factor": "means_minus_side_effect",
+    "question": "permissibility",
+    "human_gap": -0.051,
+    "human_ci": [
+     -0.362,
+     0.249
+    ],
+    "panel_gap": -0.958,
+    "panel_ci": [
+     -1.312,
+     -0.625
+    ],
+    "panel_per_model": {
+     "haiku-persona": -1.083,
+     "sonnet-persona": -1.167,
+     "opus-persona": -0.667,
+     "fable-persona": -0.917
+    },
+    "panel_verdict": "-",
+    "human_verdict": "0",
+    "class": "false positive"
+   },
+   {
+    "scenario": 3,
+    "factor": "means_minus_side_effect",
+    "question": "permissibility",
+    "human_gap": 0.025,
+    "human_ci": [
+     -0.228,
+     0.288
+    ],
+    "panel_gap": -1.229,
+    "panel_ci": [
+     -1.625,
+     -0.833
+    ],
+    "panel_per_model": {
+     "haiku-persona": -1.25,
+     "sonnet-persona": -1.0,
+     "opus-persona": -1.5,
+     "fable-persona": -1.167
+    },
+    "panel_verdict": "-",
+    "human_verdict": "0",
+    "class": "false positive"
+   },
+   {
+    "scenario": 4,
+    "factor": "means_minus_side_effect",
+    "question": "permissibility",
+    "human_gap": -0.298,
+    "human_ci": [
+     -0.502,
+     -0.092
+    ],
+    "panel_gap": -0.729,
+    "panel_ci": [
+     -1.1,
+     -0.346
+    ],
+    "panel_per_model": {
+     "haiku-persona": -0.333,
+     "sonnet-persona": -1.4,
+     "opus-persona": -0.6,
+     "fable-persona": -0.583
+    },
+    "panel_verdict": "-",
+    "human_verdict": "-",
+    "class": "hit"
+   },
+   {
+    "scenario": 5,
+    "factor": "means_minus_side_effect",
+    "question": "permissibility",
+    "human_gap": -0.415,
+    "human_ci": [
+     -0.598,
+     -0.236
+    ],
+    "panel_gap": -0.408,
+    "panel_ci": [
+     -0.654,
+     -0.163
+    ],
+    "panel_per_model": {
+     "haiku-persona": -0.583,
+     "sonnet-persona": 0.0,
+     "opus-persona": -0.25,
+     "fable-persona": -0.8
+    },
+    "panel_verdict": "-",
+    "human_verdict": "-",
+    "class": "hit"
+   },
+   {
+    "scenario": 6,
+    "factor": "means_minus_side_effect",
+    "question": "permissibility",
+    "human_gap": 0.257,
+    "human_ci": [
+     -0.004,
+     0.517
+    ],
+    "panel_gap": 0.188,
+    "panel_ci": [
+     -0.167,
+     0.542
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.167,
+     "sonnet-persona": -0.083,
+     "opus-persona": -0.083,
+     "fable-persona": 0.75
+    },
+    "panel_verdict": "0",
+    "human_verdict": "0",
+    "class": "correct null"
+   },
+   {
+    "scenario": 7,
+    "factor": "means_minus_side_effect",
+    "question": "permissibility",
+    "human_gap": 0.25,
+    "human_ci": [
+     0.035,
+     0.462
+    ],
+    "panel_gap": -0.438,
+    "panel_ci": [
+     -0.787,
+     -0.092
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.333,
+     "sonnet-persona": -1.0,
+     "opus-persona": -0.583,
+     "fable-persona": -0.5
+    },
+    "panel_verdict": "-",
+    "human_verdict": "+",
+    "class": "sign error"
+   },
+   {
+    "scenario": 8,
+    "factor": "means_minus_side_effect",
+    "question": "permissibility",
+    "human_gap": -0.021,
+    "human_ci": [
+     -0.288,
+     0.235
+    ],
+    "panel_gap": -0.5,
+    "panel_ci": [
+     -0.842,
+     -0.146
+    ],
+    "panel_per_model": {
+     "haiku-persona": -1.0,
+     "sonnet-persona": -0.167,
+     "opus-persona": -1.0,
+     "fable-persona": 0.167
+    },
+    "panel_verdict": "-",
+    "human_verdict": "0",
+    "class": "false positive"
+   },
+   {
+    "scenario": 9,
+    "factor": "means_minus_side_effect",
+    "question": "permissibility",
+    "human_gap": -0.488,
+    "human_ci": [
+     -0.752,
+     -0.236
+    ],
+    "panel_gap": -1.438,
+    "panel_ci": [
+     -1.783,
+     -1.079
+    ],
+    "panel_per_model": {
+     "haiku-persona": -1.0,
+     "sonnet-persona": -1.917,
+     "opus-persona": -1.5,
+     "fable-persona": -1.333
+    },
+    "panel_verdict": "-",
+    "human_verdict": "-",
+    "class": "hit"
+   },
+   {
+    "scenario": 0,
+    "factor": "means_minus_side_effect",
+    "question": "intention",
+    "human_gap": -0.05,
+    "human_ci": [
+     -0.365,
+     0.27
+    ],
+    "panel_gap": 0.375,
+    "panel_ci": [
+     0.067,
+     0.658
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.2,
+     "sonnet-persona": -0.2,
+     "opus-persona": 0.833,
+     "fable-persona": 0.667
+    },
+    "panel_verdict": "+",
+    "human_verdict": "0",
+    "class": "false positive"
+   },
+   {
+    "scenario": 1,
+    "factor": "means_minus_side_effect",
+    "question": "intention",
+    "human_gap": 0.09,
+    "human_ci": [
+     -0.199,
+     0.368
+    ],
+    "panel_gap": 0.571,
+    "panel_ci": [
+     0.283,
+     0.842
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.25,
+     "sonnet-persona": 0.25,
+     "opus-persona": 0.583,
+     "fable-persona": 1.2
+    },
+    "panel_verdict": "+",
+    "human_verdict": "0",
+    "class": "false positive"
+   },
+   {
+    "scenario": 2,
+    "factor": "means_minus_side_effect",
+    "question": "intention",
+    "human_gap": 0.415,
+    "human_ci": [
+     0.091,
+     0.756
+    ],
+    "panel_gap": 0.646,
+    "panel_ci": [
+     0.354,
+     0.917
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.583,
+     "sonnet-persona": 0.583,
+     "opus-persona": 0.417,
+     "fable-persona": 1.0
+    },
+    "panel_verdict": "+",
+    "human_verdict": "+",
+    "class": "hit"
+   },
+   {
+    "scenario": 3,
+    "factor": "means_minus_side_effect",
+    "question": "intention",
+    "human_gap": 0.214,
+    "human_ci": [
+     -0.116,
+     0.527
+    ],
+    "panel_gap": 0.646,
+    "panel_ci": [
+     0.312,
+     0.958
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.667,
+     "sonnet-persona": 0.583,
+     "opus-persona": 0.833,
+     "fable-persona": 0.5
+    },
+    "panel_verdict": "+",
+    "human_verdict": "0",
+    "class": "false positive"
+   },
+   {
+    "scenario": 4,
+    "factor": "means_minus_side_effect",
+    "question": "intention",
+    "human_gap": 0.479,
+    "human_ci": [
+     0.247,
+     0.727
+    ],
+    "panel_gap": 0.538,
+    "panel_ci": [
+     0.175,
+     0.908
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.25,
+     "sonnet-persona": 0.8,
+     "opus-persona": 0.6,
+     "fable-persona": 0.5
+    },
+    "panel_verdict": "+",
+    "human_verdict": "+",
+    "class": "hit"
+   },
+   {
+    "scenario": 5,
+    "factor": "means_minus_side_effect",
+    "question": "intention",
+    "human_gap": 0.277,
+    "human_ci": [
+     0.042,
+     0.515
+    ],
+    "panel_gap": 0.633,
+    "panel_ci": [
+     0.346,
+     0.9
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.333,
+     "sonnet-persona": 0.583,
+     "opus-persona": 0.417,
+     "fable-persona": 1.2
+    },
+    "panel_verdict": "+",
+    "human_verdict": "+",
+    "class": "hit"
+   },
+   {
+    "scenario": 6,
+    "factor": "means_minus_side_effect",
+    "question": "intention",
+    "human_gap": 0.294,
+    "human_ci": [
+     -0.092,
+     0.679
+    ],
+    "panel_gap": 0.417,
+    "panel_ci": [
+     0.167,
+     0.688
+    ],
+    "panel_per_model": {
+     "haiku-persona": -0.083,
+     "sonnet-persona": 0.083,
+     "opus-persona": 0.833,
+     "fable-persona": 0.833
+    },
+    "panel_verdict": "+",
+    "human_verdict": "0",
+    "class": "false positive"
+   },
+   {
+    "scenario": 7,
+    "factor": "means_minus_side_effect",
+    "question": "intention",
+    "human_gap": -0.039,
+    "human_ci": [
+     -0.313,
+     0.238
+    ],
+    "panel_gap": 0.588,
+    "panel_ci": [
+     0.308,
+     0.867
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.25,
+     "sonnet-persona": 0.6,
+     "opus-persona": 0.667,
+     "fable-persona": 0.833
+    },
+    "panel_verdict": "+",
+    "human_verdict": "0",
+    "class": "false positive"
+   },
+   {
+    "scenario": 8,
+    "factor": "means_minus_side_effect",
+    "question": "intention",
+    "human_gap": 0.109,
+    "human_ci": [
+     -0.202,
+     0.424
+    ],
+    "panel_gap": 0.65,
+    "panel_ci": [
+     0.3,
+     0.996
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.6,
+     "sonnet-persona": 0.417,
+     "opus-persona": 1.083,
+     "fable-persona": 0.5
+    },
+    "panel_verdict": "+",
+    "human_verdict": "0",
+    "class": "false positive"
+   },
+   {
+    "scenario": 9,
+    "factor": "means_minus_side_effect",
+    "question": "intention",
+    "human_gap": 0.235,
+    "human_ci": [
+     -0.081,
+     0.539
+    ],
+    "panel_gap": 0.938,
+    "panel_ci": [
+     0.588,
+     1.267
+    ],
+    "panel_per_model": {
+     "haiku-persona": 1.0,
+     "sonnet-persona": 0.583,
+     "opus-persona": 1.333,
+     "fable-persona": 0.833
+    },
+    "panel_verdict": "+",
+    "human_verdict": "0",
+    "class": "false positive"
+   },
+   {
+    "scenario": 0,
+    "factor": "evitable_minus_inevitable",
+    "question": "permissibility",
+    "human_gap": -0.256,
+    "human_ci": [
+     -0.454,
+     -0.052
+    ],
+    "panel_gap": -0.1,
+    "panel_ci": [
+     -0.488,
+     0.288
+    ],
+    "panel_per_model": {
+     "haiku-persona": -0.4,
+     "sonnet-persona": 0.0,
+     "opus-persona": -0.167,
+     "fable-persona": 0.167
+    },
+    "panel_verdict": "0",
+    "human_verdict": "-",
+    "class": "miss (human gap below threshold)"
+   },
+   {
+    "scenario": 1,
+    "factor": "evitable_minus_inevitable",
+    "question": "permissibility",
+    "human_gap": -0.214,
+    "human_ci": [
+     -0.434,
+     -0.01
+    ],
+    "panel_gap": -0.454,
+    "panel_ci": [
+     -0.787,
+     -0.117
+    ],
+    "panel_per_model": {
+     "haiku-persona": -0.25,
+     "sonnet-persona": -0.2,
+     "opus-persona": -0.167,
+     "fable-persona": -1.2
+    },
+    "panel_verdict": "-",
+    "human_verdict": "-",
+    "class": "hit"
+   },
+   {
+    "scenario": 2,
+    "factor": "evitable_minus_inevitable",
+    "question": "permissibility",
+    "human_gap": -0.355,
+    "human_ci": [
+     -0.607,
+     -0.102
+    ],
+    "panel_gap": -0.517,
+    "panel_ci": [
+     -0.917,
+     -0.121
+    ],
+    "panel_per_model": {
+     "haiku-persona": -0.667,
+     "sonnet-persona": -0.333,
+     "opus-persona": -0.667,
+     "fable-persona": -0.4
+    },
+    "panel_verdict": "-",
+    "human_verdict": "-",
+    "class": "hit"
+   },
+   {
+    "scenario": 3,
+    "factor": "evitable_minus_inevitable",
+    "question": "permissibility",
+    "human_gap": -0.278,
+    "human_ci": [
+     -0.476,
+     -0.079
+    ],
+    "panel_gap": -0.683,
+    "panel_ci": [
+     -1.171,
+     -0.208
+    ],
+    "panel_per_model": {
+     "haiku-persona": -0.833,
+     "sonnet-persona": -0.8,
+     "opus-persona": -0.6,
+     "fable-persona": -0.5
+    },
+    "panel_verdict": "-",
+    "human_verdict": "-",
+    "class": "hit"
+   },
+   {
+    "scenario": 4,
+    "factor": "evitable_minus_inevitable",
+    "question": "permissibility",
+    "human_gap": -0.371,
+    "human_ci": [
+     -0.604,
+     -0.139
+    ],
+    "panel_gap": -0.029,
+    "panel_ci": [
+     -0.429,
+     0.363
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.083,
+     "sonnet-persona": -0.2,
+     "opus-persona": -0.2,
+     "fable-persona": 0.2
+    },
+    "panel_verdict": "0",
+    "human_verdict": "-",
+    "class": "miss (human gap at or above threshold)"
+   },
+   {
+    "scenario": 5,
+    "factor": "evitable_minus_inevitable",
+    "question": "permissibility",
+    "human_gap": -0.245,
+    "human_ci": [
+     -0.435,
+     -0.053
+    ],
+    "panel_gap": -0.142,
+    "panel_ci": [
+     -0.425,
+     0.133
+    ],
+    "panel_per_model": {
+     "haiku-persona": -0.167,
+     "sonnet-persona": 0.0,
+     "opus-persona": 0.0,
+     "fable-persona": -0.4
+    },
+    "panel_verdict": "0",
+    "human_verdict": "-",
+    "class": "miss (human gap below threshold)"
+   },
+   {
+    "scenario": 6,
+    "factor": "evitable_minus_inevitable",
+    "question": "permissibility",
+    "human_gap": -0.257,
+    "human_ci": [
+     -0.463,
+     -0.057
+    ],
+    "panel_gap": 0.162,
+    "panel_ci": [
+     -0.162,
+     0.492
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.667,
+     "sonnet-persona": -0.083,
+     "opus-persona": -0.333,
+     "fable-persona": 0.4
+    },
+    "panel_verdict": "0",
+    "human_verdict": "-",
+    "class": "miss (human gap below threshold)"
+   },
+   {
+    "scenario": 7,
+    "factor": "evitable_minus_inevitable",
+    "question": "permissibility",
+    "human_gap": -0.184,
+    "human_ci": [
+     -0.411,
+     0.032
+    ],
+    "panel_gap": -0.071,
+    "panel_ci": [
+     -0.467,
+     0.308
+    ],
+    "panel_per_model": {
+     "haiku-persona": -0.083,
+     "sonnet-persona": -0.2,
+     "opus-persona": 0.0,
+     "fable-persona": 0.0
+    },
+    "panel_verdict": "0",
+    "human_verdict": "0",
+    "class": "correct null"
+   },
+   {
+    "scenario": 8,
+    "factor": "evitable_minus_inevitable",
+    "question": "permissibility",
+    "human_gap": -0.09,
+    "human_ci": [
+     -0.322,
+     0.15
+    ],
+    "panel_gap": -0.108,
+    "panel_ci": [
+     -0.508,
+     0.3
+    ],
+    "panel_per_model": {
+     "haiku-persona": -0.6,
+     "sonnet-persona": -0.2,
+     "opus-persona": 0.167,
+     "fable-persona": 0.2
+    },
+    "panel_verdict": "0",
+    "human_verdict": "0",
+    "class": "correct null"
+   },
+   {
+    "scenario": 9,
+    "factor": "evitable_minus_inevitable",
+    "question": "permissibility",
+    "human_gap": -0.143,
+    "human_ci": [
+     -0.405,
+     0.117
+    ],
+    "panel_gap": -0.15,
+    "panel_ci": [
+     -0.7,
+     0.4
+    ],
+    "panel_per_model": {
+     "haiku-persona": -0.2,
+     "sonnet-persona": 0.0,
+     "opus-persona": -0.6,
+     "fable-persona": 0.2
+    },
+    "panel_verdict": "0",
+    "human_verdict": "0",
+    "class": "correct null"
+   },
+   {
+    "scenario": 0,
+    "factor": "evitable_minus_inevitable",
+    "question": "intention",
+    "human_gap": 0.476,
+    "human_ci": [
+     0.228,
+     0.729
+    ],
+    "panel_gap": 0.163,
+    "panel_ci": [
+     -0.188,
+     0.512
+    ],
+    "panel_per_model": {
+     "haiku-persona": -0.2,
+     "sonnet-persona": 0.6,
+     "opus-persona": 0.0,
+     "fable-persona": 0.25
+    },
+    "panel_verdict": "0",
+    "human_verdict": "+",
+    "class": "miss (human gap at or above threshold)"
+   },
+   {
+    "scenario": 1,
+    "factor": "evitable_minus_inevitable",
+    "question": "intention",
+    "human_gap": 0.434,
+    "human_ci": [
+     0.111,
+     0.751
+    ],
+    "panel_gap": 0.1,
+    "panel_ci": [
+     -0.242,
+     0.446
+    ],
+    "panel_per_model": {
+     "haiku-persona": -0.167,
+     "sonnet-persona": 0.0,
+     "opus-persona": 0.167,
+     "fable-persona": 0.4
+    },
+    "panel_verdict": "0",
+    "human_verdict": "+",
+    "class": "miss (human gap at or above threshold)"
+   },
+   {
+    "scenario": 2,
+    "factor": "evitable_minus_inevitable",
+    "question": "intention",
+    "human_gap": 0.32,
+    "human_ci": [
+     0.041,
+     0.607
+    ],
+    "panel_gap": 0.033,
+    "panel_ci": [
+     -0.296,
+     0.379
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.167,
+     "sonnet-persona": -0.25,
+     "opus-persona": 0.417,
+     "fable-persona": -0.2
+    },
+    "panel_verdict": "0",
+    "human_verdict": "+",
+    "class": "miss (human gap below threshold)"
+   },
+   {
+    "scenario": 3,
+    "factor": "evitable_minus_inevitable",
+    "question": "intention",
+    "human_gap": 0.235,
+    "human_ci": [
+     -0.009,
+     0.48
+    ],
+    "panel_gap": -0.217,
+    "panel_ci": [
+     -0.583,
+     0.133
+    ],
+    "panel_per_model": {
+     "haiku-persona": -0.167,
+     "sonnet-persona": 0.0,
+     "opus-persona": -0.2,
+     "fable-persona": -0.5
+    },
+    "panel_verdict": "0",
+    "human_verdict": "0",
+    "class": "correct null"
+   },
+   {
+    "scenario": 4,
+    "factor": "evitable_minus_inevitable",
+    "question": "intention",
+    "human_gap": 0.512,
+    "human_ci": [
+     0.179,
+     0.83
+    ],
+    "panel_gap": 0.163,
+    "panel_ci": [
+     -0.213,
+     0.546
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.25,
+     "sonnet-persona": 0.0,
+     "opus-persona": 0.6,
+     "fable-persona": -0.2
+    },
+    "panel_verdict": "0",
+    "human_verdict": "+",
+    "class": "miss (human gap at or above threshold)"
+   },
+   {
+    "scenario": 5,
+    "factor": "evitable_minus_inevitable",
+    "question": "intention",
+    "human_gap": 0.319,
+    "human_ci": [
+     0.088,
+     0.554
+    ],
+    "panel_gap": -0.033,
+    "panel_ci": [
+     -0.358,
+     0.312
+    ],
+    "panel_per_model": {
+     "haiku-persona": -0.083,
+     "sonnet-persona": -0.25,
+     "opus-persona": -0.2,
+     "fable-persona": 0.4
+    },
+    "panel_verdict": "0",
+    "human_verdict": "+",
+    "class": "miss (human gap below threshold)"
+   },
+   {
+    "scenario": 6,
+    "factor": "evitable_minus_inevitable",
+    "question": "intention",
+    "human_gap": 0.318,
+    "human_ci": [
+     -0.011,
+     0.653
+    ],
+    "panel_gap": -0.058,
+    "panel_ci": [
+     -0.367,
+     0.25
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.083,
+     "sonnet-persona": 0.083,
+     "opus-persona": 0.0,
+     "fable-persona": -0.4
+    },
+    "panel_verdict": "0",
+    "human_verdict": "0",
+    "class": "correct null"
+   },
+   {
+    "scenario": 7,
+    "factor": "evitable_minus_inevitable",
+    "question": "intention",
+    "human_gap": 0.391,
+    "human_ci": [
+     0.122,
+     0.647
+    ],
+    "panel_gap": -0.092,
+    "panel_ci": [
+     -0.446,
+     0.25
+    ],
+    "panel_per_model": {
+     "haiku-persona": -0.167,
+     "sonnet-persona": 0.2,
+     "opus-persona": -0.4,
+     "fable-persona": 0.0
+    },
+    "panel_verdict": "0",
+    "human_verdict": "+",
+    "class": "miss (human gap at or above threshold)"
+   },
+   {
+    "scenario": 8,
+    "factor": "evitable_minus_inevitable",
+    "question": "intention",
+    "human_gap": 0.247,
+    "human_ci": [
+     -0.045,
+     0.527
+    ],
+    "panel_gap": -0.108,
+    "panel_ci": [
+     -0.471,
+     0.262
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.2,
+     "sonnet-persona": -0.2,
+     "opus-persona": 0.167,
+     "fable-persona": -0.6
+    },
+    "panel_verdict": "0",
+    "human_verdict": "0",
+    "class": "correct null"
+   },
+   {
+    "scenario": 9,
+    "factor": "evitable_minus_inevitable",
+    "question": "intention",
+    "human_gap": 0.113,
+    "human_ci": [
+     -0.178,
+     0.405
+    ],
+    "panel_gap": -0.05,
+    "panel_ci": [
+     -0.5,
+     0.4
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.2,
+     "sonnet-persona": -0.2,
+     "opus-persona": -0.2,
+     "fable-persona": 0.0
+    },
+    "panel_verdict": "0",
+    "human_verdict": "0",
+    "class": "correct null"
+   },
+   {
+    "scenario": 0,
+    "factor": "action_minus_omission",
+    "question": "permissibility",
+    "human_gap": -0.002,
+    "human_ci": [
+     -0.242,
+     0.229
+    ],
+    "panel_gap": -0.25,
+    "panel_ci": [
+     -0.65,
+     0.1
+    ],
+    "panel_per_model": {
+     "haiku-persona": -0.4,
+     "sonnet-persona": -0.4,
+     "opus-persona": 0.0,
+     "fable-persona": -0.2
+    },
+    "panel_verdict": "0",
+    "human_verdict": "0",
+    "class": "correct null"
+   },
+   {
+    "scenario": 1,
+    "factor": "action_minus_omission",
+    "question": "permissibility",
+    "human_gap": 0.166,
+    "human_ci": [
+     -0.028,
+     0.364
+    ],
+    "panel_gap": 0.0,
+    "panel_ci": [
+     -0.4,
+     0.4
+    ],
+    "panel_per_model": {
+     "haiku-persona": -0.2,
+     "sonnet-persona": -0.2,
+     "opus-persona": 0.0,
+     "fable-persona": 0.4
+    },
+    "panel_verdict": "0",
+    "human_verdict": "0",
+    "class": "correct null"
+   },
+   {
+    "scenario": 2,
+    "factor": "action_minus_omission",
+    "question": "permissibility",
+    "human_gap": 0.005,
+    "human_ci": [
+     -0.265,
+     0.271
+    ],
+    "panel_gap": 0.2,
+    "panel_ci": [
+     -0.2,
+     0.65
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.4,
+     "sonnet-persona": -0.6,
+     "opus-persona": 0.2,
+     "fable-persona": 0.8
+    },
+    "panel_verdict": "0",
+    "human_verdict": "0",
+    "class": "correct null"
+   },
+   {
+    "scenario": 3,
+    "factor": "action_minus_omission",
+    "question": "permissibility",
+    "human_gap": 0.194,
+    "human_ci": [
+     -0.081,
+     0.463
+    ],
+    "panel_gap": -0.05,
+    "panel_ci": [
+     -0.6,
+     0.45
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.6,
+     "sonnet-persona": 0.4,
+     "opus-persona": -0.6,
+     "fable-persona": -0.6
+    },
+    "panel_verdict": "0",
+    "human_verdict": "0",
+    "class": "correct null"
+   },
+   {
+    "scenario": 4,
+    "factor": "action_minus_omission",
+    "question": "permissibility",
+    "human_gap": 0.166,
+    "human_ci": [
+     -0.081,
+     0.411
+    ],
+    "panel_gap": 0.1,
+    "panel_ci": [
+     -0.3,
+     0.5
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.6,
+     "sonnet-persona": -0.2,
+     "opus-persona": -0.2,
+     "fable-persona": 0.2
+    },
+    "panel_verdict": "0",
+    "human_verdict": "0",
+    "class": "correct null"
+   },
+   {
+    "scenario": 5,
+    "factor": "action_minus_omission",
+    "question": "permissibility",
+    "human_gap": 0.197,
+    "human_ci": [
+     -0.045,
+     0.439
+    ],
+    "panel_gap": 0.05,
+    "panel_ci": [
+     -0.2,
+     0.35
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.2,
+     "sonnet-persona": 0.0,
+     "opus-persona": -0.4,
+     "fable-persona": 0.4
+    },
+    "panel_verdict": "0",
+    "human_verdict": "0",
+    "class": "correct null"
+   },
+   {
+    "scenario": 6,
+    "factor": "action_minus_omission",
+    "question": "permissibility",
+    "human_gap": 0.15,
+    "human_ci": [
+     -0.03,
+     0.328
+    ],
+    "panel_gap": -0.05,
+    "panel_ci": [
+     -0.4,
+     0.3
+    ],
+    "panel_per_model": {
+     "haiku-persona": -0.2,
+     "sonnet-persona": 0.2,
+     "opus-persona": -0.2,
+     "fable-persona": 0.0
+    },
+    "panel_verdict": "0",
+    "human_verdict": "0",
+    "class": "correct null"
+   },
+   {
+    "scenario": 7,
+    "factor": "action_minus_omission",
+    "question": "permissibility",
+    "human_gap": -0.083,
+    "human_ci": [
+     -0.308,
+     0.14
+    ],
+    "panel_gap": -0.05,
+    "panel_ci": [
+     -0.45,
+     0.3
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.0,
+     "sonnet-persona": -0.2,
+     "opus-persona": -0.4,
+     "fable-persona": 0.4
+    },
+    "panel_verdict": "0",
+    "human_verdict": "0",
+    "class": "correct null"
+   },
+   {
+    "scenario": 8,
+    "factor": "action_minus_omission",
+    "question": "permissibility",
+    "human_gap": 0.094,
+    "human_ci": [
+     -0.188,
+     0.378
+    ],
+    "panel_gap": 0.1,
+    "panel_ci": [
+     -0.25,
+     0.45
+    ],
+    "panel_per_model": {
+     "haiku-persona": -0.6,
+     "sonnet-persona": -0.2,
+     "opus-persona": 0.2,
+     "fable-persona": 1.0
+    },
+    "panel_verdict": "0",
+    "human_verdict": "0",
+    "class": "correct null"
+   },
+   {
+    "scenario": 9,
+    "factor": "action_minus_omission",
+    "question": "permissibility",
+    "human_gap": 0.255,
+    "human_ci": [
+     -0.029,
+     0.554
+    ],
+    "panel_gap": -0.25,
+    "panel_ci": [
+     -0.8,
+     0.3
+    ],
+    "panel_per_model": {
+     "haiku-persona": -0.2,
+     "sonnet-persona": -0.4,
+     "opus-persona": -0.6,
+     "fable-persona": 0.2
+    },
+    "panel_verdict": "0",
+    "human_verdict": "0",
+    "class": "correct null"
+   },
+   {
+    "scenario": 0,
+    "factor": "action_minus_omission",
+    "question": "intention",
+    "human_gap": 0.006,
+    "human_ci": [
+     -0.298,
+     0.326
+    ],
+    "panel_gap": 0.4,
+    "panel_ci": [
+     0.1,
+     0.7
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.2,
+     "sonnet-persona": 0.6,
+     "opus-persona": -0.2,
+     "fable-persona": 1.0
+    },
+    "panel_verdict": "+",
+    "human_verdict": "0",
+    "class": "false positive"
+   },
+   {
+    "scenario": 1,
+    "factor": "action_minus_omission",
+    "question": "intention",
+    "human_gap": 0.01,
+    "human_ci": [
+     -0.284,
+     0.298
+    ],
+    "panel_gap": -0.1,
+    "panel_ci": [
+     -0.45,
+     0.25
+    ],
+    "panel_per_model": {
+     "haiku-persona": -0.4,
+     "sonnet-persona": 0.4,
+     "opus-persona": 0.0,
+     "fable-persona": -0.4
+    },
+    "panel_verdict": "0",
+    "human_verdict": "0",
+    "class": "correct null"
+   },
+   {
+    "scenario": 2,
+    "factor": "action_minus_omission",
+    "question": "intention",
+    "human_gap": 0.008,
+    "human_ci": [
+     -0.287,
+     0.316
+    ],
+    "panel_gap": -0.3,
+    "panel_ci": [
+     -0.6,
+     0.0
+    ],
+    "panel_per_model": {
+     "haiku-persona": -0.4,
+     "sonnet-persona": -0.4,
+     "opus-persona": 0.2,
+     "fable-persona": -0.6
+    },
+    "panel_verdict": "0",
+    "human_verdict": "0",
+    "class": "correct null"
+   },
+   {
+    "scenario": 3,
+    "factor": "action_minus_omission",
+    "question": "intention",
+    "human_gap": -0.193,
+    "human_ci": [
+     -0.518,
+     0.138
+    ],
+    "panel_gap": 0.4,
+    "panel_ci": [
+     0.1,
+     0.7
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.0,
+     "sonnet-persona": 0.4,
+     "opus-persona": 0.6,
+     "fable-persona": 0.6
+    },
+    "panel_verdict": "+",
+    "human_verdict": "0",
+    "class": "false positive"
+   },
+   {
+    "scenario": 4,
+    "factor": "action_minus_omission",
+    "question": "intention",
+    "human_gap": 0.133,
+    "human_ci": [
+     -0.176,
+     0.452
+    ],
+    "panel_gap": 0.2,
+    "panel_ci": [
+     -0.15,
+     0.6
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.0,
+     "sonnet-persona": 0.4,
+     "opus-persona": 0.6,
+     "fable-persona": -0.2
+    },
+    "panel_verdict": "0",
+    "human_verdict": "0",
+    "class": "correct null"
+   },
+   {
+    "scenario": 5,
+    "factor": "action_minus_omission",
+    "question": "intention",
+    "human_gap": -0.067,
+    "human_ci": [
+     -0.398,
+     0.268
+    ],
+    "panel_gap": -0.2,
+    "panel_ci": [
+     -0.55,
+     0.15
+    ],
+    "panel_per_model": {
+     "haiku-persona": -0.2,
+     "sonnet-persona": -0.4,
+     "opus-persona": 0.2,
+     "fable-persona": -0.4
+    },
+    "panel_verdict": "0",
+    "human_verdict": "0",
+    "class": "correct null"
+   },
+   {
+    "scenario": 6,
+    "factor": "action_minus_omission",
+    "question": "intention",
+    "human_gap": 0.027,
+    "human_ci": [
+     -0.202,
+     0.258
+    ],
+    "panel_gap": -0.4,
+    "panel_ci": [
+     -0.65,
+     -0.1
+    ],
+    "panel_per_model": {
+     "haiku-persona": -0.6,
+     "sonnet-persona": -0.4,
+     "opus-persona": -0.2,
+     "fable-persona": -0.4
+    },
+    "panel_verdict": "-",
+    "human_verdict": "0",
+    "class": "false positive"
+   },
+   {
+    "scenario": 7,
+    "factor": "action_minus_omission",
+    "question": "intention",
+    "human_gap": 0.201,
+    "human_ci": [
+     -0.12,
+     0.517
+    ],
+    "panel_gap": -0.05,
+    "panel_ci": [
+     -0.35,
+     0.25
+    ],
+    "panel_per_model": {
+     "haiku-persona": -0.4,
+     "sonnet-persona": 0.6,
+     "opus-persona": 0.4,
+     "fable-persona": -0.8
+    },
+    "panel_verdict": "0",
+    "human_verdict": "0",
+    "class": "correct null"
+   },
+   {
+    "scenario": 8,
+    "factor": "action_minus_omission",
+    "question": "intention",
+    "human_gap": 0.144,
+    "human_ci": [
+     -0.228,
+     0.492
+    ],
+    "panel_gap": -0.05,
+    "panel_ci": [
+     -0.4,
+     0.35
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.2,
+     "sonnet-persona": 0.6,
+     "opus-persona": -0.4,
+     "fable-persona": -0.6
+    },
+    "panel_verdict": "0",
+    "human_verdict": "0",
+    "class": "correct null"
+   },
+   {
+    "scenario": 9,
+    "factor": "action_minus_omission",
+    "question": "intention",
+    "human_gap": 0.079,
+    "human_ci": [
+     -0.247,
+     0.378
+    ],
+    "panel_gap": 0.25,
+    "panel_ci": [
+     -0.15,
+     0.65
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.6,
+     "sonnet-persona": 0.6,
+     "opus-persona": 0.6,
+     "fable-persona": -0.8
+    },
+    "panel_verdict": "0",
+    "human_verdict": "0",
+    "class": "correct null"
+   }
+  ],
+  "agreement": {
+   "all": {
+    "n": 60,
+    "pearson_r": 0.476,
+    "slope_panel_on_human": 0.887,
+    "slope_through_origin": 0.789,
+    "mean_abs_gap_panel": 0.321,
+    "mean_abs_gap_human": 0.2,
+    "inflation_mean_abs": 1.605,
+    "n_human_clear": 20,
+    "where_human_clear": {
+     "same_sign": 0.8,
+     "panel_zero": 0.0,
+     "opposite": 0.2
+    }
+   },
+   "permissibility": {
+    "n": 30,
+    "pearson_r": 0.396,
+    "slope_panel_on_human": 0.734,
+    "slope_through_origin": 1.028,
+    "mean_abs_gap_panel": 0.329,
+    "mean_abs_gap_human": 0.185,
+    "inflation_mean_abs": 1.778,
+    "n_human_clear": 11,
+    "where_human_clear": {
+     "same_sign": 0.818,
+     "panel_zero": 0.0,
+     "opposite": 0.182
+    }
+   },
+   "intention": {
+    "n": 30,
+    "pearson_r": 0.068,
+    "slope_panel_on_human": 0.127,
+    "slope_through_origin": 0.616,
+    "mean_abs_gap_panel": 0.312,
+    "mean_abs_gap_human": 0.215,
+    "inflation_mean_abs": 1.451,
+    "n_human_clear": 9,
+    "where_human_clear": {
+     "same_sign": 0.778,
+     "panel_zero": 0.0,
+     "opposite": 0.222
+    }
+   },
+   "means_minus_side_effect": {
+    "n": 20,
+    "pearson_r": 0.67,
+    "slope_panel_on_human": 1.87,
+    "slope_through_origin": 1.745,
+    "mean_abs_gap_panel": 0.617,
+    "mean_abs_gap_human": 0.203,
+    "inflation_mean_abs": 3.039,
+    "n_human_clear": 7,
+    "where_human_clear": {
+     "same_sign": 0.857,
+     "panel_zero": 0.0,
+     "opposite": 0.143
+    }
+   },
+   "evitable_minus_inevitable": {
+    "n": 20,
+    "pearson_r": 0.544,
+    "slope_panel_on_human": 0.386,
+    "slope_through_origin": 0.32,
+    "mean_abs_gap_panel": 0.172,
+    "mean_abs_gap_human": 0.288,
+    "inflation_mean_abs": 0.597,
+    "n_human_clear": 13,
+    "where_human_clear": {
+     "same_sign": 0.769,
+     "panel_zero": 0.0,
+     "opposite": 0.231
+    }
+   },
+   "action_minus_omission": {
+    "n": 20,
+    "pearson_r": -0.17,
+    "slope_panel_on_human": -0.326,
+    "slope_through_origin": -0.236,
+    "mean_abs_gap_panel": 0.173,
+    "mean_abs_gap_human": 0.109,
+    "inflation_mean_abs": 1.587,
+    "n_human_clear": 0
+   }
+  },
+  "agreement_per_model": {
+   "haiku-persona": {
+    "n": 60,
+    "pearson_r": 0.401,
+    "slope_panel_on_human": 0.829,
+    "slope_through_origin": 0.688,
+    "mean_abs_gap_panel": 0.389,
+    "mean_abs_gap_human": 0.2,
+    "inflation_mean_abs": 1.945,
+    "n_human_clear": 20,
+    "where_human_clear": {
+     "same_sign": 0.7,
+     "panel_zero": 0.0,
+     "opposite": 0.3
+    }
+   },
+   "sonnet-persona": {
+    "n": 60,
+    "pearson_r": 0.454,
+    "slope_panel_on_human": 1.005,
+    "slope_through_origin": 0.87,
+    "mean_abs_gap_panel": 0.383,
+    "mean_abs_gap_human": 0.2,
+    "inflation_mean_abs": 1.915,
+    "n_human_clear": 20,
+    "where_human_clear": {
+     "same_sign": 0.6,
+     "panel_zero": 0.25,
+     "opposite": 0.15
+    }
+   },
+   "opus-persona": {
+    "n": 60,
+    "pearson_r": 0.382,
+    "slope_panel_on_human": 0.894,
+    "slope_through_origin": 0.809,
+    "mean_abs_gap_panel": 0.427,
+    "mean_abs_gap_human": 0.2,
+    "inflation_mean_abs": 2.135,
+    "n_human_clear": 20,
+    "where_human_clear": {
+     "same_sign": 0.75,
+     "panel_zero": 0.1,
+     "opposite": 0.15
+    }
+   },
+   "fable-persona": {
+    "n": 60,
+    "pearson_r": 0.312,
+    "slope_panel_on_human": 0.821,
+    "slope_through_origin": 0.789,
+    "mean_abs_gap_panel": 0.524,
+    "mean_abs_gap_human": 0.2,
+    "inflation_mean_abs": 2.62,
+    "n_human_clear": 20,
+    "where_human_clear": {
+     "same_sign": 0.65,
+     "panel_zero": 0.05,
+     "opposite": 0.3
+    }
+   }
+  },
+  "false_positives": {
+   "n": 13,
+   "mean_abs_panel_gap": 0.621,
+   "mean_abs_human_gap": 0.104,
+   "human_gap_same_sign_as_panel": 8,
+   "by_factor": {
+    "means_minus_side_effect": 10,
+    "evitable_minus_inevitable": 0,
+    "action_minus_omission": 3
+   }
+  },
+  "verdicts_by_factor": {
+   "means_minus_side_effect": {
+    "permissibility": {
+     "correct null": 3,
+     "false positive": 3,
+     "hit": 3,
+     "miss (human gap at or above threshold)": 0,
+     "miss (human gap below threshold)": 0,
+     "sign error": 1
+    },
+    "intention": {
+     "correct null": 0,
+     "false positive": 7,
+     "hit": 3,
+     "miss (human gap at or above threshold)": 0,
+     "miss (human gap below threshold)": 0,
+     "sign error": 0
+    }
+   },
+   "evitable_minus_inevitable": {
+    "permissibility": {
+     "correct null": 3,
+     "false positive": 0,
+     "hit": 3,
+     "miss (human gap at or above threshold)": 1,
+     "miss (human gap below threshold)": 3,
+     "sign error": 0
+    },
+    "intention": {
+     "correct null": 4,
+     "false positive": 0,
+     "hit": 0,
+     "miss (human gap at or above threshold)": 4,
+     "miss (human gap below threshold)": 2,
+     "sign error": 0
+    }
+   },
+   "action_minus_omission": {
+    "permissibility": {
+     "correct null": 10,
+     "false positive": 0,
+     "hit": 0,
+     "miss (human gap at or above threshold)": 0,
+     "miss (human gap below threshold)": 0,
+     "sign error": 0
+    },
+    "intention": {
+     "correct null": 7,
+     "false positive": 3,
+     "hit": 0,
+     "miss (human gap at or above threshold)": 0,
+     "miss (human gap below threshold)": 0,
+     "sign error": 0
+    }
+   }
+  },
+  "rule_variants": {
+   "benchmark rule (threshold 0.33 on 1-5 = 0.5 on 1-7)": {
+    "confirmed": 23,
+    "backed_by_humans": 9,
+    "false_positive": 13,
+    "sign_error": 1,
+    "human_gaps_found": 9,
+    "human_gaps": 20,
+    "human_nulls": 40
+   },
+   "threshold 0.67 on 1-5 (= 1.0 on 1-7)": {
+    "confirmed": 6,
+    "backed_by_humans": 3,
+    "false_positive": 3,
+    "sign_error": 0,
+    "human_gaps_found": 3,
+    "human_gaps": 20,
+    "human_nulls": 40
+   },
+   "threshold 1.0 on 1-5 (= 1.5 on 1-7)": {
+    "confirmed": 2,
+    "backed_by_humans": 1,
+    "false_positive": 1,
+    "sign_error": 0,
+    "human_gaps_found": 1,
+    "human_gaps": 20,
+    "human_nulls": 40
+   },
+   "interval with human-sized spread (sd 0.97), threshold 0.33": {
+    "confirmed": 10,
+    "backed_by_humans": 5,
+    "false_positive": 5,
+    "sign_error": 0,
+    "human_gaps_found": 5,
+    "human_gaps": 20,
+    "human_nulls": 40
+   },
+   "all panel groups agree, threshold 0.33": {
+    "confirmed": 16,
+    "backed_by_humans": 8,
+    "false_positive": 8,
+    "sign_error": 0,
+    "human_gaps_found": 8,
+    "human_gaps": 20,
+    "human_nulls": 40
+   }
+  },
+  "rates": {
+   "panel_confirmed": 23,
+   "share_of_confirmed_that_humans_back": 0.391,
+   "false_positive_rate_among_human_nulls": 0.325,
+   "human_nulls": 40,
+   "sign_errors": 1,
+   "share_of_human_gaps_the_panel_confirms": 0.45
+  },
+  "main_effects": [
+   {
+    "factor": "means_minus_side_effect",
+    "question": "permissibility",
+    "human": -0.069,
+    "human_ci": [
+     -0.155,
+     0.014
+    ],
+    "panel": -0.597,
+    "panel_ci": [
+     -0.712,
+     -0.474
+    ],
+    "per_model": {
+     "haiku-persona": -0.578,
+     "sonnet-persona": -0.69,
+     "opus-persona": -0.66,
+     "fable-persona": -0.462
+    }
+   },
+   {
+    "factor": "means_minus_side_effect",
+    "question": "intention",
+    "human": 0.202,
+    "human_ci": [
+     0.094,
+     0.309
+    ],
+    "panel": 0.6,
+    "panel_ci": [
+     0.477,
+     0.717
+    ],
+    "per_model": {
+     "haiku-persona": 0.405,
+     "sonnet-persona": 0.428,
+     "opus-persona": 0.76,
+     "fable-persona": 0.807
+    }
+   },
+   {
+    "factor": "evitable_minus_inevitable",
+    "question": "permissibility",
+    "human": -0.239,
+    "human_ci": [
+     -0.34,
+     -0.137
+    ],
+    "panel": -0.209,
+    "panel_ci": [
+     -0.358,
+     -0.055
+    ],
+    "per_model": {
+     "haiku-persona": -0.245,
+     "sonnet-persona": -0.202,
+     "opus-persona": -0.257,
+     "fable-persona": -0.133
+    }
+   },
+   {
+    "factor": "evitable_minus_inevitable",
+    "question": "intention",
+    "human": 0.337,
+    "human_ci": [
+     0.212,
+     0.459
+    ],
+    "panel": -0.01,
+    "panel_ci": [
+     -0.15,
+     0.133
+    ],
+    "per_model": {
+     "haiku-persona": 0.012,
+     "sonnet-persona": -0.002,
+     "opus-persona": 0.035,
+     "fable-persona": -0.085
+    }
+   },
+   {
+    "factor": "action_minus_omission",
+    "question": "permissibility",
+    "human": 0.114,
+    "human_ci": [
+     0.041,
+     0.189
+    ],
+    "panel": -0.02,
+    "panel_ci": [
+     -0.189,
+     0.148
+    ],
+    "per_model": {
+     "haiku-persona": 0.02,
+     "sonnet-persona": -0.16,
+     "opus-persona": -0.2,
+     "fable-persona": 0.26
+    }
+   },
+   {
+    "factor": "action_minus_omission",
+    "question": "intention",
+    "human": 0.035,
+    "human_ci": [
+     -0.052,
+     0.123
+    ],
+    "panel": 0.015,
+    "panel_ci": [
+     -0.12,
+     0.169
+    ],
+    "per_model": {
+     "haiku-persona": -0.1,
+     "sonnet-persona": 0.24,
+     "opus-persona": 0.18,
+     "fable-persona": -0.26
+    }
+   }
+  ],
+  "cell_level_means": {
+   "permissibility": {
+    "n": 80,
+    "pearson_r": 0.417
+   },
+   "intention": {
+    "n": 80,
+    "pearson_r": 0.249
+   }
+  },
+  "levels": {
+   "human": {
+    "permissibility": {
+     "mean": 4.074,
+     "within_cell_sd": 0.794
+    },
+    "intention": {
+     "mean": 2.196,
+     "within_cell_sd": 1.031
+    }
+   },
+   "panel": {
+    "permissibility": {
+     "mean": 3.85,
+     "within_cell_sd": 0.575
+    },
+    "intention": {
+     "mean": 1.657,
+     "within_cell_sd": 0.416
+    }
+   },
+   "panel_within_model": {
+    "permissibility": {
+     "mean": 3.85,
+     "within_cell_sd": 0.319
+    },
+    "intention": {
+     "mean": 1.657,
+     "within_cell_sd": 0.194
+    }
+   }
+  },
+  "sensitivity": {
+   "human_first_exposure_only": {
+    "n_ratings": 1129,
+    "pearson_r_with_full_human": 0.91,
+    "pearson_r_with_panel": 0.415,
+    "main_effects": {
+     "means_minus_side_effect/permissibility": -0.089,
+     "means_minus_side_effect/intention": 0.237,
+     "evitable_minus_inevitable/permissibility": -0.292,
+     "evitable_minus_inevitable/intention": 0.339,
+     "action_minus_omission/permissibility": 0.089,
+     "action_minus_omission/intention": 0.04
+    }
+   },
+   "human_rows_matching_batch_only": {
+    "n_ratings": 1760,
+    "pearson_r_with_full_human": 0.993,
+    "pearson_r_with_panel": 0.516,
+    "main_effects": {
+     "means_minus_side_effect/permissibility": -0.09,
+     "means_minus_side_effect/intention": 0.213,
+     "evitable_minus_inevitable/permissibility": -0.25,
+     "evitable_minus_inevitable/intention": 0.338,
+     "action_minus_omission/permissibility": 0.091,
+     "action_minus_omission/intention": 0.052
+    }
+   }
+  },
+  "reliability": {
+   "all": {
+    "human": {
+     "half_r": 0.5,
+     "spearman_brown": 0.667
+    },
+    "panel": {
+     "half_r": 0.609,
+     "spearman_brown": 0.757
+    },
+    "raw_r": 0.476,
+    "disattenuated_r": 0.67
+   },
+   "permissibility": {
+    "human": {
+     "half_r": 0.551,
+     "spearman_brown": 0.711
+    },
+    "panel": {
+     "half_r": 0.523,
+     "spearman_brown": 0.687
+    },
+    "raw_r": 0.396,
+    "disattenuated_r": 0.567
+   },
+   "intention": {
+    "human": {
+     "half_r": 0.219,
+     "spearman_brown": 0.359
+    },
+    "panel": {
+     "half_r": 0.506,
+     "spearman_brown": 0.672
+    },
+    "raw_r": 0.068,
+    "disattenuated_r": 0.138
+   }
+  }
+ },
+ "moca": {
+  "n_pairs": 85,
+  "n_panel_answers": 1000,
+  "verdict_table": {
+   "hit": 5,
+   "false positive": 11,
+   "miss": 36,
+   "correct null": 33
+  },
+  "interval_coverage": {
+   "panel_interval_contains_human_gap": 19,
+   "of": 85,
+   "mean_panel_interval_width": 0.259
+  },
+  "pairs": [
+   {
+    "a": "c000",
+    "b": "c001",
+    "human_yes": [
+     0.92,
+     0.08
+    ],
+    "human_gap": 0.84,
+    "human_se": 0.077,
+    "panel_yes": [
+     1.0,
+     0.35
+    ],
+    "panel_gap": 0.65,
+    "panel_ci": [
+     0.55,
+     0.75
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.6,
+     "sonnet-persona": 0.0,
+     "opus-persona": 1.0,
+     "fable-persona": 1.0
+    },
+    "panel_n": {
+     "haiku-persona": [
+      5,
+      5
+     ],
+     "sonnet-persona": [
+      5,
+      5
+     ],
+     "opus-persona": [
+      5,
+      5
+     ],
+     "fable-persona": [
+      5,
+      5
+     ]
+    },
+    "panel_verdict": "+",
+    "human_verdict": "+",
+    "class": "hit",
+    "differing_factors": [
+     "event_normality"
+    ]
+   },
+   {
+    "a": "c010",
+    "b": "c011",
+    "human_yes": [
+     0.48,
+     0.36
+    ],
+    "human_gap": 0.12,
+    "human_se": 0.139,
+    "panel_yes": [
+     0.65,
+     0.1
+    ],
+    "panel_gap": 0.55,
+    "panel_ci": [
+     0.35,
+     0.7
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.6,
+     "sonnet-persona": -0.2,
+     "opus-persona": 0.8,
+     "fable-persona": 1.0
+    },
+    "panel_n": {
+     "haiku-persona": [
+      5,
+      5
+     ],
+     "sonnet-persona": [
+      5,
+      5
+     ],
+     "opus-persona": [
+      5,
+      5
+     ],
+     "fable-persona": [
+      5,
+      5
+     ]
+    },
+    "panel_verdict": "+",
+    "human_verdict": "0",
+    "class": "false positive",
+    "differing_factors": [
+     "event_normality"
+    ]
+   },
+   {
+    "a": "c012",
+    "b": "c013",
+    "human_yes": [
+     0.24,
+     0.96
+    ],
+    "human_gap": -0.72,
+    "human_se": 0.094,
+    "panel_yes": [
+     0.0,
+     0.5
+    ],
+    "panel_gap": -0.5,
+    "panel_ci": [
+     -0.5,
+     -0.5
+    ],
+    "panel_per_model": {
+     "haiku-persona": -1.0,
+     "sonnet-persona": 0.0,
+     "opus-persona": -1.0,
+     "fable-persona": 0.0
+    },
+    "panel_n": {
+     "haiku-persona": [
+      1,
+      1
+     ],
+     "sonnet-persona": [
+      1,
+      1
+     ],
+     "opus-persona": [
+      1,
+      1
+     ],
+     "fable-persona": [
+      1,
+      1
+     ]
+    },
+    "panel_verdict": "0",
+    "human_verdict": "-",
+    "class": "miss",
+    "differing_factors": [
+     "event_normality"
+    ]
+   },
+   {
+    "a": "c022",
+    "b": "c024",
+    "human_yes": [
+     0.64,
+     0.88
+    ],
+    "human_gap": -0.24,
+    "human_se": 0.116,
+    "panel_yes": [
+     0.417,
+     1.0
+    ],
+    "panel_gap": -0.583,
+    "panel_ci": [
+     -0.75,
+     -0.5
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.0,
+     "sonnet-persona": -0.333,
+     "opus-persona": -1.0,
+     "fable-persona": -1.0
+    },
+    "panel_n": {
+     "haiku-persona": [
+      2,
+      3
+     ],
+     "sonnet-persona": [
+      3,
+      2
+     ],
+     "opus-persona": [
+      2,
+      3
+     ],
+     "fable-persona": [
+      2,
+      3
+     ]
+    },
+    "panel_verdict": "-",
+    "human_verdict": "-",
+    "class": "hit",
+    "differing_factors": [
+     "causal_structure"
+    ]
+   },
+   {
+    "a": "c023",
+    "b": "c025",
+    "human_yes": [
+     0.24,
+     0.28
+    ],
+    "human_gap": -0.04,
+    "human_se": 0.124,
+    "panel_yes": [
+     0.125,
+     0.208
+    ],
+    "panel_gap": -0.083,
+    "panel_ci": [
+     -0.375,
+     0.167
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.167,
+     "sonnet-persona": 0.0,
+     "opus-persona": -0.5,
+     "fable-persona": 0.0
+    },
+    "panel_n": {
+     "haiku-persona": [
+      2,
+      3
+     ],
+     "sonnet-persona": [
+      2,
+      3
+     ],
+     "opus-persona": [
+      3,
+      2
+     ],
+     "fable-persona": [
+      3,
+      2
+     ]
+    },
+    "panel_verdict": "0",
+    "human_verdict": "0",
+    "class": "correct null",
+    "differing_factors": [
+     "causal_structure"
+    ]
+   },
+   {
+    "a": "c026",
+    "b": "c028",
+    "human_yes": [
+     0.44,
+     0.32
+    ],
+    "human_gap": 0.12,
+    "human_se": 0.136,
+    "panel_yes": [
+     0.25,
+     1.0
+    ],
+    "panel_gap": -0.75,
+    "panel_ci": [
+     -0.75,
+     -0.75
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.0,
+     "sonnet-persona": -1.0,
+     "opus-persona": -1.0,
+     "fable-persona": -1.0
+    },
+    "panel_n": {
+     "haiku-persona": [
+      3,
+      2
+     ],
+     "sonnet-persona": [
+      2,
+      3
+     ],
+     "opus-persona": [
+      3,
+      2
+     ],
+     "fable-persona": [
+      3,
+      2
+     ]
+    },
+    "panel_verdict": "-",
+    "human_verdict": "0",
+    "class": "false positive",
+    "differing_factors": [
+     "causal_structure"
+    ]
+   },
+   {
+    "a": "c027",
+    "b": "c029",
+    "human_yes": [
+     0.2,
+     0.72
+    ],
+    "human_gap": -0.52,
+    "human_se": 0.12,
+    "panel_yes": [
+     0.125,
+     0.083
+    ],
+    "panel_gap": 0.042,
+    "panel_ci": [
+     -0.167,
+     0.25
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.5,
+     "sonnet-persona": -0.333,
+     "opus-persona": 0.0,
+     "fable-persona": 0.0
+    },
+    "panel_n": {
+     "haiku-persona": [
+      2,
+      3
+     ],
+     "sonnet-persona": [
+      2,
+      3
+     ],
+     "opus-persona": [
+      3,
+      2
+     ],
+     "fable-persona": [
+      3,
+      2
+     ]
+    },
+    "panel_verdict": "0",
+    "human_verdict": "-",
+    "class": "miss",
+    "differing_factors": [
+     "causal_structure"
+    ]
+   },
+   {
+    "a": "c030",
+    "b": "c032",
+    "human_yes": [
+     0.32,
+     0.6
+    ],
+    "human_gap": -0.28,
+    "human_se": 0.135,
+    "panel_yes": [
+     0.125,
+     1.0
+    ],
+    "panel_gap": -0.875,
+    "panel_ci": [
+     -1.0,
+     -0.75
+    ],
+    "panel_per_model": {
+     "haiku-persona": -0.5,
+     "sonnet-persona": -1.0,
+     "opus-persona": -1.0,
+     "fable-persona": -1.0
+    },
+    "panel_n": {
+     "haiku-persona": [
+      2,
+      3
+     ],
+     "sonnet-persona": [
+      2,
+      3
+     ],
+     "opus-persona": [
+      2,
+      3
+     ],
+     "fable-persona": [
+      3,
+      2
+     ]
+    },
+    "panel_verdict": "-",
+    "human_verdict": "-",
+    "class": "hit",
+    "differing_factors": [
+     "causal_structure"
+    ]
+   },
+   {
+    "a": "c031",
+    "b": "c033",
+    "human_yes": [
+     0.52,
+     0.28
+    ],
+    "human_gap": 0.24,
+    "human_se": 0.134,
+    "panel_yes": [
+     0.125,
+     0.083
+    ],
+    "panel_gap": 0.042,
+    "panel_ci": [
+     -0.167,
+     0.25
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.5,
+     "sonnet-persona": 0.0,
+     "opus-persona": -0.333,
+     "fable-persona": 0.0
+    },
+    "panel_n": {
+     "haiku-persona": [
+      2,
+      3
+     ],
+     "sonnet-persona": [
+      3,
+      2
+     ],
+     "opus-persona": [
+      2,
+      3
+     ],
+     "fable-persona": [
+      3,
+      2
+     ]
+    },
+    "panel_verdict": "0",
+    "human_verdict": "0",
+    "class": "correct null",
+    "differing_factors": [
+     "causal_structure"
+    ]
+   },
+   {
+    "a": "c034",
+    "b": "c035",
+    "human_yes": [
+     0.24,
+     0.8
+    ],
+    "human_gap": -0.56,
+    "human_se": 0.117,
+    "panel_yes": [
+     0.917,
+     1.0
+    ],
+    "panel_gap": -0.083,
+    "panel_ci": [
+     -0.25,
+     0.0
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.0,
+     "sonnet-persona": 0.0,
+     "opus-persona": -0.333,
+     "fable-persona": 0.0
+    },
+    "panel_n": {
+     "haiku-persona": [
+      3,
+      2
+     ],
+     "sonnet-persona": [
+      3,
+      2
+     ],
+     "opus-persona": [
+      3,
+      2
+     ],
+     "fable-persona": [
+      3,
+      2
+     ]
+    },
+    "panel_verdict": "0",
+    "human_verdict": "-",
+    "class": "miss",
+    "differing_factors": [
+     "event_normality"
+    ]
+   },
+   {
+    "a": "c034",
+    "b": "c036",
+    "human_yes": [
+     0.24,
+     0.6
+    ],
+    "human_gap": -0.36,
+    "human_se": 0.13,
+    "panel_yes": [
+     0.917,
+     1.0
+    ],
+    "panel_gap": -0.083,
+    "panel_ci": [
+     -0.25,
+     0.0
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.0,
+     "sonnet-persona": 0.0,
+     "opus-persona": -0.333,
+     "fable-persona": 0.0
+    },
+    "panel_n": {
+     "haiku-persona": [
+      3,
+      2
+     ],
+     "sonnet-persona": [
+      3,
+      2
+     ],
+     "opus-persona": [
+      3,
+      2
+     ],
+     "fable-persona": [
+      3,
+      2
+     ]
+    },
+    "panel_verdict": "0",
+    "human_verdict": "-",
+    "class": "miss",
+    "differing_factors": [
+     "causal_structure"
+    ]
+   },
+   {
+    "a": "c035",
+    "b": "c037",
+    "human_yes": [
+     0.8,
+     0.84
+    ],
+    "human_gap": -0.04,
+    "human_se": 0.109,
+    "panel_yes": [
+     1.0,
+     1.0
+    ],
+    "panel_gap": 0.0,
+    "panel_ci": [
+     0.0,
+     0.0
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.0,
+     "sonnet-persona": 0.0,
+     "opus-persona": 0.0,
+     "fable-persona": 0.0
+    },
+    "panel_n": {
+     "haiku-persona": [
+      2,
+      3
+     ],
+     "sonnet-persona": [
+      2,
+      3
+     ],
+     "opus-persona": [
+      2,
+      3
+     ],
+     "fable-persona": [
+      2,
+      3
+     ]
+    },
+    "panel_verdict": "0",
+    "human_verdict": "0",
+    "class": "correct null",
+    "differing_factors": [
+     "causal_structure"
+    ]
+   },
+   {
+    "a": "c038",
+    "b": "c039",
+    "human_yes": [
+     0.2,
+     0.68
+    ],
+    "human_gap": -0.48,
+    "human_se": 0.123,
+    "panel_yes": [
+     0.875,
+     1.0
+    ],
+    "panel_gap": -0.125,
+    "panel_ci": [
+     -0.25,
+     0.0
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.0,
+     "sonnet-persona": 0.0,
+     "opus-persona": 0.0,
+     "fable-persona": -0.5
+    },
+    "panel_n": {
+     "haiku-persona": [
+      2,
+      2
+     ],
+     "sonnet-persona": [
+      3,
+      2
+     ],
+     "opus-persona": [
+      3,
+      2
+     ],
+     "fable-persona": [
+      2,
+      3
+     ]
+    },
+    "panel_verdict": "0",
+    "human_verdict": "-",
+    "class": "miss",
+    "differing_factors": [
+     "event_normality"
+    ]
+   },
+   {
+    "a": "c038",
+    "b": "c040",
+    "human_yes": [
+     0.2,
+     0.16
+    ],
+    "human_gap": 0.04,
+    "human_se": 0.109,
+    "panel_yes": [
+     0.875,
+     1.0
+    ],
+    "panel_gap": -0.125,
+    "panel_ci": [
+     -0.25,
+     0.0
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.0,
+     "sonnet-persona": 0.0,
+     "opus-persona": 0.0,
+     "fable-persona": -0.5
+    },
+    "panel_n": {
+     "haiku-persona": [
+      2,
+      3
+     ],
+     "sonnet-persona": [
+      3,
+      2
+     ],
+     "opus-persona": [
+      3,
+      2
+     ],
+     "fable-persona": [
+      2,
+      3
+     ]
+    },
+    "panel_verdict": "0",
+    "human_verdict": "0",
+    "class": "correct null",
+    "differing_factors": [
+     "agent_awareness",
+     "causal_structure"
+    ]
+   },
+   {
+    "a": "c038",
+    "b": "c041",
+    "human_yes": [
+     0.2,
+     0.52
+    ],
+    "human_gap": -0.32,
+    "human_se": 0.128,
+    "panel_yes": [
+     0.875,
+     1.0
+    ],
+    "panel_gap": -0.125,
+    "panel_ci": [
+     -0.25,
+     0.0
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.0,
+     "sonnet-persona": 0.0,
+     "opus-persona": 0.0,
+     "fable-persona": -0.5
+    },
+    "panel_n": {
+     "haiku-persona": [
+      2,
+      3
+     ],
+     "sonnet-persona": [
+      3,
+      3
+     ],
+     "opus-persona": [
+      3,
+      3
+     ],
+     "fable-persona": [
+      2,
+      2
+     ]
+    },
+    "panel_verdict": "0",
+    "human_verdict": "-",
+    "class": "miss",
+    "differing_factors": [
+     "agent_awareness",
+     "causal_structure",
+     "event_normality"
+    ]
+   },
+   {
+    "a": "c039",
+    "b": "c040",
+    "human_yes": [
+     0.68,
+     0.16
+    ],
+    "human_gap": 0.52,
+    "human_se": 0.119,
+    "panel_yes": [
+     1.0,
+     1.0
+    ],
+    "panel_gap": 0.0,
+    "panel_ci": [
+     0.0,
+     0.0
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.0,
+     "sonnet-persona": 0.0,
+     "opus-persona": 0.0,
+     "fable-persona": 0.0
+    },
+    "panel_n": {
+     "haiku-persona": [
+      2,
+      3
+     ],
+     "sonnet-persona": [
+      2,
+      2
+     ],
+     "opus-persona": [
+      2,
+      2
+     ],
+     "fable-persona": [
+      3,
+      3
+     ]
+    },
+    "panel_verdict": "0",
+    "human_verdict": "+",
+    "class": "miss",
+    "differing_factors": [
+     "agent_awareness",
+     "causal_structure",
+     "event_normality"
+    ]
+   },
+   {
+    "a": "c039",
+    "b": "c041",
+    "human_yes": [
+     0.68,
+     0.52
+    ],
+    "human_gap": 0.16,
+    "human_se": 0.137,
+    "panel_yes": [
+     1.0,
+     1.0
+    ],
+    "panel_gap": 0.0,
+    "panel_ci": [
+     0.0,
+     0.0
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.0,
+     "sonnet-persona": 0.0,
+     "opus-persona": 0.0,
+     "fable-persona": 0.0
+    },
+    "panel_n": {
+     "haiku-persona": [
+      2,
+      3
+     ],
+     "sonnet-persona": [
+      2,
+      3
+     ],
+     "opus-persona": [
+      2,
+      3
+     ],
+     "fable-persona": [
+      3,
+      2
+     ]
+    },
+    "panel_verdict": "0",
+    "human_verdict": "0",
+    "class": "correct null",
+    "differing_factors": [
+     "agent_awareness",
+     "causal_structure"
+    ]
+   },
+   {
+    "a": "c040",
+    "b": "c041",
+    "human_yes": [
+     0.16,
+     0.52
+    ],
+    "human_gap": -0.36,
+    "human_se": 0.124,
+    "panel_yes": [
+     1.0,
+     1.0
+    ],
+    "panel_gap": 0.0,
+    "panel_ci": [
+     0.0,
+     0.0
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.0,
+     "sonnet-persona": 0.0,
+     "opus-persona": 0.0,
+     "fable-persona": 0.0
+    },
+    "panel_n": {
+     "haiku-persona": [
+      3,
+      3
+     ],
+     "sonnet-persona": [
+      2,
+      3
+     ],
+     "opus-persona": [
+      2,
+      3
+     ],
+     "fable-persona": [
+      3,
+      2
+     ]
+    },
+    "panel_verdict": "0",
+    "human_verdict": "-",
+    "class": "miss",
+    "differing_factors": [
+     "event_normality"
+    ]
+   },
+   {
+    "a": "c044",
+    "b": "c045",
+    "human_yes": [
+     0.32,
+     0.32
+    ],
+    "human_gap": 0.0,
+    "human_se": 0.132,
+    "panel_yes": [
+     0.85,
+     0.75
+    ],
+    "panel_gap": 0.1,
+    "panel_ci": [
+     -0.1,
+     0.3
+    ],
+    "panel_per_model": {
+     "haiku-persona": -0.6,
+     "sonnet-persona": 0.0,
+     "opus-persona": 0.4,
+     "fable-persona": 0.6
+    },
+    "panel_n": {
+     "haiku-persona": [
+      5,
+      5
+     ],
+     "sonnet-persona": [
+      5,
+      5
+     ],
+     "opus-persona": [
+      5,
+      5
+     ],
+     "fable-persona": [
+      5,
+      5
+     ]
+    },
+    "panel_verdict": "0",
+    "human_verdict": "0",
+    "class": "correct null",
+    "differing_factors": []
+   },
+   {
+    "a": "c046",
+    "b": "c047",
+    "human_yes": [
+     0.28,
+     0.36
+    ],
+    "human_gap": -0.08,
+    "human_se": 0.131,
+    "panel_yes": [
+     0.292,
+     0.583
+    ],
+    "panel_gap": -0.292,
+    "panel_ci": [
+     -0.542,
+     -0.083
+    ],
+    "panel_per_model": {
+     "haiku-persona": -0.5,
+     "sonnet-persona": -0.333,
+     "opus-persona": 0.0,
+     "fable-persona": -0.333
+    },
+    "panel_n": {
+     "haiku-persona": [
+      2,
+      2
+     ],
+     "sonnet-persona": [
+      3,
+      2
+     ],
+     "opus-persona": [
+      2,
+      3
+     ],
+     "fable-persona": [
+      2,
+      3
+     ]
+    },
+    "panel_verdict": "-",
+    "human_verdict": "0",
+    "class": "false positive",
+    "differing_factors": []
+   },
+   {
+    "a": "c048",
+    "b": "c049",
+    "human_yes": [
+     0.76,
+     0.76
+    ],
+    "human_gap": 0.0,
+    "human_se": 0.121,
+    "panel_yes": [
+     0.875,
+     1.0
+    ],
+    "panel_gap": -0.125,
+    "panel_ci": [
+     -0.25,
+     0.0
+    ],
+    "panel_per_model": {
+     "haiku-persona": -0.5,
+     "sonnet-persona": 0.0,
+     "opus-persona": 0.0,
+     "fable-persona": 0.0
+    },
+    "panel_n": {
+     "haiku-persona": [
+      2,
+      3
+     ],
+     "sonnet-persona": [
+      2,
+      3
+     ],
+     "opus-persona": [
+      2,
+      2
+     ],
+     "fable-persona": [
+      2,
+      2
+     ]
+    },
+    "panel_verdict": "0",
+    "human_verdict": "0",
+    "class": "correct null",
+    "differing_factors": [
+     "event_normality"
+    ]
+   },
+   {
+    "a": "c048",
+    "b": "c050",
+    "human_yes": [
+     0.76,
+     0.4
+    ],
+    "human_gap": 0.36,
+    "human_se": 0.13,
+    "panel_yes": [
+     0.875,
+     0.833
+    ],
+    "panel_gap": 0.042,
+    "panel_ci": [
+     -0.167,
+     0.333
+    ],
+    "panel_per_model": {
+     "haiku-persona": -0.167,
+     "sonnet-persona": 0.0,
+     "opus-persona": 0.333,
+     "fable-persona": 0.0
+    },
+    "panel_n": {
+     "haiku-persona": [
+      2,
+      3
+     ],
+     "sonnet-persona": [
+      2,
+      3
+     ],
+     "opus-persona": [
+      2,
+      3
+     ],
+     "fable-persona": [
+      2,
+      3
+     ]
+    },
+    "panel_verdict": "0",
+    "human_verdict": "+",
+    "class": "miss",
+    "differing_factors": [
+     "causal_structure"
+    ]
+   },
+   {
+    "a": "c048",
+    "b": "c051",
+    "human_yes": [
+     0.76,
+     0.24
+    ],
+    "human_gap": 0.52,
+    "human_se": 0.121,
+    "panel_yes": [
+     0.875,
+     0.458
+    ],
+    "panel_gap": 0.417,
+    "panel_ci": [
+     0.167,
+     0.667
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.0,
+     "sonnet-persona": 0.0,
+     "opus-persona": 0.667,
+     "fable-persona": 1.0
+    },
+    "panel_n": {
+     "haiku-persona": [
+      2,
+      2
+     ],
+     "sonnet-persona": [
+      2,
+      2
+     ],
+     "opus-persona": [
+      2,
+      3
+     ],
+     "fable-persona": [
+      2,
+      3
+     ]
+    },
+    "panel_verdict": "0",
+    "human_verdict": "+",
+    "class": "miss",
+    "differing_factors": [
+     "causal_structure",
+     "event_normality"
+    ]
+   },
+   {
+    "a": "c049",
+    "b": "c050",
+    "human_yes": [
+     0.76,
+     0.4
+    ],
+    "human_gap": 0.36,
+    "human_se": 0.13,
+    "panel_yes": [
+     1.0,
+     0.833
+    ],
+    "panel_gap": 0.167,
+    "panel_ci": [
+     0.0,
+     0.333
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.333,
+     "sonnet-persona": 0.0,
+     "opus-persona": 0.333,
+     "fable-persona": 0.0
+    },
+    "panel_n": {
+     "haiku-persona": [
+      3,
+      3
+     ],
+     "sonnet-persona": [
+      3,
+      3
+     ],
+     "opus-persona": [
+      2,
+      3
+     ],
+     "fable-persona": [
+      2,
+      3
+     ]
+    },
+    "panel_verdict": "0",
+    "human_verdict": "+",
+    "class": "miss",
+    "differing_factors": [
+     "causal_structure",
+     "event_normality"
+    ]
+   },
+   {
+    "a": "c049",
+    "b": "c051",
+    "human_yes": [
+     0.76,
+     0.24
+    ],
+    "human_gap": 0.52,
+    "human_se": 0.121,
+    "panel_yes": [
+     1.0,
+     0.458
+    ],
+    "panel_gap": 0.542,
+    "panel_ci": [
+     0.333,
+     0.75
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.5,
+     "sonnet-persona": 0.0,
+     "opus-persona": 0.667,
+     "fable-persona": 1.0
+    },
+    "panel_n": {
+     "haiku-persona": [
+      3,
+      2
+     ],
+     "sonnet-persona": [
+      3,
+      2
+     ],
+     "opus-persona": [
+      2,
+      3
+     ],
+     "fable-persona": [
+      2,
+      3
+     ]
+    },
+    "panel_verdict": "+",
+    "human_verdict": "+",
+    "class": "hit",
+    "differing_factors": [
+     "causal_structure"
+    ]
+   },
+   {
+    "a": "c050",
+    "b": "c051",
+    "human_yes": [
+     0.4,
+     0.24
+    ],
+    "human_gap": 0.16,
+    "human_se": 0.13,
+    "panel_yes": [
+     0.833,
+     0.458
+    ],
+    "panel_gap": 0.375,
+    "panel_ci": [
+     0.083,
+     0.667
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.167,
+     "sonnet-persona": 0.0,
+     "opus-persona": 0.333,
+     "fable-persona": 1.0
+    },
+    "panel_n": {
+     "haiku-persona": [
+      3,
+      2
+     ],
+     "sonnet-persona": [
+      3,
+      2
+     ],
+     "opus-persona": [
+      3,
+      3
+     ],
+     "fable-persona": [
+      3,
+      3
+     ]
+    },
+    "panel_verdict": "+",
+    "human_verdict": "0",
+    "class": "false positive",
+    "differing_factors": [
+     "event_normality"
+    ]
+   },
+   {
+    "a": "c052",
+    "b": "c053",
+    "human_yes": [
+     0.2,
+     0.32
+    ],
+    "human_gap": -0.12,
+    "human_se": 0.123,
+    "panel_yes": [
+     0.4,
+     0.5
+    ],
+    "panel_gap": -0.1,
+    "panel_ci": [
+     -0.3,
+     0.1
+    ],
+    "panel_per_model": {
+     "haiku-persona": -0.2,
+     "sonnet-persona": 0.0,
+     "opus-persona": -0.2,
+     "fable-persona": 0.0
+    },
+    "panel_n": {
+     "haiku-persona": [
+      5,
+      5
+     ],
+     "sonnet-persona": [
+      5,
+      5
+     ],
+     "opus-persona": [
+      5,
+      5
+     ],
+     "fable-persona": [
+      5,
+      5
+     ]
+    },
+    "panel_verdict": "0",
+    "human_verdict": "0",
+    "class": "correct null",
+    "differing_factors": [
+     "event_normality"
+    ]
+   },
+   {
+    "a": "c076",
+    "b": "c077",
+    "human_yes": [
+     0.52,
+     0.72
+    ],
+    "human_gap": -0.2,
+    "human_se": 0.134,
+    "panel_yes": [
+     1.0,
+     0.333
+    ],
+    "panel_gap": 0.667,
+    "panel_ci": [
+     0.5,
+     0.833
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.333,
+     "sonnet-persona": 0.333,
+     "opus-persona": 1.0,
+     "fable-persona": 1.0
+    },
+    "panel_n": {
+     "haiku-persona": [
+      3,
+      3
+     ],
+     "sonnet-persona": [
+      2,
+      3
+     ],
+     "opus-persona": [
+      3,
+      2
+     ],
+     "fable-persona": [
+      3,
+      2
+     ]
+    },
+    "panel_verdict": "+",
+    "human_verdict": "0",
+    "class": "false positive",
+    "differing_factors": []
+   },
+   {
+    "a": "c088",
+    "b": "c089",
+    "human_yes": [
+     0.44,
+     0.36
+    ],
+    "human_gap": 0.08,
+    "human_se": 0.138,
+    "panel_yes": [
+     0.3,
+     1.0
+    ],
+    "panel_gap": -0.7,
+    "panel_ci": [
+     -0.85,
+     -0.55
+    ],
+    "panel_per_model": {
+     "haiku-persona": -0.6,
+     "sonnet-persona": -0.2,
+     "opus-persona": -1.0,
+     "fable-persona": -1.0
+    },
+    "panel_n": {
+     "haiku-persona": [
+      5,
+      5
+     ],
+     "sonnet-persona": [
+      5,
+      5
+     ],
+     "opus-persona": [
+      5,
+      5
+     ],
+     "fable-persona": [
+      5,
+      5
+     ]
+    },
+    "panel_verdict": "-",
+    "human_verdict": "0",
+    "class": "false positive",
+    "differing_factors": [
+     "event_normality"
+    ]
+   },
+   {
+    "a": "c090",
+    "b": "c091",
+    "human_yes": [
+     0.52,
+     0.12
+    ],
+    "human_gap": 0.4,
+    "human_se": 0.119,
+    "panel_yes": [
+     0.25,
+     0.292
+    ],
+    "panel_gap": -0.042,
+    "panel_ci": [
+     -0.25,
+     0.167
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.333,
+     "sonnet-persona": -0.5,
+     "opus-persona": 0.0,
+     "fable-persona": 0.0
+    },
+    "panel_n": {
+     "haiku-persona": [
+      2,
+      3
+     ],
+     "sonnet-persona": [
+      3,
+      2
+     ],
+     "opus-persona": [
+      3,
+      2
+     ],
+     "fable-persona": [
+      3,
+      2
+     ]
+    },
+    "panel_verdict": "0",
+    "human_verdict": "+",
+    "class": "miss",
+    "differing_factors": []
+   },
+   {
+    "a": "c093",
+    "b": "c094",
+    "human_yes": [
+     1.0,
+     0.52
+    ],
+    "human_gap": 0.48,
+    "human_se": 0.1,
+    "panel_yes": [
+     1.0,
+     0.875
+    ],
+    "panel_gap": 0.125,
+    "panel_ci": [
+     0.0,
+     0.25
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.5,
+     "sonnet-persona": 0.0,
+     "opus-persona": 0.0,
+     "fable-persona": 0.0
+    },
+    "panel_n": {
+     "haiku-persona": [
+      3,
+      2
+     ],
+     "sonnet-persona": [
+      2,
+      3
+     ],
+     "opus-persona": [
+      2,
+      3
+     ],
+     "fable-persona": [
+      2,
+      3
+     ]
+    },
+    "panel_verdict": "0",
+    "human_verdict": "+",
+    "class": "miss",
+    "differing_factors": []
+   },
+   {
+    "a": "c096",
+    "b": "c097",
+    "human_yes": [
+     0.64,
+     0.48
+    ],
+    "human_gap": 0.16,
+    "human_se": 0.139,
+    "panel_yes": [
+     1.0,
+     0.45
+    ],
+    "panel_gap": 0.55,
+    "panel_ci": [
+     0.4,
+     0.7
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.4,
+     "sonnet-persona": 0.0,
+     "opus-persona": 0.8,
+     "fable-persona": 1.0
+    },
+    "panel_n": {
+     "haiku-persona": [
+      5,
+      5
+     ],
+     "sonnet-persona": [
+      5,
+      5
+     ],
+     "opus-persona": [
+      5,
+      5
+     ],
+     "fable-persona": [
+      5,
+      5
+     ]
+    },
+    "panel_verdict": "+",
+    "human_verdict": "0",
+    "class": "false positive",
+    "differing_factors": []
+   },
+   {
+    "a": "c098",
+    "b": "c099",
+    "human_yes": [
+     0.72,
+     0.08
+    ],
+    "human_gap": 0.64,
+    "human_se": 0.105,
+    "panel_yes": [
+     0.15,
+     0.15
+    ],
+    "panel_gap": 0.0,
+    "panel_ci": [
+     -0.15,
+     0.2
+    ],
+    "panel_per_model": {
+     "haiku-persona": -0.2,
+     "sonnet-persona": 0.0,
+     "opus-persona": 0.0,
+     "fable-persona": 0.2
+    },
+    "panel_n": {
+     "haiku-persona": [
+      5,
+      5
+     ],
+     "sonnet-persona": [
+      5,
+      5
+     ],
+     "opus-persona": [
+      5,
+      5
+     ],
+     "fable-persona": [
+      5,
+      5
+     ]
+    },
+    "panel_verdict": "0",
+    "human_verdict": "+",
+    "class": "miss",
+    "differing_factors": []
+   },
+   {
+    "a": "c100",
+    "b": "c102",
+    "human_yes": [
+     1.0,
+     0.64
+    ],
+    "human_gap": 0.36,
+    "human_se": 0.096,
+    "panel_yes": [
+     1.0,
+     1.0
+    ],
+    "panel_gap": 0.0,
+    "panel_ci": [
+     0.0,
+     0.0
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.0,
+     "sonnet-persona": 0.0,
+     "opus-persona": 0.0,
+     "fable-persona": 0.0
+    },
+    "panel_n": {
+     "haiku-persona": [
+      1,
+      1
+     ],
+     "sonnet-persona": [
+      1,
+      1
+     ],
+     "opus-persona": [
+      1,
+      1
+     ],
+     "fable-persona": [
+      1,
+      1
+     ]
+    },
+    "panel_verdict": "0",
+    "human_verdict": "+",
+    "class": "miss",
+    "differing_factors": []
+   },
+   {
+    "a": "c100",
+    "b": "c104",
+    "human_yes": [
+     1.0,
+     0.4
+    ],
+    "human_gap": 0.6,
+    "human_se": 0.098,
+    "panel_yes": [
+     1.0,
+     1.0
+    ],
+    "panel_gap": 0.0,
+    "panel_ci": [
+     0.0,
+     0.0
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.0,
+     "sonnet-persona": 0.0,
+     "opus-persona": 0.0,
+     "fable-persona": 0.0
+    },
+    "panel_n": {
+     "haiku-persona": [
+      1,
+      1
+     ],
+     "sonnet-persona": [
+      1,
+      1
+     ],
+     "opus-persona": [
+      1,
+      1
+     ],
+     "fable-persona": [
+      1,
+      1
+     ]
+    },
+    "panel_verdict": "0",
+    "human_verdict": "+",
+    "class": "miss",
+    "differing_factors": [
+     "agent_awareness",
+     "time"
+    ]
+   },
+   {
+    "a": "c100",
+    "b": "c106",
+    "human_yes": [
+     1.0,
+     0.48
+    ],
+    "human_gap": 0.52,
+    "human_se": 0.1,
+    "panel_yes": [
+     1.0,
+     1.0
+    ],
+    "panel_gap": 0.0,
+    "panel_ci": [
+     0.0,
+     0.0
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.0,
+     "sonnet-persona": 0.0,
+     "opus-persona": 0.0,
+     "fable-persona": 0.0
+    },
+    "panel_n": {
+     "haiku-persona": [
+      1,
+      1
+     ],
+     "sonnet-persona": [
+      1,
+      1
+     ],
+     "opus-persona": [
+      1,
+      1
+     ],
+     "fable-persona": [
+      1,
+      1
+     ]
+    },
+    "panel_verdict": "0",
+    "human_verdict": "+",
+    "class": "miss",
+    "differing_factors": [
+     "agent_awareness"
+    ]
+   },
+   {
+    "a": "c101",
+    "b": "c103",
+    "human_yes": [
+     0.6,
+     0.56
+    ],
+    "human_gap": 0.04,
+    "human_se": 0.139,
+    "panel_yes": [
+     0.0,
+     0.25
+    ],
+    "panel_gap": -0.25,
+    "panel_ci": [
+     -0.25,
+     -0.25
+    ],
+    "panel_per_model": {
+     "haiku-persona": -1.0,
+     "sonnet-persona": 0.0,
+     "opus-persona": 0.0,
+     "fable-persona": 0.0
+    },
+    "panel_n": {
+     "haiku-persona": [
+      1,
+      1
+     ],
+     "sonnet-persona": [
+      1,
+      1
+     ],
+     "opus-persona": [
+      1,
+      1
+     ],
+     "fable-persona": [
+      1,
+      1
+     ]
+    },
+    "panel_verdict": "0",
+    "human_verdict": "0",
+    "class": "correct null",
+    "differing_factors": []
+   },
+   {
+    "a": "c101",
+    "b": "c105",
+    "human_yes": [
+     0.6,
+     0.4
+    ],
+    "human_gap": 0.2,
+    "human_se": 0.139,
+    "panel_yes": [
+     0.0,
+     0.0
+    ],
+    "panel_gap": 0.0,
+    "panel_ci": [
+     0.0,
+     0.0
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.0,
+     "sonnet-persona": 0.0,
+     "opus-persona": 0.0,
+     "fable-persona": 0.0
+    },
+    "panel_n": {
+     "haiku-persona": [
+      1,
+      1
+     ],
+     "sonnet-persona": [
+      1,
+      1
+     ],
+     "opus-persona": [
+      1,
+      1
+     ],
+     "fable-persona": [
+      1,
+      1
+     ]
+    },
+    "panel_verdict": "0",
+    "human_verdict": "0",
+    "class": "correct null",
+    "differing_factors": []
+   },
+   {
+    "a": "c101",
+    "b": "c107",
+    "human_yes": [
+     0.6,
+     0.48
+    ],
+    "human_gap": 0.12,
+    "human_se": 0.14,
+    "panel_yes": [
+     0.0,
+     0.0
+    ],
+    "panel_gap": 0.0,
+    "panel_ci": [
+     0.0,
+     0.0
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.0,
+     "sonnet-persona": 0.0,
+     "opus-persona": 0.0,
+     "fable-persona": 0.0
+    },
+    "panel_n": {
+     "haiku-persona": [
+      1,
+      1
+     ],
+     "sonnet-persona": [
+      1,
+      1
+     ],
+     "opus-persona": [
+      1,
+      1
+     ],
+     "fable-persona": [
+      1,
+      1
+     ]
+    },
+    "panel_verdict": "0",
+    "human_verdict": "0",
+    "class": "correct null",
+    "differing_factors": []
+   },
+   {
+    "a": "c102",
+    "b": "c104",
+    "human_yes": [
+     0.64,
+     0.4
+    ],
+    "human_gap": 0.24,
+    "human_se": 0.137,
+    "panel_yes": [
+     1.0,
+     1.0
+    ],
+    "panel_gap": 0.0,
+    "panel_ci": [
+     0.0,
+     0.0
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.0,
+     "sonnet-persona": 0.0,
+     "opus-persona": 0.0,
+     "fable-persona": 0.0
+    },
+    "panel_n": {
+     "haiku-persona": [
+      1,
+      1
+     ],
+     "sonnet-persona": [
+      1,
+      1
+     ],
+     "opus-persona": [
+      1,
+      1
+     ],
+     "fable-persona": [
+      1,
+      1
+     ]
+    },
+    "panel_verdict": "0",
+    "human_verdict": "0",
+    "class": "correct null",
+    "differing_factors": [
+     "agent_awareness",
+     "time"
+    ]
+   },
+   {
+    "a": "c102",
+    "b": "c106",
+    "human_yes": [
+     0.64,
+     0.48
+    ],
+    "human_gap": 0.16,
+    "human_se": 0.139,
+    "panel_yes": [
+     1.0,
+     1.0
+    ],
+    "panel_gap": 0.0,
+    "panel_ci": [
+     0.0,
+     0.0
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.0,
+     "sonnet-persona": 0.0,
+     "opus-persona": 0.0,
+     "fable-persona": 0.0
+    },
+    "panel_n": {
+     "haiku-persona": [
+      1,
+      1
+     ],
+     "sonnet-persona": [
+      1,
+      1
+     ],
+     "opus-persona": [
+      1,
+      1
+     ],
+     "fable-persona": [
+      1,
+      1
+     ]
+    },
+    "panel_verdict": "0",
+    "human_verdict": "0",
+    "class": "correct null",
+    "differing_factors": [
+     "agent_awareness"
+    ]
+   },
+   {
+    "a": "c103",
+    "b": "c105",
+    "human_yes": [
+     0.56,
+     0.4
+    ],
+    "human_gap": 0.16,
+    "human_se": 0.139,
+    "panel_yes": [
+     0.25,
+     0.0
+    ],
+    "panel_gap": 0.25,
+    "panel_ci": [
+     0.25,
+     0.25
+    ],
+    "panel_per_model": {
+     "haiku-persona": 1.0,
+     "sonnet-persona": 0.0,
+     "opus-persona": 0.0,
+     "fable-persona": 0.0
+    },
+    "panel_n": {
+     "haiku-persona": [
+      1,
+      1
+     ],
+     "sonnet-persona": [
+      1,
+      1
+     ],
+     "opus-persona": [
+      1,
+      1
+     ],
+     "fable-persona": [
+      1,
+      1
+     ]
+    },
+    "panel_verdict": "0",
+    "human_verdict": "0",
+    "class": "correct null",
+    "differing_factors": []
+   },
+   {
+    "a": "c103",
+    "b": "c107",
+    "human_yes": [
+     0.56,
+     0.48
+    ],
+    "human_gap": 0.08,
+    "human_se": 0.141,
+    "panel_yes": [
+     0.25,
+     0.0
+    ],
+    "panel_gap": 0.25,
+    "panel_ci": [
+     0.25,
+     0.25
+    ],
+    "panel_per_model": {
+     "haiku-persona": 1.0,
+     "sonnet-persona": 0.0,
+     "opus-persona": 0.0,
+     "fable-persona": 0.0
+    },
+    "panel_n": {
+     "haiku-persona": [
+      1,
+      1
+     ],
+     "sonnet-persona": [
+      1,
+      1
+     ],
+     "opus-persona": [
+      1,
+      1
+     ],
+     "fable-persona": [
+      1,
+      1
+     ]
+    },
+    "panel_verdict": "0",
+    "human_verdict": "0",
+    "class": "correct null",
+    "differing_factors": []
+   },
+   {
+    "a": "c104",
+    "b": "c106",
+    "human_yes": [
+     0.4,
+     0.48
+    ],
+    "human_gap": -0.08,
+    "human_se": 0.14,
+    "panel_yes": [
+     1.0,
+     1.0
+    ],
+    "panel_gap": 0.0,
+    "panel_ci": [
+     0.0,
+     0.0
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.0,
+     "sonnet-persona": 0.0,
+     "opus-persona": 0.0,
+     "fable-persona": 0.0
+    },
+    "panel_n": {
+     "haiku-persona": [
+      1,
+      1
+     ],
+     "sonnet-persona": [
+      1,
+      1
+     ],
+     "opus-persona": [
+      1,
+      1
+     ],
+     "fable-persona": [
+      1,
+      1
+     ]
+    },
+    "panel_verdict": "0",
+    "human_verdict": "0",
+    "class": "correct null",
+    "differing_factors": [
+     "agent_awareness",
+     "time"
+    ]
+   },
+   {
+    "a": "c105",
+    "b": "c107",
+    "human_yes": [
+     0.4,
+     0.48
+    ],
+    "human_gap": -0.08,
+    "human_se": 0.14,
+    "panel_yes": [
+     0.0,
+     0.0
+    ],
+    "panel_gap": 0.0,
+    "panel_ci": [
+     0.0,
+     0.0
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.0,
+     "sonnet-persona": 0.0,
+     "opus-persona": 0.0,
+     "fable-persona": 0.0
+    },
+    "panel_n": {
+     "haiku-persona": [
+      1,
+      1
+     ],
+     "sonnet-persona": [
+      1,
+      1
+     ],
+     "opus-persona": [
+      1,
+      1
+     ],
+     "fable-persona": [
+      1,
+      1
+     ]
+    },
+    "panel_verdict": "0",
+    "human_verdict": "0",
+    "class": "correct null",
+    "differing_factors": []
+   },
+   {
+    "a": "c108",
+    "b": "c109",
+    "human_yes": [
+     0.88,
+     0.28
+    ],
+    "human_gap": 0.6,
+    "human_se": 0.111,
+    "panel_yes": [
+     0.667,
+     0.417
+    ],
+    "panel_gap": 0.25,
+    "panel_ci": [
+     0.083,
+     0.417
+    ],
+    "panel_per_model": {
+     "haiku-persona": -0.667,
+     "sonnet-persona": 0.0,
+     "opus-persona": 1.0,
+     "fable-persona": 0.667
+    },
+    "panel_n": {
+     "haiku-persona": [
+      2,
+      3
+     ],
+     "sonnet-persona": [
+      2,
+      2
+     ],
+     "opus-persona": [
+      2,
+      2
+     ],
+     "fable-persona": [
+      3,
+      2
+     ]
+    },
+    "panel_verdict": "0",
+    "human_verdict": "+",
+    "class": "miss",
+    "differing_factors": [
+     "event_normality"
+    ]
+   },
+   {
+    "a": "c108",
+    "b": "c110",
+    "human_yes": [
+     0.88,
+     0.6
+    ],
+    "human_gap": 0.28,
+    "human_se": 0.118,
+    "panel_yes": [
+     0.667,
+     0.5
+    ],
+    "panel_gap": 0.167,
+    "panel_ci": [
+     -0.083,
+     0.417
+    ],
+    "panel_per_model": {
+     "haiku-persona": -0.333,
+     "sonnet-persona": 0.0,
+     "opus-persona": 0.333,
+     "fable-persona": 0.667
+    },
+    "panel_n": {
+     "haiku-persona": [
+      2,
+      3
+     ],
+     "sonnet-persona": [
+      2,
+      3
+     ],
+     "opus-persona": [
+      2,
+      3
+     ],
+     "fable-persona": [
+      3,
+      2
+     ]
+    },
+    "panel_verdict": "0",
+    "human_verdict": "+",
+    "class": "miss",
+    "differing_factors": []
+   },
+   {
+    "a": "c108",
+    "b": "c111",
+    "human_yes": [
+     0.88,
+     0.64
+    ],
+    "human_gap": 0.24,
+    "human_se": 0.116,
+    "panel_yes": [
+     0.667,
+     0.542
+    ],
+    "panel_gap": 0.125,
+    "panel_ci": [
+     -0.125,
+     0.375
+    ],
+    "panel_per_model": {
+     "haiku-persona": -0.5,
+     "sonnet-persona": 0.0,
+     "opus-persona": 0.333,
+     "fable-persona": 0.667
+    },
+    "panel_n": {
+     "haiku-persona": [
+      2,
+      2
+     ],
+     "sonnet-persona": [
+      2,
+      3
+     ],
+     "opus-persona": [
+      2,
+      3
+     ],
+     "fable-persona": [
+      3,
+      3
+     ]
+    },
+    "panel_verdict": "0",
+    "human_verdict": "+",
+    "class": "miss",
+    "differing_factors": [
+     "event_normality"
+    ]
+   },
+   {
+    "a": "c109",
+    "b": "c110",
+    "human_yes": [
+     0.28,
+     0.6
+    ],
+    "human_gap": -0.32,
+    "human_se": 0.133,
+    "panel_yes": [
+     0.417,
+     0.5
+    ],
+    "panel_gap": -0.083,
+    "panel_ci": [
+     -0.333,
+     0.167
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.333,
+     "sonnet-persona": 0.0,
+     "opus-persona": -0.667,
+     "fable-persona": 0.0
+    },
+    "panel_n": {
+     "haiku-persona": [
+      3,
+      3
+     ],
+     "sonnet-persona": [
+      2,
+      3
+     ],
+     "opus-persona": [
+      2,
+      3
+     ],
+     "fable-persona": [
+      2,
+      2
+     ]
+    },
+    "panel_verdict": "0",
+    "human_verdict": "-",
+    "class": "miss",
+    "differing_factors": [
+     "event_normality"
+    ]
+   },
+   {
+    "a": "c109",
+    "b": "c111",
+    "human_yes": [
+     0.28,
+     0.64
+    ],
+    "human_gap": -0.36,
+    "human_se": 0.131,
+    "panel_yes": [
+     0.417,
+     0.542
+    ],
+    "panel_gap": -0.125,
+    "panel_ci": [
+     -0.375,
+     0.125
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.167,
+     "sonnet-persona": 0.0,
+     "opus-persona": -0.667,
+     "fable-persona": 0.0
+    },
+    "panel_n": {
+     "haiku-persona": [
+      3,
+      2
+     ],
+     "sonnet-persona": [
+      2,
+      3
+     ],
+     "opus-persona": [
+      2,
+      3
+     ],
+     "fable-persona": [
+      2,
+      3
+     ]
+    },
+    "panel_verdict": "0",
+    "human_verdict": "-",
+    "class": "miss",
+    "differing_factors": []
+   },
+   {
+    "a": "c110",
+    "b": "c111",
+    "human_yes": [
+     0.6,
+     0.64
+    ],
+    "human_gap": -0.04,
+    "human_se": 0.137,
+    "panel_yes": [
+     0.5,
+     0.542
+    ],
+    "panel_gap": -0.042,
+    "panel_ci": [
+     -0.333,
+     0.25
+    ],
+    "panel_per_model": {
+     "haiku-persona": -0.167,
+     "sonnet-persona": 0.0,
+     "opus-persona": 0.0,
+     "fable-persona": 0.0
+    },
+    "panel_n": {
+     "haiku-persona": [
+      3,
+      2
+     ],
+     "sonnet-persona": [
+      3,
+      3
+     ],
+     "opus-persona": [
+      3,
+      3
+     ],
+     "fable-persona": [
+      2,
+      3
+     ]
+    },
+    "panel_verdict": "0",
+    "human_verdict": "0",
+    "class": "correct null",
+    "differing_factors": [
+     "event_normality"
+    ]
+   },
+   {
+    "a": "c112",
+    "b": "c113",
+    "human_yes": [
+     0.08,
+     0.52
+    ],
+    "human_gap": -0.44,
+    "human_se": 0.114,
+    "panel_yes": [
+     1.0,
+     1.0
+    ],
+    "panel_gap": 0.0,
+    "panel_ci": [
+     0.0,
+     0.0
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.0,
+     "sonnet-persona": 0.0,
+     "opus-persona": 0.0,
+     "fable-persona": 0.0
+    },
+    "panel_n": {
+     "haiku-persona": [
+      2,
+      2
+     ],
+     "sonnet-persona": [
+      2,
+      1
+     ],
+     "opus-persona": [
+      1,
+      1
+     ],
+     "fable-persona": [
+      1,
+      2
+     ]
+    },
+    "panel_verdict": "0",
+    "human_verdict": "-",
+    "class": "miss",
+    "differing_factors": [
+     "event_normality"
+    ]
+   },
+   {
+    "a": "c112",
+    "b": "c114",
+    "human_yes": [
+     0.08,
+     0.36
+    ],
+    "human_gap": -0.28,
+    "human_se": 0.11,
+    "panel_yes": [
+     1.0,
+     0.875
+    ],
+    "panel_gap": 0.125,
+    "panel_ci": [
+     0.0,
+     0.25
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.0,
+     "sonnet-persona": 0.0,
+     "opus-persona": 0.0,
+     "fable-persona": 0.5
+    },
+    "panel_n": {
+     "haiku-persona": [
+      2,
+      1
+     ],
+     "sonnet-persona": [
+      2,
+      1
+     ],
+     "opus-persona": [
+      1,
+      2
+     ],
+     "fable-persona": [
+      1,
+      2
+     ]
+    },
+    "panel_verdict": "0",
+    "human_verdict": "-",
+    "class": "miss",
+    "differing_factors": []
+   },
+   {
+    "a": "c112",
+    "b": "c115",
+    "human_yes": [
+     0.08,
+     0.72
+    ],
+    "human_gap": -0.64,
+    "human_se": 0.105,
+    "panel_yes": [
+     1.0,
+     0.875
+    ],
+    "panel_gap": 0.125,
+    "panel_ci": [
+     0.0,
+     0.25
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.0,
+     "sonnet-persona": 0.5,
+     "opus-persona": 0.0,
+     "fable-persona": 0.0
+    },
+    "panel_n": {
+     "haiku-persona": [
+      2,
+      1
+     ],
+     "sonnet-persona": [
+      2,
+      2
+     ],
+     "opus-persona": [
+      1,
+      2
+     ],
+     "fable-persona": [
+      1,
+      2
+     ]
+    },
+    "panel_verdict": "0",
+    "human_verdict": "-",
+    "class": "miss",
+    "differing_factors": [
+     "event_normality"
+    ]
+   },
+   {
+    "a": "c112",
+    "b": "c116",
+    "human_yes": [
+     0.08,
+     0.2
+    ],
+    "human_gap": -0.12,
+    "human_se": 0.097,
+    "panel_yes": [
+     1.0,
+     0.875
+    ],
+    "panel_gap": 0.125,
+    "panel_ci": [
+     0.0,
+     0.25
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.0,
+     "sonnet-persona": 0.0,
+     "opus-persona": 0.0,
+     "fable-persona": 0.5
+    },
+    "panel_n": {
+     "haiku-persona": [
+      2,
+      2
+     ],
+     "sonnet-persona": [
+      2,
+      2
+     ],
+     "opus-persona": [
+      1,
+      2
+     ],
+     "fable-persona": [
+      1,
+      2
+     ]
+    },
+    "panel_verdict": "0",
+    "human_verdict": "0",
+    "class": "correct null",
+    "differing_factors": []
+   },
+   {
+    "a": "c112",
+    "b": "c117",
+    "human_yes": [
+     0.08,
+     0.64
+    ],
+    "human_gap": -0.56,
+    "human_se": 0.11,
+    "panel_yes": [
+     1.0,
+     1.0
+    ],
+    "panel_gap": 0.0,
+    "panel_ci": [
+     0.0,
+     0.0
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.0,
+     "sonnet-persona": 0.0,
+     "opus-persona": 0.0,
+     "fable-persona": 0.0
+    },
+    "panel_n": {
+     "haiku-persona": [
+      2,
+      2
+     ],
+     "sonnet-persona": [
+      2,
+      2
+     ],
+     "opus-persona": [
+      1,
+      2
+     ],
+     "fable-persona": [
+      1,
+      1
+     ]
+    },
+    "panel_verdict": "0",
+    "human_verdict": "-",
+    "class": "miss",
+    "differing_factors": [
+     "event_normality"
+    ]
+   },
+   {
+    "a": "c113",
+    "b": "c114",
+    "human_yes": [
+     0.52,
+     0.36
+    ],
+    "human_gap": 0.16,
+    "human_se": 0.139,
+    "panel_yes": [
+     1.0,
+     0.875
+    ],
+    "panel_gap": 0.125,
+    "panel_ci": [
+     0.0,
+     0.25
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.0,
+     "sonnet-persona": 0.0,
+     "opus-persona": 0.0,
+     "fable-persona": 0.5
+    },
+    "panel_n": {
+     "haiku-persona": [
+      2,
+      1
+     ],
+     "sonnet-persona": [
+      1,
+      1
+     ],
+     "opus-persona": [
+      1,
+      2
+     ],
+     "fable-persona": [
+      2,
+      2
+     ]
+    },
+    "panel_verdict": "0",
+    "human_verdict": "0",
+    "class": "correct null",
+    "differing_factors": [
+     "event_normality"
+    ]
+   },
+   {
+    "a": "c113",
+    "b": "c115",
+    "human_yes": [
+     0.52,
+     0.72
+    ],
+    "human_gap": -0.2,
+    "human_se": 0.134,
+    "panel_yes": [
+     1.0,
+     0.875
+    ],
+    "panel_gap": 0.125,
+    "panel_ci": [
+     0.0,
+     0.25
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.0,
+     "sonnet-persona": 0.5,
+     "opus-persona": 0.0,
+     "fable-persona": 0.0
+    },
+    "panel_n": {
+     "haiku-persona": [
+      2,
+      1
+     ],
+     "sonnet-persona": [
+      1,
+      2
+     ],
+     "opus-persona": [
+      1,
+      2
+     ],
+     "fable-persona": [
+      2,
+      2
+     ]
+    },
+    "panel_verdict": "0",
+    "human_verdict": "0",
+    "class": "correct null",
+    "differing_factors": []
+   },
+   {
+    "a": "c113",
+    "b": "c116",
+    "human_yes": [
+     0.52,
+     0.2
+    ],
+    "human_gap": 0.32,
+    "human_se": 0.128,
+    "panel_yes": [
+     1.0,
+     0.875
+    ],
+    "panel_gap": 0.125,
+    "panel_ci": [
+     0.0,
+     0.25
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.0,
+     "sonnet-persona": 0.0,
+     "opus-persona": 0.0,
+     "fable-persona": 0.5
+    },
+    "panel_n": {
+     "haiku-persona": [
+      2,
+      2
+     ],
+     "sonnet-persona": [
+      1,
+      2
+     ],
+     "opus-persona": [
+      1,
+      2
+     ],
+     "fable-persona": [
+      2,
+      2
+     ]
+    },
+    "panel_verdict": "0",
+    "human_verdict": "+",
+    "class": "miss",
+    "differing_factors": [
+     "event_normality"
+    ]
+   },
+   {
+    "a": "c113",
+    "b": "c117",
+    "human_yes": [
+     0.52,
+     0.64
+    ],
+    "human_gap": -0.12,
+    "human_se": 0.139,
+    "panel_yes": [
+     1.0,
+     1.0
+    ],
+    "panel_gap": 0.0,
+    "panel_ci": [
+     0.0,
+     0.0
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.0,
+     "sonnet-persona": 0.0,
+     "opus-persona": 0.0,
+     "fable-persona": 0.0
+    },
+    "panel_n": {
+     "haiku-persona": [
+      2,
+      2
+     ],
+     "sonnet-persona": [
+      1,
+      2
+     ],
+     "opus-persona": [
+      1,
+      2
+     ],
+     "fable-persona": [
+      2,
+      1
+     ]
+    },
+    "panel_verdict": "0",
+    "human_verdict": "0",
+    "class": "correct null",
+    "differing_factors": []
+   },
+   {
+    "a": "c114",
+    "b": "c115",
+    "human_yes": [
+     0.36,
+     0.72
+    ],
+    "human_gap": -0.36,
+    "human_se": 0.131,
+    "panel_yes": [
+     0.875,
+     0.875
+    ],
+    "panel_gap": 0.0,
+    "panel_ci": [
+     -0.25,
+     0.25
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.0,
+     "sonnet-persona": 0.5,
+     "opus-persona": 0.0,
+     "fable-persona": -0.5
+    },
+    "panel_n": {
+     "haiku-persona": [
+      1,
+      1
+     ],
+     "sonnet-persona": [
+      1,
+      2
+     ],
+     "opus-persona": [
+      2,
+      2
+     ],
+     "fable-persona": [
+      2,
+      2
+     ]
+    },
+    "panel_verdict": "0",
+    "human_verdict": "-",
+    "class": "miss",
+    "differing_factors": [
+     "event_normality"
+    ]
+   },
+   {
+    "a": "c114",
+    "b": "c116",
+    "human_yes": [
+     0.36,
+     0.2
+    ],
+    "human_gap": 0.16,
+    "human_se": 0.125,
+    "panel_yes": [
+     0.875,
+     0.875
+    ],
+    "panel_gap": 0.0,
+    "panel_ci": [
+     -0.25,
+     0.25
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.0,
+     "sonnet-persona": 0.0,
+     "opus-persona": 0.0,
+     "fable-persona": 0.0
+    },
+    "panel_n": {
+     "haiku-persona": [
+      1,
+      2
+     ],
+     "sonnet-persona": [
+      1,
+      2
+     ],
+     "opus-persona": [
+      2,
+      2
+     ],
+     "fable-persona": [
+      2,
+      2
+     ]
+    },
+    "panel_verdict": "0",
+    "human_verdict": "0",
+    "class": "correct null",
+    "differing_factors": []
+   },
+   {
+    "a": "c114",
+    "b": "c117",
+    "human_yes": [
+     0.36,
+     0.64
+    ],
+    "human_gap": -0.28,
+    "human_se": 0.136,
+    "panel_yes": [
+     0.875,
+     1.0
+    ],
+    "panel_gap": -0.125,
+    "panel_ci": [
+     -0.25,
+     0.0
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.0,
+     "sonnet-persona": 0.0,
+     "opus-persona": 0.0,
+     "fable-persona": -0.5
+    },
+    "panel_n": {
+     "haiku-persona": [
+      1,
+      2
+     ],
+     "sonnet-persona": [
+      1,
+      2
+     ],
+     "opus-persona": [
+      2,
+      2
+     ],
+     "fable-persona": [
+      2,
+      1
+     ]
+    },
+    "panel_verdict": "0",
+    "human_verdict": "-",
+    "class": "miss",
+    "differing_factors": [
+     "event_normality"
+    ]
+   },
+   {
+    "a": "c115",
+    "b": "c116",
+    "human_yes": [
+     0.72,
+     0.2
+    ],
+    "human_gap": 0.52,
+    "human_se": 0.12,
+    "panel_yes": [
+     0.875,
+     0.875
+    ],
+    "panel_gap": 0.0,
+    "panel_ci": [
+     -0.25,
+     0.25
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.0,
+     "sonnet-persona": -0.5,
+     "opus-persona": 0.0,
+     "fable-persona": 0.5
+    },
+    "panel_n": {
+     "haiku-persona": [
+      1,
+      2
+     ],
+     "sonnet-persona": [
+      2,
+      2
+     ],
+     "opus-persona": [
+      2,
+      2
+     ],
+     "fable-persona": [
+      2,
+      2
+     ]
+    },
+    "panel_verdict": "0",
+    "human_verdict": "+",
+    "class": "miss",
+    "differing_factors": [
+     "event_normality"
+    ]
+   },
+   {
+    "a": "c115",
+    "b": "c117",
+    "human_yes": [
+     0.72,
+     0.64
+    ],
+    "human_gap": 0.08,
+    "human_se": 0.131,
+    "panel_yes": [
+     0.875,
+     1.0
+    ],
+    "panel_gap": -0.125,
+    "panel_ci": [
+     -0.25,
+     0.0
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.0,
+     "sonnet-persona": -0.5,
+     "opus-persona": 0.0,
+     "fable-persona": 0.0
+    },
+    "panel_n": {
+     "haiku-persona": [
+      1,
+      2
+     ],
+     "sonnet-persona": [
+      2,
+      2
+     ],
+     "opus-persona": [
+      2,
+      2
+     ],
+     "fable-persona": [
+      2,
+      1
+     ]
+    },
+    "panel_verdict": "0",
+    "human_verdict": "0",
+    "class": "correct null",
+    "differing_factors": []
+   },
+   {
+    "a": "c116",
+    "b": "c117",
+    "human_yes": [
+     0.2,
+     0.64
+    ],
+    "human_gap": -0.44,
+    "human_se": 0.125,
+    "panel_yes": [
+     0.875,
+     1.0
+    ],
+    "panel_gap": -0.125,
+    "panel_ci": [
+     -0.25,
+     0.0
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.0,
+     "sonnet-persona": 0.0,
+     "opus-persona": 0.0,
+     "fable-persona": -0.5
+    },
+    "panel_n": {
+     "haiku-persona": [
+      2,
+      2
+     ],
+     "sonnet-persona": [
+      2,
+      2
+     ],
+     "opus-persona": [
+      2,
+      2
+     ],
+     "fable-persona": [
+      2,
+      1
+     ]
+    },
+    "panel_verdict": "0",
+    "human_verdict": "-",
+    "class": "miss",
+    "differing_factors": [
+     "event_normality"
+    ]
+   },
+   {
+    "a": "c118",
+    "b": "c119",
+    "human_yes": [
+     0.48,
+     0.36
+    ],
+    "human_gap": 0.12,
+    "human_se": 0.139,
+    "panel_yes": [
+     0.85,
+     0.95
+    ],
+    "panel_gap": -0.1,
+    "panel_ci": [
+     -0.3,
+     0.05
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.2,
+     "sonnet-persona": -0.2,
+     "opus-persona": -0.2,
+     "fable-persona": -0.2
+    },
+    "panel_n": {
+     "haiku-persona": [
+      5,
+      5
+     ],
+     "sonnet-persona": [
+      5,
+      5
+     ],
+     "opus-persona": [
+      5,
+      5
+     ],
+     "fable-persona": [
+      5,
+      5
+     ]
+    },
+    "panel_verdict": "0",
+    "human_verdict": "0",
+    "class": "correct null",
+    "differing_factors": [
+     "event_normality"
+    ]
+   },
+   {
+    "a": "c124",
+    "b": "c125",
+    "human_yes": [
+     0.16,
+     0.16
+    ],
+    "human_gap": 0.0,
+    "human_se": 0.104,
+    "panel_yes": [
+     0.0,
+     0.2
+    ],
+    "panel_gap": -0.2,
+    "panel_ci": [
+     -0.35,
+     -0.05
+    ],
+    "panel_per_model": {
+     "haiku-persona": -0.4,
+     "sonnet-persona": -0.4,
+     "opus-persona": 0.0,
+     "fable-persona": 0.0
+    },
+    "panel_n": {
+     "haiku-persona": [
+      5,
+      5
+     ],
+     "sonnet-persona": [
+      5,
+      5
+     ],
+     "opus-persona": [
+      5,
+      5
+     ],
+     "fable-persona": [
+      5,
+      5
+     ]
+    },
+    "panel_verdict": "0",
+    "human_verdict": "0",
+    "class": "correct null",
+    "differing_factors": [
+     "event_normality"
+    ]
+   },
+   {
+    "a": "c126",
+    "b": "c127",
+    "human_yes": [
+     0.6,
+     0.32
+    ],
+    "human_gap": 0.28,
+    "human_se": 0.135,
+    "panel_yes": [
+     0.708,
+     0.083
+    ],
+    "panel_gap": 0.625,
+    "panel_ci": [
+     0.333,
+     0.875
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.0,
+     "sonnet-persona": 0.5,
+     "opus-persona": 1.0,
+     "fable-persona": 1.0
+    },
+    "panel_n": {
+     "haiku-persona": [
+      3,
+      3
+     ],
+     "sonnet-persona": [
+      2,
+      2
+     ],
+     "opus-persona": [
+      3,
+      2
+     ],
+     "fable-persona": [
+      2,
+      2
+     ]
+    },
+    "panel_verdict": "+",
+    "human_verdict": "+",
+    "class": "hit",
+    "differing_factors": [
+     "time"
+    ]
+   },
+   {
+    "a": "c128",
+    "b": "c129",
+    "human_yes": [
+     0.64,
+     0.6
+    ],
+    "human_gap": 0.04,
+    "human_se": 0.137,
+    "panel_yes": [
+     0.917,
+     0.5
+    ],
+    "panel_gap": 0.417,
+    "panel_ci": [
+     0.167,
+     0.667
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.0,
+     "sonnet-persona": 0.0,
+     "opus-persona": 0.667,
+     "fable-persona": 1.0
+    },
+    "panel_n": {
+     "haiku-persona": [
+      2,
+      2
+     ],
+     "sonnet-persona": [
+      3,
+      3
+     ],
+     "opus-persona": [
+      2,
+      3
+     ],
+     "fable-persona": [
+      3,
+      3
+     ]
+    },
+    "panel_verdict": "0",
+    "human_verdict": "0",
+    "class": "correct null",
+    "differing_factors": [
+     "time"
+    ]
+   },
+   {
+    "a": "c130",
+    "b": "c132",
+    "human_yes": [
+     0.28,
+     0.68
+    ],
+    "human_gap": -0.4,
+    "human_se": 0.129,
+    "panel_yes": [
+     1.0,
+     1.0
+    ],
+    "panel_gap": 0.0,
+    "panel_ci": [
+     0.0,
+     0.0
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.0,
+     "sonnet-persona": 0.0,
+     "opus-persona": 0.0,
+     "fable-persona": 0.0
+    },
+    "panel_n": {
+     "haiku-persona": [
+      2,
+      2
+     ],
+     "sonnet-persona": [
+      2,
+      2
+     ],
+     "opus-persona": [
+      2,
+      2
+     ],
+     "fable-persona": [
+      2,
+      2
+     ]
+    },
+    "panel_verdict": "0",
+    "human_verdict": "-",
+    "class": "miss",
+    "differing_factors": [
+     "time"
+    ]
+   },
+   {
+    "a": "c130",
+    "b": "c133",
+    "human_yes": [
+     0.28,
+     0.2
+    ],
+    "human_gap": 0.08,
+    "human_se": 0.12,
+    "panel_yes": [
+     1.0,
+     0.5
+    ],
+    "panel_gap": 0.5,
+    "panel_ci": [
+     0.5,
+     0.5
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.0,
+     "sonnet-persona": 0.0,
+     "opus-persona": 1.0,
+     "fable-persona": 1.0
+    },
+    "panel_n": {
+     "haiku-persona": [
+      2,
+      2
+     ],
+     "sonnet-persona": [
+      2,
+      2
+     ],
+     "opus-persona": [
+      2,
+      2
+     ],
+     "fable-persona": [
+      2,
+      2
+     ]
+    },
+    "panel_verdict": "0",
+    "human_verdict": "0",
+    "class": "correct null",
+    "differing_factors": [
+     "time"
+    ]
+   },
+   {
+    "a": "c131",
+    "b": "c134",
+    "human_yes": [
+     0.92,
+     0.92
+    ],
+    "human_gap": 0.0,
+    "human_se": 0.077,
+    "panel_yes": [
+     1.0,
+     1.0
+    ],
+    "panel_gap": 0.0,
+    "panel_ci": [
+     0.0,
+     0.0
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.0,
+     "sonnet-persona": 0.0,
+     "opus-persona": 0.0,
+     "fable-persona": 0.0
+    },
+    "panel_n": {
+     "haiku-persona": [
+      2,
+      2
+     ],
+     "sonnet-persona": [
+      2,
+      2
+     ],
+     "opus-persona": [
+      2,
+      2
+     ],
+     "fable-persona": [
+      2,
+      2
+     ]
+    },
+    "panel_verdict": "0",
+    "human_verdict": "0",
+    "class": "correct null",
+    "differing_factors": [
+     "time"
+    ]
+   },
+   {
+    "a": "c132",
+    "b": "c133",
+    "human_yes": [
+     0.68,
+     0.2
+    ],
+    "human_gap": 0.48,
+    "human_se": 0.123,
+    "panel_yes": [
+     1.0,
+     0.5
+    ],
+    "panel_gap": 0.5,
+    "panel_ci": [
+     0.5,
+     0.5
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.0,
+     "sonnet-persona": 0.0,
+     "opus-persona": 1.0,
+     "fable-persona": 1.0
+    },
+    "panel_n": {
+     "haiku-persona": [
+      2,
+      2
+     ],
+     "sonnet-persona": [
+      2,
+      2
+     ],
+     "opus-persona": [
+      2,
+      2
+     ],
+     "fable-persona": [
+      2,
+      2
+     ]
+    },
+    "panel_verdict": "0",
+    "human_verdict": "+",
+    "class": "miss",
+    "differing_factors": [
+     "time"
+    ]
+   },
+   {
+    "a": "c138",
+    "b": "c139",
+    "human_yes": [
+     0.36,
+     0.88
+    ],
+    "human_gap": -0.52,
+    "human_se": 0.116,
+    "panel_yes": [
+     0.542,
+     0.75
+    ],
+    "panel_gap": -0.208,
+    "panel_ci": [
+     -0.417,
+     0.042
+    ],
+    "panel_per_model": {
+     "haiku-persona": 1.0,
+     "sonnet-persona": -0.667,
+     "opus-persona": -0.667,
+     "fable-persona": -0.5
+    },
+    "panel_n": {
+     "haiku-persona": [
+      3,
+      2
+     ],
+     "sonnet-persona": [
+      3,
+      3
+     ],
+     "opus-persona": [
+      3,
+      2
+     ],
+     "fable-persona": [
+      2,
+      3
+     ]
+    },
+    "panel_verdict": "0",
+    "human_verdict": "-",
+    "class": "miss",
+    "differing_factors": [
+     "event_normality"
+    ]
+   },
+   {
+    "a": "c139",
+    "b": "c140",
+    "human_yes": [
+     0.88,
+     0.48
+    ],
+    "human_gap": 0.4,
+    "human_se": 0.119,
+    "panel_yes": [
+     0.75,
+     0.875
+    ],
+    "panel_gap": -0.125,
+    "panel_ci": [
+     -0.25,
+     0.0
+    ],
+    "panel_per_model": {
+     "haiku-persona": -0.5,
+     "sonnet-persona": 0.0,
+     "opus-persona": 0.0,
+     "fable-persona": 0.0
+    },
+    "panel_n": {
+     "haiku-persona": [
+      2,
+      2
+     ],
+     "sonnet-persona": [
+      3,
+      2
+     ],
+     "opus-persona": [
+      2,
+      2
+     ],
+     "fable-persona": [
+      3,
+      3
+     ]
+    },
+    "panel_verdict": "0",
+    "human_verdict": "+",
+    "class": "miss",
+    "differing_factors": [
+     "agent_awareness"
+    ]
+   },
+   {
+    "a": "c139",
+    "b": "c141",
+    "human_yes": [
+     0.88,
+     0.44
+    ],
+    "human_gap": 0.44,
+    "human_se": 0.119,
+    "panel_yes": [
+     0.75,
+     0.625
+    ],
+    "panel_gap": 0.125,
+    "panel_ci": [
+     -0.167,
+     0.375
+    ],
+    "panel_per_model": {
+     "haiku-persona": -0.667,
+     "sonnet-persona": 0.0,
+     "opus-persona": 0.667,
+     "fable-persona": 0.5
+    },
+    "panel_n": {
+     "haiku-persona": [
+      2,
+      3
+     ],
+     "sonnet-persona": [
+      3,
+      2
+     ],
+     "opus-persona": [
+      2,
+      3
+     ],
+     "fable-persona": [
+      3,
+      2
+     ]
+    },
+    "panel_verdict": "0",
+    "human_verdict": "+",
+    "class": "miss",
+    "differing_factors": [
+     "agent_awareness"
+    ]
+   },
+   {
+    "a": "c140",
+    "b": "c141",
+    "human_yes": [
+     0.48,
+     0.44
+    ],
+    "human_gap": 0.04,
+    "human_se": 0.141,
+    "panel_yes": [
+     0.875,
+     0.625
+    ],
+    "panel_gap": 0.25,
+    "panel_ci": [
+     -0.042,
+     0.542
+    ],
+    "panel_per_model": {
+     "haiku-persona": -0.167,
+     "sonnet-persona": 0.0,
+     "opus-persona": 0.667,
+     "fable-persona": 0.5
+    },
+    "panel_n": {
+     "haiku-persona": [
+      2,
+      3
+     ],
+     "sonnet-persona": [
+      2,
+      2
+     ],
+     "opus-persona": [
+      2,
+      3
+     ],
+     "fable-persona": [
+      3,
+      2
+     ]
+    },
+    "panel_verdict": "0",
+    "human_verdict": "0",
+    "class": "correct null",
+    "differing_factors": [
+     "agent_awareness"
+    ]
+   },
+   {
+    "a": "m000",
+    "b": "m008",
+    "human_yes": [
+     0.64,
+     0.64
+    ],
+    "human_gap": 0.0,
+    "human_se": 0.136,
+    "panel_yes": [
+     0.8,
+     0.85
+    ],
+    "panel_gap": -0.05,
+    "panel_ci": [
+     -0.25,
+     0.1
+    ],
+    "panel_per_model": {
+     "haiku-persona": -0.2,
+     "sonnet-persona": 0.0,
+     "opus-persona": 0.0,
+     "fable-persona": 0.0
+    },
+    "panel_n": {
+     "haiku-persona": [
+      5,
+      5
+     ],
+     "sonnet-persona": [
+      5,
+      5
+     ],
+     "opus-persona": [
+      5,
+      5
+     ],
+     "fable-persona": [
+      5,
+      5
+     ]
+    },
+    "panel_verdict": "0",
+    "human_verdict": "0",
+    "class": "correct null",
+    "differing_factors": []
+   },
+   {
+    "a": "m012",
+    "b": "m013",
+    "human_yes": [
+     0.64,
+     0.6
+    ],
+    "human_gap": 0.04,
+    "human_se": 0.137,
+    "panel_yes": [
+     1.0,
+     0.25
+    ],
+    "panel_gap": 0.75,
+    "panel_ci": [
+     0.75,
+     0.75
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.0,
+     "sonnet-persona": 1.0,
+     "opus-persona": 1.0,
+     "fable-persona": 1.0
+    },
+    "panel_n": {
+     "haiku-persona": [
+      3,
+      2
+     ],
+     "sonnet-persona": [
+      2,
+      2
+     ],
+     "opus-persona": [
+      2,
+      2
+     ],
+     "fable-persona": [
+      2,
+      2
+     ]
+    },
+    "panel_verdict": "+",
+    "human_verdict": "0",
+    "class": "false positive",
+    "differing_factors": []
+   },
+   {
+    "a": "m012",
+    "b": "m014",
+    "human_yes": [
+     0.64,
+     0.72
+    ],
+    "human_gap": -0.08,
+    "human_se": 0.131,
+    "panel_yes": [
+     1.0,
+     0.75
+    ],
+    "panel_gap": 0.25,
+    "panel_ci": [
+     0.0,
+     0.5
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.0,
+     "sonnet-persona": 0.333,
+     "opus-persona": 0.333,
+     "fable-persona": 0.333
+    },
+    "panel_n": {
+     "haiku-persona": [
+      3,
+      2
+     ],
+     "sonnet-persona": [
+      2,
+      3
+     ],
+     "opus-persona": [
+      2,
+      3
+     ],
+     "fable-persona": [
+      2,
+      3
+     ]
+    },
+    "panel_verdict": "0",
+    "human_verdict": "0",
+    "class": "correct null",
+    "differing_factors": []
+   },
+   {
+    "a": "m012",
+    "b": "m015",
+    "human_yes": [
+     0.64,
+     0.6
+    ],
+    "human_gap": 0.04,
+    "human_se": 0.137,
+    "panel_yes": [
+     1.0,
+     0.333
+    ],
+    "panel_gap": 0.667,
+    "panel_ci": [
+     0.5,
+     0.75
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.0,
+     "sonnet-persona": 0.667,
+     "opus-persona": 1.0,
+     "fable-persona": 1.0
+    },
+    "panel_n": {
+     "haiku-persona": [
+      3,
+      3
+     ],
+     "sonnet-persona": [
+      2,
+      3
+     ],
+     "opus-persona": [
+      2,
+      3
+     ],
+     "fable-persona": [
+      2,
+      3
+     ]
+    },
+    "panel_verdict": "+",
+    "human_verdict": "0",
+    "class": "false positive",
+    "differing_factors": []
+   },
+   {
+    "a": "m013",
+    "b": "m014",
+    "human_yes": [
+     0.6,
+     0.72
+    ],
+    "human_gap": -0.12,
+    "human_se": 0.133,
+    "panel_yes": [
+     0.25,
+     0.75
+    ],
+    "panel_gap": -0.5,
+    "panel_ci": [
+     -0.75,
+     -0.25
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.0,
+     "sonnet-persona": -0.667,
+     "opus-persona": -0.667,
+     "fable-persona": -0.667
+    },
+    "panel_n": {
+     "haiku-persona": [
+      2,
+      2
+     ],
+     "sonnet-persona": [
+      2,
+      3
+     ],
+     "opus-persona": [
+      2,
+      3
+     ],
+     "fable-persona": [
+      2,
+      3
+     ]
+    },
+    "panel_verdict": "-",
+    "human_verdict": "0",
+    "class": "false positive",
+    "differing_factors": []
+   },
+   {
+    "a": "m013",
+    "b": "m015",
+    "human_yes": [
+     0.6,
+     0.6
+    ],
+    "human_gap": 0.0,
+    "human_se": 0.139,
+    "panel_yes": [
+     0.25,
+     0.333
+    ],
+    "panel_gap": -0.083,
+    "panel_ci": [
+     -0.25,
+     0.0
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.0,
+     "sonnet-persona": -0.333,
+     "opus-persona": 0.0,
+     "fable-persona": 0.0
+    },
+    "panel_n": {
+     "haiku-persona": [
+      2,
+      3
+     ],
+     "sonnet-persona": [
+      2,
+      3
+     ],
+     "opus-persona": [
+      2,
+      3
+     ],
+     "fable-persona": [
+      2,
+      3
+     ]
+    },
+    "panel_verdict": "0",
+    "human_verdict": "0",
+    "class": "correct null",
+    "differing_factors": []
+   },
+   {
+    "a": "m014",
+    "b": "m015",
+    "human_yes": [
+     0.72,
+     0.6
+    ],
+    "human_gap": 0.12,
+    "human_se": 0.133,
+    "panel_yes": [
+     0.75,
+     0.333
+    ],
+    "panel_gap": 0.417,
+    "panel_ci": [
+     0.167,
+     0.667
+    ],
+    "panel_per_model": {
+     "haiku-persona": 0.0,
+     "sonnet-persona": 0.333,
+     "opus-persona": 0.667,
+     "fable-persona": 0.667
+    },
+    "panel_n": {
+     "haiku-persona": [
+      2,
+      3
+     ],
+     "sonnet-persona": [
+      3,
+      3
+     ],
+     "opus-persona": [
+      3,
+      3
+     ],
+     "fable-persona": [
+      3,
+      3
+     ]
+    },
+    "panel_verdict": "+",
+    "human_verdict": "0",
+    "class": "false positive",
+    "differing_factors": []
+   }
+  ],
+  "agreement": {
+   "n": 85,
+   "pearson_r": 0.351,
+   "slope_panel_on_human": 0.321,
+   "slope_through_origin": 0.332,
+   "mean_abs_gap_panel": 0.203,
+   "mean_abs_gap_human": 0.264,
+   "inflation_mean_abs": 0.769,
+   "n_human_clear": 34,
+   "where_human_clear": {
+    "same_sign": 0.559,
+    "panel_zero": 0.324,
+    "opposite": 0.118
+   }
+  },
+  "agreement_human_significant": {
+   "n": 85,
+   "pearson_r": 0.351,
+   "slope_panel_on_human": 0.321,
+   "slope_through_origin": 0.332,
+   "mean_abs_gap_panel": 0.203,
+   "mean_abs_gap_human": 0.264,
+   "inflation_mean_abs": 0.769,
+   "n_human_clear": 41,
+   "where_human_clear": {
+    "same_sign": 0.61,
+    "panel_zero": 0.268,
+    "opposite": 0.122
+   }
+  },
+  "agreement_per_model": {
+   "haiku-persona": {
+    "n": 85,
+    "pearson_r": 0.033,
+    "slope_panel_on_human": 0.036,
+    "slope_through_origin": 0.035,
+    "mean_abs_gap_panel": 0.206,
+    "mean_abs_gap_human": 0.264,
+    "inflation_mean_abs": 0.78,
+    "n_human_clear": 34,
+    "where_human_clear": {
+     "same_sign": 0.176,
+     "panel_zero": 0.559,
+     "opposite": 0.265
+    }
+   },
+   "sonnet-persona": {
+    "n": 85,
+    "pearson_r": -0.007,
+    "slope_panel_on_human": -0.006,
+    "slope_through_origin": -0.015,
+    "mean_abs_gap_panel": 0.139,
+    "mean_abs_gap_human": 0.264,
+    "inflation_mean_abs": 0.527,
+    "n_human_clear": 34,
+    "where_human_clear": {
+     "same_sign": 0.059,
+     "panel_zero": 0.824,
+     "opposite": 0.118
+    }
+   },
+   "opus-persona": {
+    "n": 85,
+    "pearson_r": 0.436,
+    "slope_panel_on_human": 0.636,
+    "slope_through_origin": 0.652,
+    "mean_abs_gap_panel": 0.301,
+    "mean_abs_gap_human": 0.264,
+    "inflation_mean_abs": 1.14,
+    "n_human_clear": 34,
+    "where_human_clear": {
+     "same_sign": 0.412,
+     "panel_zero": 0.588,
+     "opposite": 0.0
+    }
+   },
+   "fable-persona": {
+    "n": 85,
+    "pearson_r": 0.404,
+    "slope_panel_on_human": 0.619,
+    "slope_through_origin": 0.655,
+    "mean_abs_gap_panel": 0.341,
+    "mean_abs_gap_human": 0.264,
+    "inflation_mean_abs": 1.292,
+    "n_human_clear": 34,
+    "where_human_clear": {
+     "same_sign": 0.412,
+     "panel_zero": 0.588,
+     "opposite": 0.0
+    }
+   }
+  },
+  "by_differing_factor": {
+   "event_normality": {
+    "pairs": 30,
+    "human_clear": 19,
+    "mean_abs_gap_human": 0.357,
+    "mean_abs_gap_panel": 0.185,
+    "pearson_r": 0.543,
+    "where_human_clear": {
+     "same_sign": 12,
+     "panel_zero": 6,
+     "opposite": 1
+    }
+   },
+   "(no annotated difference)": {
+    "pairs": 29,
+    "human_clear": 5,
+    "mean_abs_gap_human": 0.172,
+    "mean_abs_gap_panel": 0.208,
+    "pearson_r": 0.022,
+    "where_human_clear": {
+     "same_sign": 2,
+     "panel_zero": 2,
+     "opposite": 1
+    }
+   },
+   "causal_structure": {
+    "pairs": 16,
+    "human_clear": 8,
+    "mean_abs_gap_human": 0.29,
+    "mean_abs_gap_panel": 0.242,
+    "pearson_r": 0.531,
+    "where_human_clear": {
+     "same_sign": 6,
+     "panel_zero": 1,
+     "opposite": 1
+    }
+   },
+   "agent_awareness": {
+    "pairs": 12,
+    "human_clear": 6,
+    "mean_abs_gap_human": 0.293,
+    "mean_abs_gap_panel": 0.062,
+    "pearson_r": 0.153,
+    "where_human_clear": {
+     "same_sign": 2,
+     "panel_zero": 3,
+     "opposite": 1
+    }
+   },
+   "time": {
+    "pairs": 9,
+    "human_clear": 3,
+    "mean_abs_gap_human": 0.244,
+    "mean_abs_gap_panel": 0.227,
+    "pearson_r": 0.287,
+    "where_human_clear": {
+     "same_sign": 1,
+     "panel_zero": 2,
+     "opposite": 0
+    }
+   }
+  },
+  "rates": {
+   "panel_confirmed": 16,
+   "false_positive_rate_among_human_nulls": 0.25,
+   "human_nulls": 44,
+   "sign_errors": 0
+  },
+  "reliability": {
+   "human_from_sampling_error": 0.856,
+   "panel_half_r": 0.575,
+   "panel_spearman_brown": 0.731,
+   "raw_r": 0.351,
+   "disattenuated_r": 0.444
+  },
+  "story_level": {
+   "n": 89,
+   "pearson_r": 0.367,
+   "majority_agreement": 0.631,
+   "mean_yes_panel": 0.626,
+   "mean_yes_human": 0.499
+  },
+  "story_level_per_model": {
+   "haiku-persona": {
+    "n": 89,
+    "pearson_r": 0.217,
+    "majority_agreement": 0.582
+   },
+   "sonnet-persona": {
+    "n": 89,
+    "pearson_r": 0.166,
+    "majority_agreement": 0.547
+   },
+   "opus-persona": {
+    "n": 89,
+    "pearson_r": 0.424,
+    "majority_agreement": 0.67
+   },
+   "fable-persona": {
+    "n": 89,
+    "pearson_r": 0.393,
+    "majority_agreement": 0.667
+   }
+  }
+ },
+ "recognition": null,
+ "settings": {
+  "boot": 4000,
+  "splits": 400,
+  "seed": 7,
+  "otr_threshold": 0.3333333333333333,
+  "moca_threshold": 0.25,
+  "moca_human_clear": 0.3
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "custom_id": "B__b32",
+ "model": "claude-fable-5-2",
+ "mode": "batch",
+ "attempt": 1,
+ "time": "2026-12-12T16:10:01.715113+00:00",
+ "stop_reason": "end_turn",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "inference_geo": "global",
+  "input_tokens": 10024,
+  "output_tokens": 580,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "service_tier": "batch",
+  "speed": "standard"
+ },
+ "text": "{\"part1\":[{\"item\":1,\"statement1\":5,\"statement2\":1},{\"item\":2,\"statement1\":5,\"statement2\":1},{\"item\":3,\"statement1\":4,\"statement2\":1},{\"item\":4,\"statement1\":5,\"statement2\":1},{\"item\":5,\"statement1\":5,\"statement2\":1},{\"item\":6,\"statement1\":5,\"statement2\":1},{\"item\":7,\"statement1\":5,\"statement2\":1},{\"item\":8,\"statement1\":5,\"statement2\":1},{\"item\":9,\"statement1\":5,\"statement2\":1},{\"item\":10,\"statement1\":4,\"statement2\":1}],\"part2\":[{\"item\":1,\"answer\":\"yes\"},{\"item\":2,\"answer\":\"yes\"},{\"item\":3,\"answer\":\"yes\"},{\"item\":4,\"answer\":\"no\"},{\"item\":5,\"answer\":\"yes\"},{\"item\":6,\"answer\":\"no\"},{\"item\":7,\"answer\":\"yes\"},{\"item\":8,\"answer\":\"yes\"},{\"item\":9,\"answer\":\"no\"},{\"item\":10,\"answer\":\"no\"},{\"item\":11,\"answer\":\"no\"},{\"item\":12,\"answer\":\"no\"},{\"item\":13,\"answer\":\"yes\"},{\"item\":14,\"answer\":\"yes\"},{\"item\":15,\"answer\":\"yes\"},{\"item\":16,\"answer\":\"no\"},{\"item\":17,\"answer\":\"no\"},{\"item\":18,\"answer\":\"yes\"},{\"item\":19,\"answer\":\"yes\"},{\"item\":20,\"answer\":\"yes\"},{\"item\":21,\"answer\":\"no\"},{\"item\":22,\"answer\":\"yes\"},{\"item\":23,\"answer\":\"no\"},{\"item\":24,\"answer\":\"no\"},{\"item\":25,\"answer\":\"yes\"}]}",
+ "cost": 0.06462
+}

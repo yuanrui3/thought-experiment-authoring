@@ -7,6 +7,7 @@
     python3 pipeline/calibration/api_delivery_cal.py submit  single|single-nofable|batched --batches DIR
     python3 pipeline/calibration/api_delivery_cal.py collect --batches DIR
     python3 pipeline/calibration/api_delivery_cal.py analyse --moral-evals DIR --moca DIR
+    python3 pipeline/calibration/api_delivery_cal.py explore     (exploratory, added after the analysis; see cmd_explore)
     python3 pipeline/calibration/api_delivery_cal.py spend
 
 DIR for --batches is the calibration batch folder rebuilt by build_batches.py (the story texts are not in this
@@ -804,10 +805,64 @@ def cmd_analyse(a):
     print("wrote", NUMBERS)
 
 
+def cmd_explore(a):
+    """EXPLORATORY, not pre-registered (added after the analysis above had run): where S's gain over P comes from.
+    OffTheRails split into the means-vs-side-effect contrasts (whose versions are different stories, see the
+    correction in reports/Calibration on public human data.md) and the two near-minimal factors; I, interval and
+    confirmed-gap counts on each part, for S against P and S against B. Changes no verdict."""
+    rng = random.Random(SEED + 1)
+    S = json.load(open(os.path.join(REPORTS, "calibration_numbers_api_single.json")))
+    P = json.load(open(P_PUBLISHED))
+    B = json.load(open(os.path.join(REPORTS, "calibration_numbers_api_batched.json")))
+
+    def otr_only(d, keep):
+        d2 = json.loads(json.dumps(d))
+        d2["otr"]["contrasts"] = [r for r in d["otr"]["contrasts"] if keep(r)]
+        return d2
+
+    def I_otr(X, Y):
+        ox, oy = items_of(X)[0], items_of(Y)[0]
+        rows = [(k, ox[k]["panel_gap"], oy[k]["panel_gap"], ox[k]["human_gap"]) for k in sorted(ox) if k in oy]
+        sc = sorted({r[0][0] for r in rows})
+
+        def I(rs):
+            return 1 - statistics.mean((r[1] - r[3]) ** 2 for r in rs) / statistics.mean((r[2] - r[3]) ** 2 for r in rs)
+        bs = sorted(I([r for c in (rng.choice(sc) for _ in sc) for r in rows if r[0][0] == c]) for _ in range(N_BOOT))
+        return {"I": round(I(rows), 3), "ci95": [round(bs[int(0.025 * N_BOOT)], 3), round(bs[int(0.975 * N_BOOT) - 1], 3)], "n": len(rows)}
+
+    def counts(d, keep):
+        rs = [r for r in d["otr"]["contrasts"] if keep(r)]
+        c = {}
+        for r in rs:
+            c[r["class"]] = c.get(r["class"], 0) + 1
+        return c
+
+    def mean_gaps(d, keep):
+        out = {}
+        for r in d["otr"]["contrasts"]:
+            if keep(r):
+                out.setdefault((r["factor"], r["question"]), []).append(r)
+        return {"%s / %s" % k: {"human": round(statistics.mean(x["human_gap"] for x in v), 2),
+                                 "panel": round(statistics.mean(x["panel_gap"] for x in v), 2)} for k, v in sorted(out.items())}
+
+    parts = {"means_vs_side_effect": lambda r: r["factor"] == "means_minus_side_effect",
+             "near_minimal_factors": lambda r: r["factor"] != "means_minus_side_effect"}
+    res = {"note": "exploratory, not pre-registered; see cmd_explore in pipeline/calibration/api_delivery_cal.py"}
+    for name, keep in parts.items():
+        res[name] = {"S_vs_P": I_otr(otr_only(S, keep), otr_only(P, keep)), "S_vs_B": I_otr(otr_only(S, keep), otr_only(B, keep)),
+                     "B_vs_P": I_otr(otr_only(B, keep), otr_only(P, keep)),
+                     "verdict_classes": {"P": counts(P, keep), "S": counts(S, keep), "B": counts(B, keep)},
+                     "mean_gaps": {"P": mean_gaps(P, keep), "S": mean_gaps(S, keep), "B": mean_gaps(B, keep)}}
+    out = os.path.join(REPORTS, "calibration_delivery_explore_numbers.json")
+    json.dump(res, open(out, "w"), indent=1)
+    print(json.dumps({k: {kk: v[kk] for kk in ("S_vs_P", "S_vs_B", "B_vs_P")} for k, v in res.items() if k != "note"}, indent=1))
+    print("wrote", out)
+
+
 def main():
     global BATCHES
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("step", choices=["check", "smoke", "plan", "submit", "collect", "analyse", "spend"])
+    ap.add_argument("step", choices=["check", "smoke", "plan", "submit", "collect", "analyse", "explore", "spend"])
     ap.add_argument("stage", nargs="?", choices=["single", "single-nofable", "batched"])
     ap.add_argument("--batches")
     ap.add_argument("--moral-evals")
@@ -816,7 +871,7 @@ def main():
     BATCHES = a.batches
     try:
         {"check": cmd_check, "smoke": cmd_smoke, "plan": cmd_plan, "submit": cmd_submit, "collect": cmd_collect,
-         "analyse": cmd_analyse, "spend": cmd_spend}[a.step](a)
+         "analyse": cmd_analyse, "explore": cmd_explore, "spend": cmd_spend}[a.step](a)
     except Stop as e:
         print("STOPPED:", e)
         sys.exit(2)
