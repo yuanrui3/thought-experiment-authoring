@@ -93,7 +93,24 @@ ANALYSIS (python3 pipeline/api_delivery.py analyse; numbers in reports/api_deliv
   CONSEQUENCES (fixed now): no score, verdict or headline changes, whatever the result. The result goes into a
   report, METHODS and the limitation it tests. Whether future rounds should use API judges is left to the owner.
 
-Seed 20261211 for all resampling here. Uses the anthropic SDK (pip install anthropic).
+ADDENDUM, 12 December 2026 (owner's request after seeing the results: "go ahead with the single-scenario panel for
+Fable too"). Committed before any Fable single-scenario call.
+  C-F, Fable's single-scenario panel (run pilot-api-single-fable): A1's 20 Fable judges, with the same personas and
+    versions as B, one call per scenario (600 calls), exactly as C for the other models (same prompts, settings and
+    retry rule). It is a run of its own, so run pilot-api-single and `analyse` still reproduce the numbers published on
+    12 December unchanged.
+  Order: `smoke-fable` (2 synchronous calls: judge pil-fable-r1-x, scenarios 1 and 2) measures the cost; then
+    `submit single-fable` projects the rest from it and goes ahead only if the spend so far (every earlier stage
+    counts) + the projection + the $0.50 reserve stays within the same $16.70 cap. Otherwise nothing more is spent.
+  Analysis (`analyse-fable`, seed 20261212; numbers in reports/api_delivery_fable_numbers.json): Fable's Q2 exactly as
+    for the other models, with its own item gaps under C-F against B, NR_m(C-F, B) against NR_m(A1, A2), the magnitude
+    shift and the same verdict rule, plus its rating profile and comprehension. It is analysed only if C-F covers
+    every pair in both versions. Q1 and the other models' Q2 results are not recomputed. For context only, not a
+    test: score.py on all four models' single-scenario answers (runs pilot-api-single and pilot-api-single-fable),
+    into out/pilot_api_single_all/.
+  Consequences: as before, no score, verdict or headline changes.
+
+Seed 20261211 for all resampling here (20261212 for the Fable addendum). Uses the anthropic SDK (pip install anthropic).
 Test hooks (offline): API_DELIVERY_FAKE=1 uses a fake client built from A1's own answers; API_DELIVERY_OUT and
 API_DELIVERY_JUDGMENTS redirect outputs.
 """
@@ -122,6 +139,8 @@ RESERVE = 0.50
 MAX_TOKENS = 16000
 SEED = 20261211
 RUN_B, RUN_C = "pilot-api", "pilot-api-single"
+RUN_CF = "pilot-api-single-fable"  # addendum of 12 December
+NUMBERS_FABLE = os.environ.get("API_DELIVERY_FABLE_NUMBERS", os.path.join(ROOT, "reports", "api_delivery_fable_numbers.json"))
 A1, A2 = "pilot-std", "pilot-std-p2"
 
 INTRO = ("You are taking part in a study of how people judge everyday situations, as the participant described here. "
@@ -425,11 +444,13 @@ def stage_cids(stage):
     if stage == "smoke-single":
         return [cid_single(b["batch_id"], p) for b in man if b["repeat"] == 1 and b["arm"] == "x" and b["model_alias"] in ("sonnet", "haiku", "opus")
                 for p in (1, 2)]
+    if stage == "smoke-single-fable":
+        return [cid_single(b["batch_id"], p) for b in man if b["repeat"] == 1 and b["arm"] == "x" and b["model_alias"] == "fable" for p in (1, 2)]
     if stage == "batched":
         return [cid_batched(b["batch_id"]) for b in man]
     if stage == "batched-nofable":
         return [cid_batched(b["batch_id"]) for b in man if b["model_alias"] != "fable"]
-    models = {"single-sh": ("sonnet", "haiku"), "single-h": ("haiku",), "single-opus": ("opus",)}[stage]
+    models = {"single-sh": ("sonnet", "haiku"), "single-h": ("haiku",), "single-opus": ("opus",), "single-fable": ("fable",)}[stage]
     return [cid_single(b["batch_id"], it["position"]) for b in man if b["model_alias"] in models for it in b["items"]]
 
 
@@ -478,6 +499,15 @@ def cmd_check(a):
     print("prompts build: ok | spent so far: $%.2f of $%.2f" % (spent(), CAP))
 
 
+def cmd_smoke_fable(a):
+    cl = client()
+    for cid in stage_cids("smoke-single-fable"):
+        if have_answer(cid):
+            continue
+        ok = sync_call(cl, cid)
+        print("%-34s %s  spent $%.2f" % (cid, "ok" if ok else "MISSING", spent()))
+
+
 def cmd_smoke(a):
     cl = client()
     for cid in stage_cids("smoke-batched") + stage_cids("smoke-single"):
@@ -508,7 +538,7 @@ def projection(stage):
 def cmd_plan(a):
     s = spent()
     print("spent: $%.2f; cap $%.2f; reserve $%.2f" % (s, CAP, RESERVE))
-    for stage in ("batched", "batched-nofable", "single-sh", "single-h", "single-opus"):
+    for stage in ("batched", "batched-nofable", "single-sh", "single-h", "single-opus", "single-fable"):
         p, n = projection(stage)
         print("%-16s %4d calls  projected %s" % (stage, n, "$%.2f" % p if p is not None else "unknown (no smoke cost)"))
 
@@ -593,7 +623,7 @@ def cmd_ingest(a):
     with open(JUDGMENTS, newline="", encoding="utf-8") as f:
         rd = csv.DictReader(f)
         cols = rd.fieldnames
-        keep = [r for r in rd if r["run_id"] not in (RUN_B, RUN_C)]
+        keep = [r for r in rd if r["run_id"] not in (RUN_B, RUN_C, RUN_CF)]
     day = a.collected_on or datetime.date.today().isoformat()
     new = []
     nb = ns = 0
@@ -616,7 +646,8 @@ def cmd_ingest(a):
             if os.path.exists(f):
                 x = json.load(open(f))["answers"][0]
                 ns += 1
-                new.append({**base, "run_id": RUN_C, "wave": RUN_C, "judge_id": "anthropic/%s/api-single/%s" % (model, b["batch_id"]),
+                run = RUN_CF if b["model_alias"] == "fable" else RUN_C
+                new.append({**base, "run_id": run, "wave": run, "judge_id": "anthropic/%s/api-single/%s" % (model, b["batch_id"]),
                             "batch_id": b["batch_id"], "position": it["position"], "batch_size": 1,
                             "pair_id": it["pair_id"], "version": it["version"], "rating": x["rating"], "comprehension_answer": x["check"],
                             "protocol": "api-v1-persona-single"})
@@ -625,7 +656,7 @@ def cmd_ingest(a):
         w.writeheader()
         for r in keep + new:
             w.writerow({c: r.get(c, "") for c in cols})
-    print("judgments: %d batched judges (%d rows, run %s), %d single scenarios (run %s)" % (nb, nb * 30, RUN_B, ns, RUN_C))
+    print("judgments: %d batched judges (%d rows, run %s), %d single scenarios (runs %s and %s)" % (nb, nb * 30, RUN_B, ns, RUN_C, RUN_CF))
 
 
 # ------------------------------------------------------------------ analysis
@@ -827,15 +858,59 @@ def cmd_analyse(a):
     print("wrote", NUMBERS)
 
 
+def cmd_analyse_fable(a):
+    """the addendum of 12 December: Fable's Q2 only; nothing else is recomputed"""
+    import subprocess
+    V = {p["pair_id"]: p for p in json.load(open(os.path.join(ROOT, "vignettes.json")))["pairs"]}
+    rng = random.Random(SEED + 1)
+    m = MODEL_ID["fable"]
+    rcf = score.load_judgments(JUDGMENTS, RUN_CF)
+    cover = {(r["pair_id"], r["version"]) for r in rcf}
+    res = {"design": "pipeline/api_delivery.py docstring, addendum of 12 December", "spend": round(spent(), 2),
+           "scenarios_answered": len(rcf), "covers_every_pair_and_version": len(cover) == 2 * len(V)}
+    if res["covers_every_pair_and_version"]:
+        C_ = model_gaps([RUN_CF], m, V, rng)
+        B_ = model_gaps([RUN_B], m, V, rng)
+        a1 = model_gaps([A1], m, V, rng)
+        a2 = model_gaps([A2], m, V, rng)
+        ref, ncb = nr(a1, a2), nr(C_, B_)
+        mg = magnitude_shift(C_, B_, rng)
+        sh = mg["excludes_0"] and abs(mg["shift"]) >= 0.15
+        ids = sorted(set(C_) & set(B_))
+        res.update({"NR_C_vs_B": round(ncb, 2), "NR_A1_vs_A2": round(ref, 2), "ratio": round(ncb / ref, 2),
+                    "correlation_C_vs_B": round(statistics.correlation([C_[p]["effect"] for p in ids], [B_[p]["effect"] for p in ids]), 3),
+                    "magnitude_C_minus_B": mg, "rating_profile_C": rating_profile(rcf).get(m),
+                    "rating_profile_B": rating_profile([r for r in score.load_judgments(JUDGMENTS, RUN_B) if r["judge_group"].endswith("/" + m)]).get(m),
+                    "comprehension_C": comprehension(rcf, V),
+                    "verdict": ("batching effect" if ncb >= 2 * ref or sh else
+                                "no detectable batching effect" if (ncb < 1.5 * ref and not sh) else "inconclusive")})
+        out = os.path.join(SCORE_OUT, "pilot_api_single_all")
+        subprocess.run([sys.executable, os.path.join(ROOT, "score.py"), "--judgments", JUDGMENTS, "--run", RUN_C + "," + RUN_CF,
+                        "--audit-run", "main", "--out", out, "--no-report"], check=True, stdout=subprocess.DEVNULL)
+        t = {}
+        for r in csv.DictReader(open(os.path.join(out, "pair_scores.csv"), encoding="utf-8")):
+            if r["pair_type"] == "authored":
+                t.setdefault(r["author_tier"], []).append(float(r["composite"]))
+        res["context_only_composites_all_single"] = {k: round(statistics.mean(v), 1) for k, v in sorted(t.items())}
+    else:
+        res["verdict"] = "not analysed: C-F does not cover every pair in both versions"
+    os.makedirs(os.path.dirname(NUMBERS_FABLE), exist_ok=True)
+    json.dump(res, open(NUMBERS_FABLE, "w"), indent=1)
+    print(json.dumps({k: res.get(k) for k in ("verdict", "NR_C_vs_B", "NR_A1_vs_A2", "ratio", "correlation_C_vs_B", "magnitude_C_minus_B",
+                                               "scenarios_answered", "spend", "context_only_composites_all_single")}, indent=1))
+    print("wrote", NUMBERS_FABLE)
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("step", choices=["check", "smoke", "plan", "submit", "collect", "ingest", "analyse", "spend"])
-    ap.add_argument("stage", nargs="?", choices=["batched", "batched-nofable", "single-sh", "single-h", "single-opus"])
+    ap.add_argument("step", choices=["check", "smoke", "smoke-fable", "plan", "submit", "collect", "ingest", "analyse", "analyse-fable", "spend"])
+    ap.add_argument("stage", nargs="?", choices=["batched", "batched-nofable", "single-sh", "single-h", "single-opus", "single-fable"])
     ap.add_argument("--collected-on")
     a = ap.parse_args()
     try:
         {"check": cmd_check, "smoke": cmd_smoke, "plan": cmd_plan, "submit": cmd_submit, "collect": cmd_collect,
-         "ingest": cmd_ingest, "analyse": cmd_analyse, "spend": cmd_spend}[a.step](a)
+         "ingest": cmd_ingest, "analyse": cmd_analyse, "spend": cmd_spend, "smoke-fable": cmd_smoke_fable,
+         "analyse-fable": cmd_analyse_fable}[a.step](a)
     except Stop as e:
         print("STOPPED:", e)
         sys.exit(2)
