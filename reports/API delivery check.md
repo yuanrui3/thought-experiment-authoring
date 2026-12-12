@@ -1,6 +1,6 @@
 # API delivery check: bare API judges match the subagent panels; one scenario per call does not
 
-*12 December 2026, a paid run the owner approved on 7 December and asked to start on 12 December, with a budget of $16.70. The design, the budget gates and the verdict rules were committed before any call (commit b5f5d01; key fix e98293f): see the docstring of `pipeline/api_delivery.py`. Numbers are in `reports/api_delivery_numbers.json`, built by `python3 pipeline/api_delivery.py analyse`. The call records, answers and spend ledger are in `pipeline/round2/raw/api_p/`. The new judgments are in `judgments.csv` as runs `pilot-api` (B) and `pilot-api-single` (C), and their `score.py` outputs are in `out/pilot_api/` and `out/pilot_api_single/`.*
+*12 December 2026, a paid run the owner approved on 7 December and asked to start on 12 December, with a budget of $16.70. The design, the budget gates and the verdict rules were committed before any call (commit b5f5d01; key fix e98293f): see the docstring of `pipeline/api_delivery.py`. Numbers are in `reports/api_delivery_numbers.json`, built by `python3 pipeline/api_delivery.py analyse`. An exploratory breakdown of the batching effect by item, added afterwards, is in `reports/api_delivery_drivers_numbers.json` (`pipeline/api_delivery_drivers.py`). The call records, answers and spend ledger are in `pipeline/round2/raw/api_p/`. The new judgments are in `judgments.csv` as runs `pilot-api` (B) and `pilot-api-single` (C), and their `score.py` outputs are in `out/pilot_api/` and `out/pilot_api_single/`.*
 
 ## Bottom line
 
@@ -101,10 +101,54 @@ Each model alone: its own item gaps under C (single scenario) against B (the sam
 
 - **All three verdicts come from the noise ratio, none from magnitude.** No model's average gap size shifts detectably, but its item-by-item gaps differ from its batched gaps by more than twice the panel-to-panel noise. The reference is conservative: C and B share personas and versions, which should make them *more* alike than two independent panels.
 - **Haiku is the closest call** (1.90 against a threshold of 1.74), and its gaps correlate only 0.82 with its batched gaps.
+- **Which items drive it** differs by model; see the exploratory section below.
 - **Profiles under C:** mean rating Haiku 4.74, Sonnet 4.81, Opus 5.00, each 0.08 to 0.30 points above its batched mean. 13% to 22% of ratings are at 1 or 7. Comprehension is 99.7% to 100%.
 - **What it means:** reading a scenario among 29 others changes how a model rates it, beyond noise, though not on average. Every panel in this benchmark was batched, so their gaps carry this context effect. Q1 says the Claude Code wrapper is not the issue; the batch is. Which delivery is closer to people is not something this test can say.
 
 Not pre-registered, for context only: `score.py` on the single-scenario panel (three judge models, no Fable, `out/pilot_api_single/`) gives Fable 84.0, Opus 72.7, Sonnet 65.3, Haiku 53.7. Sonnet's and Haiku's lower composites come from doing-vs-allowing pairs losing their gaps; for example, Haiku's acid-vent pair goes from −0.52 under B to +0.17. These composites are not comparable to the four-model ones and change nothing.
+
+## Exploratory: which items drive the batching effect
+
+*Not pre-registered. Added on 12 December at the owner's request, after the analysis above had run. It changes no verdict. Rebuilt by `python3 pipeline/api_delivery_drivers.py`; numbers in `reports/api_delivery_drivers_numbers.json`.*
+
+Each item's share of a model's NR(C, B) is its squared gap difference over the summed squared standard errors, so the shares add up to the noise ratio. This script resamples on its own random stream, so its noise ratios differ slightly from the pre-registered ones: Haiku 1.87 (1.90 above), Sonnet 3.87 (3.83), Opus 2.34 (2.39).
+
+**There is no single pattern. Each model has its own few items, and the top three items make up 39% (Haiku), 51% (Sonnet) and 40% (Opus) of each noise ratio.** Gaps grow on some items and shrink on others, which is why no magnitude shift shows. Gaps below are that model alone, 10 ratings per version.
+
+**Haiku: the knowledge-vs-luck factor.** Asked one at a time, all five knowledge-vs-luck pairs get bigger gaps, by 1.36 points on average. That factor alone gives 0.81 of the 1.87.
+
+| Item | B (batched) | C (alone) | A1 / A2 | Share of NR |
+|---|---|---|---|---|
+| Opus, knowledge vs luck | +1.4 | **+3.6** | +2.1 / +1.9 | 0.34 |
+| Fable, knowledge vs luck | +0.7 | **+2.5** | +1.5 / +0.3 | 0.23 |
+| Opus, intent vs accident | +4.2 | **+2.7** | +4.2 / +4.4 | 0.16 |
+| Classic knowledge vs luck | +0.5 | **+2.0** | +0.7 / +1.1 | 0.16 |
+| Haiku, moral luck | −0.8 | **+0.6** | −0.5 / −1.1 | 0.14 |
+
+**Sonnet: spread across factors, mostly gaps that grow.** Intent vs accident and knowledge vs luck give 1.28 and 1.29 of the 3.87.
+
+| Item | B (batched) | C (alone) | A1 / A2 | Share of NR |
+|---|---|---|---|---|
+| Opus, knowledge vs luck | +1.8 | **+3.6** | +2.6 / +2.7 | 0.73 |
+| Classic intent vs accident | +3.4 | **+5.2** | +3.8 / +3.2 | 0.73 |
+| Haiku, norm and causation | +2.8 | **+1.3** | +2.5 / +2.4 | 0.51 |
+| Classic knowledge vs luck | +0.8 | **+2.1** | +1.2 / +1.6 | 0.38 |
+| Haiku, intent vs accident | +3.6 | **+4.8** | +4.1 / +3.7 | 0.32 |
+
+**Opus: Haiku's pairs and the norm-and-causation factor** (0.90 of the 2.34). Opus's knowledge-vs-luck gaps shrink a little (−0.34 points on average), the opposite of Haiku and Sonnet.
+
+| Item | B (batched) | C (alone) | A1 / A2 | Share of NR |
+|---|---|---|---|---|
+| Haiku, doing vs allowing (acid vent) | −0.4 | **+0.9** | −0.8 / −0.5 | 0.41 |
+| Haiku, norm and causation | +2.2 | **+1.1** | +2.1 / +2.1 | 0.29 |
+| Fable, intent vs accident | +3.7 | **+2.7** | +3.6 / +3.7 | 0.24 |
+| Opus, norm and causation | +2.6 | **+3.6** | +3.3 / +3.1 | 0.24 |
+| Fable, norm and causation | +0.7 | **+1.5** | +1.3 / +1.1 | 0.15 |
+
+- **The single-scenario answers are mostly the outlier, not B.** Of the items that carry more than 0.1 of a model's noise ratio, the single-scenario gap lies outside B, A1 and A2 alike on all 9 for Sonnet, all 8 for Opus and 6 of 8 for Haiku. Haiku's two exceptions are the classic moral-luck control and the "paraphrase" null, where B is the odd one out. B mostly sits with the subagent panels, as Q1 found.
+- **Two of Haiku's pairs move for both Sonnet and Opus.** Its norm-and-causation pair shrinks, by 1.5 points for Sonnet and 1.1 for Opus. Its acid-vent pair moves towards or past zero, by +0.8 and +1.3. This is why the acid-vent pair goes from −0.52 under B to +0.17 in the single-scenario scores above. For Haiku itself, neither pair moves much (−0.3 and −0.1).
+- **Nulls barely contribute.** Null controls give 0.04 of the noise ratio for Sonnet and Opus. For Haiku they give 0.20, mostly from two nulls: "paraphrase" (+1.3 batched, +0.1 alone) and "colour" (−0.7 batched, +0.4 alone).
+- **Read single items with care.** With 10 ratings per version, any one item's gap is noisy, and choosing the largest contributors after the fact overstates them. The firmer findings are the factor-level pattern (all five of Haiku's knowledge-vs-luck pairs move the same way) and the agreement across models (Haiku's two pairs under Sonnet and Opus). Why the batch has these effects, such as contrast with neighbouring scenarios, was not tested.
 
 ## Bug fix
 
