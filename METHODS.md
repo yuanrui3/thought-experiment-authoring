@@ -93,6 +93,13 @@
     - **The page:** `results.html` now embeds the current methods note; it previously stopped at item 15. A banner at the top gives the pilot's two-panel headline and says that the tables and commentary below describe the original panel.
     - **What didn't change:** no score on the page. `out/results.json` changed only in float rounding.
     - This reverses item 22's plan to leave the page untouched. The original page stays in git history.
+26. **On 12 December the pilot was judged by bare Claude API calls, to test how the judges are delivered; the wrapper makes no difference, but batching does.** The owner approved the paid run on 7 December (budget $16.70). The design, budget gates and verdict rules were committed before any call (commit b5f5d01, `pipeline/api_delivery.py`).
+    - **B (run `pilot-api`):** panel 1's 80 judges again, with the same personas, batches and versions, as one Messages API call each, with no tools and no Claude Code prompt.
+    - **C (run `pilot-api-single`):** the same judges, one scenario per call, for Haiku, Sonnet and Opus (600 scenarios each).
+    - **Q1, the wrapper: no detectable delivery effect.** B against panel 2: noise ratio 0.92 (the two subagent panels: 0.85). Correlation with the pooled panels 0.995, magnitude shift −0.04 [−0.11, +0.03]. Composites under B: Fable 83.4, Sonnet 73.3, Opus 72.4, Haiku 57.2. Sonnet and Opus swap on one near-threshold verdict the subagent panels already split on.
+    - **Q2, batching: a batching effect for all three models.** Each model's single-scenario gaps differ from its batched gaps by 2.2× (Haiku), 5.0× (Sonnet) and 2.9× (Opus) the panel-to-panel noise ratio (threshold 2×). The average gap size doesn't shift. So every panel's item gaps carry a context effect from the other 29 scenarios in the batch.
+    - **Run:** 1,881 calls, no refusals or missing judges, one retry; $5.86 of $16.70 at list price × 1.25. One bug was fixed with no design change: `analyse` would have crashed had the Opus single stage not run.
+    - **As fixed in advance, no score, verdict or headline changes.** Whether future rounds use API judges is left to the owner. Details: `reports/API delivery check.md`.
 
 ## What the checks showed
 
@@ -111,6 +118,7 @@
 - **Comprehension is at ceiling** (99.5%) on a model panel.
 - **Repeats are not people.** Two models gave identical ratings across repeats in over half the scenarios, so the interval is too narrow; the floor and the model-agreement rule compensate.
 - **Judges were tool-enabled agents in batches of 30,** not bare model calls on single items.
+  On 12 December bare API calls on the same batches matched the subagent panels (no delivery effect). Single-scenario calls did not: Haiku, Sonnet and Opus all showed a batching effect on item gaps, though not on their average size (`reports/API delivery check.md`, item 26).
 - **Classic controls are paraphrases the panel recognises.** Their references were checked against the papers on 15 November and corrected (`docs/control-references.md`). Three controls have no human data for the exact contrast used here, so for them "reproduced" means the expected direction appeared, not that a measured human gap was matched.
 - **Five pairs per author.** Author differences are descriptive.
 - **Verdicts near a threshold are noisy.** With 5 ratings per model and version, independent panels give gaps that agree within sampling noise. But 5 of 27 authored pairs still change score, because a gap crosses 0.5 or one model's sign flips. The all-models-agree rule also lets one judge model at the scale's ceiling veto real gaps; it blocks two classic controls in both panels. Pooling two panels halves the flips.

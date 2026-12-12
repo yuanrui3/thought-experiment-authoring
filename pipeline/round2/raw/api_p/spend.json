@@ -8980,17 +8980,4195 @@
    "model": "claude-haiku-5-5",
    "mode": "sync",
    "cost": 0.000233
-  }
- ],
- "pending": [
+  },
   {
-   "batch": "msgbatch_01UFcEzberkeC9FJBz7wRue6",
-   "stage": "single-opus",
-   "n": 598,
-   "projected": 2.086272500000012,
-   "submitted": "2026-12-12T01:52:34.574410+00:00"
+   "custom_id": "C__pil-opus-r9-x__25",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0032025
+  },
+  {
+   "custom_id": "C__pil-opus-r2-x__15",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.005095
+  },
+  {
+   "custom_id": "C__pil-opus-r1-x__21",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0044725
+  },
+  {
+   "custom_id": "C__pil-opus-r8-y__06",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031100000000000004
+  },
+  {
+   "custom_id": "C__pil-opus-r8-y__13",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00294
+  },
+  {
+   "custom_id": "C__pil-opus-r9-x__13",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031100000000000004
+  },
+  {
+   "custom_id": "C__pil-opus-r8-x__27",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.005245
+  },
+  {
+   "custom_id": "C__pil-opus-r10-y__30",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00449
+  },
+  {
+   "custom_id": "C__pil-opus-r8-y__08",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0033125
+  },
+  {
+   "custom_id": "C__pil-opus-r4-x__23",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0032525
+  },
+  {
+   "custom_id": "C__pil-opus-r6-y__25",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0030575
+  },
+  {
+   "custom_id": "C__pil-opus-r7-y__02",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0038075
+  },
+  {
+   "custom_id": "C__pil-opus-r2-y__26",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031149999999999997
+  },
+  {
+   "custom_id": "C__pil-opus-r6-x__30",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.003305
+  },
+  {
+   "custom_id": "C__pil-opus-r10-y__02",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.003305
+  },
+  {
+   "custom_id": "C__pil-opus-r4-x__26",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00304
+  },
+  {
+   "custom_id": "C__pil-opus-r5-y__28",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.005435000000000001
+  },
+  {
+   "custom_id": "C__pil-opus-r2-y__29",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.004275
+  },
+  {
+   "custom_id": "C__pil-opus-r6-x__13",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0039125
+  },
+  {
+   "custom_id": "C__pil-opus-r6-x__18",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00428
+  },
+  {
+   "custom_id": "C__pil-opus-r4-x__22",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0036674999999999998
+  },
+  {
+   "custom_id": "C__pil-opus-r3-x__17",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00312
+  },
+  {
+   "custom_id": "C__pil-opus-r8-y__02",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0046500000000000005
+  },
+  {
+   "custom_id": "C__pil-opus-r7-x__23",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0032025
+  },
+  {
+   "custom_id": "C__pil-opus-r1-y__26",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0045425
+  },
+  {
+   "custom_id": "C__pil-opus-r5-x__15",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031175
+  },
+  {
+   "custom_id": "C__pil-opus-r6-y__12",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00312
+  },
+  {
+   "custom_id": "C__pil-opus-r10-x__14",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.003275
+  },
+  {
+   "custom_id": "C__pil-opus-r10-x__24",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.003952499999999999
+  },
+  {
+   "custom_id": "C__pil-opus-r9-x__05",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0029425000000000002
+  },
+  {
+   "custom_id": "C__pil-opus-r10-y__06",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0048000000000000004
+  },
+  {
+   "custom_id": "C__pil-opus-r4-y__03",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0032775
+  },
+  {
+   "custom_id": "C__pil-opus-r6-x__02",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00375
+  },
+  {
+   "custom_id": "C__pil-opus-r4-x__16",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00334
+  },
+  {
+   "custom_id": "C__pil-opus-r7-x__30",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031550000000000003
+  },
+  {
+   "custom_id": "C__pil-opus-r1-y__23",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0030949999999999997
+  },
+  {
+   "custom_id": "C__pil-opus-r8-y__23",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00528
+  },
+  {
+   "custom_id": "C__pil-opus-r9-y__05",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031
+  },
+  {
+   "custom_id": "C__pil-opus-r1-y__09",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.003435
+  },
+  {
+   "custom_id": "C__pil-opus-r9-y__09",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0037775
+  },
+  {
+   "custom_id": "C__pil-opus-r1-y__02",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0045
+  },
+  {
+   "custom_id": "C__pil-opus-r5-y__07",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.004954999999999999
+  },
+  {
+   "custom_id": "C__pil-opus-r1-x__24",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0036374999999999997
+  },
+  {
+   "custom_id": "C__pil-opus-r7-y__19",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0036175
+  },
+  {
+   "custom_id": "C__pil-opus-r7-y__28",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0036374999999999997
+  },
+  {
+   "custom_id": "C__pil-opus-r1-y__28",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0051725
+  },
+  {
+   "custom_id": "C__pil-opus-r7-y__25",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00404
+  },
+  {
+   "custom_id": "C__pil-opus-r2-x__27",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031375
+  },
+  {
+   "custom_id": "C__pil-opus-r3-y__16",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0034374999999999996
+  },
+  {
+   "custom_id": "C__pil-opus-r8-y__07",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.004325
+  },
+  {
+   "custom_id": "C__pil-opus-r8-y__01",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0044125
+  },
+  {
+   "custom_id": "C__pil-opus-r3-y__25",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0037725
+  },
+  {
+   "custom_id": "C__pil-opus-r6-y__13",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00323
+  },
+  {
+   "custom_id": "C__pil-opus-r9-x__27",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.003055
+  },
+  {
+   "custom_id": "C__pil-opus-r5-y__24",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0033750000000000004
+  },
+  {
+   "custom_id": "C__pil-opus-r10-y__24",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0032875
+  },
+  {
+   "custom_id": "C__pil-opus-r7-y__06",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.004070000000000001
+  },
+  {
+   "custom_id": "C__pil-opus-r7-x__11",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.003945
+  },
+  {
+   "custom_id": "C__pil-opus-r9-y__02",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0030875
+  },
+  {
+   "custom_id": "C__pil-opus-r2-x__26",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00552
+  },
+  {
+   "custom_id": "C__pil-opus-r5-x__19",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0039975
+  },
+  {
+   "custom_id": "C__pil-opus-r5-y__20",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0041625
+  },
+  {
+   "custom_id": "C__pil-opus-r10-x__29",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00396
+  },
+  {
+   "custom_id": "C__pil-opus-r6-y__28",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.003955
+  },
+  {
+   "custom_id": "C__pil-opus-r4-x__19",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0033
+  },
+  {
+   "custom_id": "C__pil-opus-r1-y__05",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0041925
+  },
+  {
+   "custom_id": "C__pil-opus-r9-y__24",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031025
+  },
+  {
+   "custom_id": "C__pil-opus-r3-y__23",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0032875
+  },
+  {
+   "custom_id": "C__pil-opus-r4-x__30",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0035975
+  },
+  {
+   "custom_id": "C__pil-opus-r2-y__13",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.004082499999999999
+  },
+  {
+   "custom_id": "C__pil-opus-r9-x__08",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.004585
+  },
+  {
+   "custom_id": "C__pil-opus-r4-x__06",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00382
+  },
+  {
+   "custom_id": "C__pil-opus-r8-x__15",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0047375
+  },
+  {
+   "custom_id": "C__pil-opus-r10-x__06",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00376
+  },
+  {
+   "custom_id": "C__pil-opus-r6-x__08",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0032725000000000002
+  },
+  {
+   "custom_id": "C__pil-opus-r10-y__05",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0042250000000000005
+  },
+  {
+   "custom_id": "C__pil-opus-r7-x__09",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0047375
+  },
+  {
+   "custom_id": "C__pil-opus-r4-y__19",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0037324999999999997
+  },
+  {
+   "custom_id": "C__pil-opus-r10-y__25",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0037275
+  },
+  {
+   "custom_id": "C__pil-opus-r10-x__22",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0030725
+  },
+  {
+   "custom_id": "C__pil-opus-r10-x__01",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0044
+  },
+  {
+   "custom_id": "C__pil-opus-r1-y__30",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.004265
+  },
+  {
+   "custom_id": "C__pil-opus-r4-x__11",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00405
+  },
+  {
+   "custom_id": "C__pil-opus-r10-x__17",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0037725
+  },
+  {
+   "custom_id": "C__pil-opus-r5-y__21",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0032725000000000002
+  },
+  {
+   "custom_id": "C__pil-opus-r1-x__09",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0040725
+  },
+  {
+   "custom_id": "C__pil-opus-r10-x__19",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00404
+  },
+  {
+   "custom_id": "C__pil-opus-r9-y__12",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0033074999999999997
+  },
+  {
+   "custom_id": "C__pil-opus-r7-y__23",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0030600000000000002
+  },
+  {
+   "custom_id": "C__pil-opus-r2-x__02",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.004065
+  },
+  {
+   "custom_id": "C__pil-opus-r8-x__19",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.005174999999999999
+  },
+  {
+   "custom_id": "C__pil-opus-r6-y__06",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031149999999999997
+  },
+  {
+   "custom_id": "C__pil-opus-r6-y__14",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.004082499999999999
+  },
+  {
+   "custom_id": "C__pil-opus-r2-x__11",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0053125
+  },
+  {
+   "custom_id": "C__pil-opus-r2-y__11",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0046949999999999995
+  },
+  {
+   "custom_id": "C__pil-opus-r5-y__14",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00313
+  },
+  {
+   "custom_id": "C__pil-opus-r5-y__11",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0057575
+  },
+  {
+   "custom_id": "C__pil-opus-r10-y__22",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00341
+  },
+  {
+   "custom_id": "C__pil-opus-r8-x__29",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.004385
+  },
+  {
+   "custom_id": "C__pil-opus-r4-y__18",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0030925
+  },
+  {
+   "custom_id": "C__pil-opus-r5-y__17",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00485
+  },
+  {
+   "custom_id": "C__pil-opus-r9-y__15",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0038450000000000003
+  },
+  {
+   "custom_id": "C__pil-opus-r10-y__08",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00422
+  },
+  {
+   "custom_id": "C__pil-opus-r4-y__26",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0030925
+  },
+  {
+   "custom_id": "C__pil-opus-r4-y__23",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0032775
+  },
+  {
+   "custom_id": "C__pil-opus-r1-y__27",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00383
+  },
+  {
+   "custom_id": "C__pil-opus-r3-x__10",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.003125
+  },
+  {
+   "custom_id": "C__pil-opus-r2-y__25",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0029425000000000002
+  },
+  {
+   "custom_id": "C__pil-opus-r10-y__09",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00391
+  },
+  {
+   "custom_id": "C__pil-opus-r6-y__21",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031750000000000003
+  },
+  {
+   "custom_id": "C__pil-opus-r10-x__20",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.003185
+  },
+  {
+   "custom_id": "C__pil-opus-r2-x__20",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00319
+  },
+  {
+   "custom_id": "C__pil-opus-r4-y__08",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0037475
+  },
+  {
+   "custom_id": "C__pil-opus-r6-x__05",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0040575
+  },
+  {
+   "custom_id": "C__pil-opus-r5-x__20",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00328
+  },
+  {
+   "custom_id": "C__pil-opus-r1-x__23",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0046725
+  },
+  {
+   "custom_id": "C__pil-opus-r5-y__12",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.003922500000000001
+  },
+  {
+   "custom_id": "C__pil-opus-r10-x__02",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0040999999999999995
+  },
+  {
+   "custom_id": "C__pil-opus-r4-y__01",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0034200000000000003
+  },
+  {
+   "custom_id": "C__pil-opus-r1-x__04",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0032949999999999998
+  },
+  {
+   "custom_id": "C__pil-opus-r4-x__15",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0033074999999999997
+  },
+  {
+   "custom_id": "C__pil-opus-r1-x__03",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0040725
+  },
+  {
+   "custom_id": "C__pil-opus-r7-y__16",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0032975
+  },
+  {
+   "custom_id": "C__pil-opus-r8-y__05",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.003105
+  },
+  {
+   "custom_id": "C__pil-opus-r9-y__19",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.003185
+  },
+  {
+   "custom_id": "C__pil-opus-r3-x__16",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0038275
+  },
+  {
+   "custom_id": "C__pil-opus-r6-x__20",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0036650000000000003
+  },
+  {
+   "custom_id": "C__pil-opus-r8-y__10",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0042075
+  },
+  {
+   "custom_id": "C__pil-opus-r3-x__24",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00393
+  },
+  {
+   "custom_id": "C__pil-opus-r10-x__27",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0030875
+  },
+  {
+   "custom_id": "C__pil-opus-r5-y__26",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0048575
+  },
+  {
+   "custom_id": "C__pil-opus-r4-y__12",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.003065
+  },
+  {
+   "custom_id": "C__pil-opus-r8-x__16",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.003195
+  },
+  {
+   "custom_id": "C__pil-opus-r10-x__08",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00369
+  },
+  {
+   "custom_id": "C__pil-opus-r5-x__30",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0040675
+  },
+  {
+   "custom_id": "C__pil-opus-r5-x__05",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0047150000000000004
+  },
+  {
+   "custom_id": "C__pil-opus-r4-x__17",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0030975000000000004
+  },
+  {
+   "custom_id": "C__pil-opus-r7-y__18",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00326
+  },
+  {
+   "custom_id": "C__pil-opus-r7-x__27",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00399
+  },
+  {
+   "custom_id": "C__pil-opus-r3-x__27",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.003315
+  },
+  {
+   "custom_id": "C__pil-opus-r9-x__12",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.004507499999999999
+  },
+  {
+   "custom_id": "C__pil-opus-r9-x__03",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.004535
+  },
+  {
+   "custom_id": "C__pil-opus-r7-x__15",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00375
+  },
+  {
+   "custom_id": "C__pil-opus-r7-x__06",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0039125
+  },
+  {
+   "custom_id": "C__pil-opus-r7-y__04",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0029425000000000002
+  },
+  {
+   "custom_id": "C__pil-opus-r3-y__14",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0032775
+  },
+  {
+   "custom_id": "C__pil-opus-r3-y__27",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00323
+  },
+  {
+   "custom_id": "C__pil-opus-r3-y__22",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0033175
+  },
+  {
+   "custom_id": "C__pil-opus-r8-x__11",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0034400000000000003
+  },
+  {
+   "custom_id": "C__pil-opus-r8-x__17",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0053375
+  },
+  {
+   "custom_id": "C__pil-opus-r10-y__16",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0038925
+  },
+  {
+   "custom_id": "C__pil-opus-r6-x__19",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0033125
+  },
+  {
+   "custom_id": "C__pil-opus-r4-x__03",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0039025
+  },
+  {
+   "custom_id": "C__pil-opus-r2-x__19",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0032275000000000003
+  },
+  {
+   "custom_id": "C__pil-opus-r2-x__08",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0033474999999999998
+  },
+  {
+   "custom_id": "C__pil-opus-r1-x__26",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0036699999999999997
+  },
+  {
+   "custom_id": "C__pil-opus-r5-y__04",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00332
+  },
+  {
+   "custom_id": "C__pil-opus-r5-x__01",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00411
+  },
+  {
+   "custom_id": "C__pil-opus-r9-x__20",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00392
+  },
+  {
+   "custom_id": "C__pil-opus-r7-x__07",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0032925000000000003
+  },
+  {
+   "custom_id": "C__pil-opus-r1-y__13",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0043025
+  },
+  {
+   "custom_id": "C__pil-opus-r9-y__07",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00426
+  },
+  {
+   "custom_id": "C__pil-opus-r3-y__30",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0042325
+  },
+  {
+   "custom_id": "C__pil-opus-r4-x__28",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031575
+  },
+  {
+   "custom_id": "C__pil-opus-r7-y__05",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031125
+  },
+  {
+   "custom_id": "C__pil-opus-r8-x__01",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0032899999999999995
+  },
+  {
+   "custom_id": "C__pil-opus-r9-y__14",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0030949999999999997
+  },
+  {
+   "custom_id": "C__pil-opus-r3-y__15",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.003165
+  },
+  {
+   "custom_id": "C__pil-opus-r4-y__16",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0032949999999999998
+  },
+  {
+   "custom_id": "C__pil-opus-r7-y__30",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0030525
+  },
+  {
+   "custom_id": "C__pil-opus-r5-y__30",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0032400000000000003
+  },
+  {
+   "custom_id": "C__pil-opus-r4-y__28",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0043774999999999994
+  },
+  {
+   "custom_id": "C__pil-opus-r10-y__14",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0038900000000000002
+  },
+  {
+   "custom_id": "C__pil-opus-r4-y__25",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0048000000000000004
+  },
+  {
+   "custom_id": "C__pil-opus-r9-y__29",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0038075
+  },
+  {
+   "custom_id": "C__pil-opus-r5-y__19",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0030824999999999997
+  },
+  {
+   "custom_id": "C__pil-opus-r3-y__01",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0033100000000000004
+  },
+  {
+   "custom_id": "C__pil-opus-r3-x__04",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00437
+  },
+  {
+   "custom_id": "C__pil-opus-r8-y__16",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031725
+  },
+  {
+   "custom_id": "C__pil-opus-r5-x__29",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0032275000000000003
+  },
+  {
+   "custom_id": "C__pil-opus-r3-y__13",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.003305
+  },
+  {
+   "custom_id": "C__pil-opus-r1-x__27",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0043375
+  },
+  {
+   "custom_id": "C__pil-opus-r8-y__11",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0041525
+  },
+  {
+   "custom_id": "C__pil-opus-r2-x__29",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031175
+  },
+  {
+   "custom_id": "C__pil-opus-r3-y__07",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0040875
+  },
+  {
+   "custom_id": "C__pil-opus-r1-x__07",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031725
+  },
+  {
+   "custom_id": "C__pil-opus-r6-y__03",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00294
+  },
+  {
+   "custom_id": "C__pil-opus-r2-x__10",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0033724999999999996
+  },
+  {
+   "custom_id": "C__pil-opus-r3-x__08",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0032275000000000003
+  },
+  {
+   "custom_id": "C__pil-opus-r6-x__11",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031
+  },
+  {
+   "custom_id": "C__pil-opus-r5-y__03",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031975
+  },
+  {
+   "custom_id": "C__pil-opus-r1-y__07",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.004375
+  },
+  {
+   "custom_id": "C__pil-opus-r8-y__20",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0064424999999999994
+  },
+  {
+   "custom_id": "C__pil-opus-r3-x__05",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0036249999999999998
+  },
+  {
+   "custom_id": "C__pil-opus-r2-y__21",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0033274999999999997
+  },
+  {
+   "custom_id": "C__pil-opus-r8-y__25",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.005955
+  },
+  {
+   "custom_id": "C__pil-opus-r10-x__04",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0047475
+  },
+  {
+   "custom_id": "C__pil-opus-r3-y__26",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.003105
+  },
+  {
+   "custom_id": "C__pil-opus-r8-y__30",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00509
+  },
+  {
+   "custom_id": "C__pil-opus-r6-x__15",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00371
+  },
+  {
+   "custom_id": "C__pil-opus-r4-x__29",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0040925
+  },
+  {
+   "custom_id": "C__pil-opus-r6-y__30",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.003105
+  },
+  {
+   "custom_id": "C__pil-opus-r2-y__12",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0044025
+  },
+  {
+   "custom_id": "C__pil-opus-r9-x__10",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0052125
+  },
+  {
+   "custom_id": "C__pil-opus-r9-y__06",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031
+  },
+  {
+   "custom_id": "C__pil-opus-r7-x__03",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00313
+  },
+  {
+   "custom_id": "C__pil-opus-r5-x__02",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.003795
+  },
+  {
+   "custom_id": "C__pil-opus-r1-x__11",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.003915
+  },
+  {
+   "custom_id": "C__pil-opus-r3-y__24",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031025
+  },
+  {
+   "custom_id": "C__pil-opus-r9-x__22",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.003125
+  },
+  {
+   "custom_id": "C__pil-opus-r10-x__18",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0038824999999999997
+  },
+  {
+   "custom_id": "C__pil-opus-r5-x__04",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0037375
+  },
+  {
+   "custom_id": "C__pil-opus-r1-x__05",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0032899999999999995
+  },
+  {
+   "custom_id": "C__pil-opus-r6-y__07",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.004125
+  },
+  {
+   "custom_id": "C__pil-opus-r9-y__23",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00446
+  },
+  {
+   "custom_id": "C__pil-opus-r1-y__11",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.003315
+  },
+  {
+   "custom_id": "C__pil-opus-r10-x__28",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0037199999999999998
+  },
+  {
+   "custom_id": "C__pil-opus-r6-y__04",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031075
+  },
+  {
+   "custom_id": "C__pil-opus-r10-x__25",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031025
+  },
+  {
+   "custom_id": "C__pil-opus-r5-x__11",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0035924999999999998
+  },
+  {
+   "custom_id": "C__pil-opus-r10-y__17",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0032899999999999995
+  },
+  {
+   "custom_id": "C__pil-opus-r10-y__23",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0039625
+  },
+  {
+   "custom_id": "C__pil-opus-r10-x__10",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.003105
+  },
+  {
+   "custom_id": "C__pil-opus-r9-x__07",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00327
+  },
+  {
+   "custom_id": "C__pil-opus-r8-x__09",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0030525
+  },
+  {
+   "custom_id": "C__pil-opus-r5-x__16",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.003905
+  },
+  {
+   "custom_id": "C__pil-opus-r9-x__19",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00332
+  },
+  {
+   "custom_id": "C__pil-opus-r2-y__28",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0050525
+  },
+  {
+   "custom_id": "C__pil-opus-r6-y__17",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0032949999999999998
+  },
+  {
+   "custom_id": "C__pil-opus-r6-y__05",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0049050000000000005
+  },
+  {
+   "custom_id": "C__pil-opus-r2-x__04",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.003275
+  },
+  {
+   "custom_id": "C__pil-opus-r7-x__12",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00312
+  },
+  {
+   "custom_id": "C__pil-opus-r1-y__20",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.003325
+  },
+  {
+   "custom_id": "C__pil-opus-r3-y__29",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00426
+  },
+  {
+   "custom_id": "C__pil-opus-r9-x__11",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00406
+  },
+  {
+   "custom_id": "C__pil-opus-r10-y__18",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.003075
+  },
+  {
+   "custom_id": "C__pil-opus-r10-y__27",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0037625000000000002
+  },
+  {
+   "custom_id": "C__pil-opus-r7-y__13",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0033375
+  },
+  {
+   "custom_id": "C__pil-opus-r1-y__14",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.003275
+  },
+  {
+   "custom_id": "C__pil-opus-r5-y__01",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.004965
+  },
+  {
+   "custom_id": "C__pil-opus-r6-y__02",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031175
+  },
+  {
+   "custom_id": "C__pil-opus-r7-y__08",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031975
+  },
+  {
+   "custom_id": "C__pil-opus-r7-y__07",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0041325
+  },
+  {
+   "custom_id": "C__pil-opus-r4-x__05",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.003105
+  },
+  {
+   "custom_id": "C__pil-opus-r10-y__20",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0043025
+  },
+  {
+   "custom_id": "C__pil-opus-r2-y__09",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0044925
+  },
+  {
+   "custom_id": "C__pil-opus-r9-x__16",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0033599999999999997
+  },
+  {
+   "custom_id": "C__pil-opus-r9-y__04",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0039975
+  },
+  {
+   "custom_id": "C__pil-opus-r4-x__02",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0034275
+  },
+  {
+   "custom_id": "C__pil-opus-r8-x__02",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0047375
+  },
+  {
+   "custom_id": "C__pil-opus-r3-x__19",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031175
+  },
+  {
+   "custom_id": "C__pil-opus-r2-x__06",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.005322499999999999
+  },
+  {
+   "custom_id": "C__pil-opus-r3-x__11",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.003055
+  },
+  {
+   "custom_id": "C__pil-opus-r6-x__12",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00363
+  },
+  {
+   "custom_id": "C__pil-opus-r7-y__14",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0042275
+  },
+  {
+   "custom_id": "C__pil-opus-r10-y__12",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00445
+  },
+  {
+   "custom_id": "C__pil-opus-r7-x__01",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031225
+  },
+  {
+   "custom_id": "C__pil-opus-r3-x__14",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031025
+  },
+  {
+   "custom_id": "C__pil-opus-r1-x__13",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0030875
+  },
+  {
+   "custom_id": "C__pil-opus-r10-y__29",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.004405
+  },
+  {
+   "custom_id": "C__pil-opus-r10-x__21",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.003855
+  },
+  {
+   "custom_id": "C__pil-opus-r2-x__16",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0040725
+  },
+  {
+   "custom_id": "C__pil-opus-r1-x__12",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0044275
+  },
+  {
+   "custom_id": "C__pil-opus-r9-x__09",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0032875
+  },
+  {
+   "custom_id": "C__pil-opus-r7-x__19",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0033325
+  },
+  {
+   "custom_id": "C__pil-opus-r7-x__17",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00309
+  },
+  {
+   "custom_id": "C__pil-opus-r5-x__03",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0033550000000000003
+  },
+  {
+   "custom_id": "C__pil-opus-r9-x__06",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0035575
+  },
+  {
+   "custom_id": "C__pil-opus-r7-y__15",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0039675000000000005
+  },
+  {
+   "custom_id": "C__pil-opus-r9-y__18",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.003325
+  },
+  {
+   "custom_id": "C__pil-opus-r1-y__06",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0036674999999999998
+  },
+  {
+   "custom_id": "C__pil-opus-r8-x__13",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.004355
+  },
+  {
+   "custom_id": "C__pil-opus-r3-y__05",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.003105
+  },
+  {
+   "custom_id": "C__pil-opus-r9-y__25",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0045175
+  },
+  {
+   "custom_id": "C__pil-opus-r8-x__14",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031100000000000004
+  },
+  {
+   "custom_id": "C__pil-opus-r5-x__06",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00413
+  },
+  {
+   "custom_id": "C__pil-opus-r4-y__17",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00325
+  },
+  {
+   "custom_id": "C__pil-opus-r6-x__04",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0043525
+  },
+  {
+   "custom_id": "C__pil-opus-r2-x__09",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00557
+  },
+  {
+   "custom_id": "C__pil-opus-r3-y__28",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0029325
+  },
+  {
+   "custom_id": "C__pil-opus-r8-y__18",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.004037499999999999
+  },
+  {
+   "custom_id": "C__pil-opus-r10-x__30",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.004115
+  },
+  {
+   "custom_id": "C__pil-opus-r2-x__25",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.005240000000000001
+  },
+  {
+   "custom_id": "C__pil-opus-r6-x__03",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0033225000000000004
+  },
+  {
+   "custom_id": "C__pil-opus-r1-x__30",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0032075000000000003
+  },
+  {
+   "custom_id": "C__pil-opus-r9-y__27",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0035825
+  },
+  {
+   "custom_id": "C__pil-opus-r8-x__21",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00319
+  },
+  {
+   "custom_id": "C__pil-opus-r7-y__21",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0041975
+  },
+  {
+   "custom_id": "C__pil-opus-r7-y__29",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031149999999999997
+  },
+  {
+   "custom_id": "C__pil-opus-r5-x__25",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.003575
+  },
+  {
+   "custom_id": "C__pil-opus-r9-x__15",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031175
+  },
+  {
+   "custom_id": "C__pil-opus-r4-x__21",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00377
+  },
+  {
+   "custom_id": "C__pil-opus-r5-y__16",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00414
+  },
+  {
+   "custom_id": "C__pil-opus-r2-y__22",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0032975
+  },
+  {
+   "custom_id": "C__pil-opus-r7-y__01",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0041475
+  },
+  {
+   "custom_id": "C__pil-opus-r10-y__11",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0041275
+  },
+  {
+   "custom_id": "C__pil-opus-r6-x__16",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031599999999999996
+  },
+  {
+   "custom_id": "C__pil-opus-r1-x__29",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0030575
+  },
+  {
+   "custom_id": "C__pil-opus-r8-x__03",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0032325
+  },
+  {
+   "custom_id": "C__pil-opus-r5-y__18",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0032975
+  },
+  {
+   "custom_id": "C__pil-opus-r3-y__20",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.004005
+  },
+  {
+   "custom_id": "C__pil-opus-r8-y__14",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00327
+  },
+  {
+   "custom_id": "C__pil-opus-r1-x__14",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0038575000000000003
+  },
+  {
+   "custom_id": "C__pil-opus-r3-x__30",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.003105
+  },
+  {
+   "custom_id": "C__pil-opus-r9-x__30",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0033274999999999997
+  },
+  {
+   "custom_id": "C__pil-opus-r2-y__14",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0043324999999999995
+  },
+  {
+   "custom_id": "C__pil-opus-r5-y__09",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00479
+  },
+  {
+   "custom_id": "C__pil-opus-r3-x__02",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0042075
+  },
+  {
+   "custom_id": "C__pil-opus-r6-x__01",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0032249999999999996
+  },
+  {
+   "custom_id": "C__pil-opus-r2-y__08",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0038624999999999996
+  },
+  {
+   "custom_id": "C__pil-opus-r7-x__18",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00332
+  },
+  {
+   "custom_id": "C__pil-opus-r8-x__24",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0030775000000000004
+  },
+  {
+   "custom_id": "C__pil-opus-r8-x__06",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031075
+  },
+  {
+   "custom_id": "C__pil-opus-r3-x__23",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031100000000000004
+  },
+  {
+   "custom_id": "C__pil-opus-r2-x__17",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0034275
+  },
+  {
+   "custom_id": "C__pil-opus-r2-x__01",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031
+  },
+  {
+   "custom_id": "C__pil-opus-r1-y__24",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0042375
+  },
+  {
+   "custom_id": "C__pil-opus-r4-y__11",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.003825
+  },
+  {
+   "custom_id": "C__pil-opus-r6-x__27",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0034325000000000002
+  },
+  {
+   "custom_id": "C__pil-opus-r8-y__17",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0033575000000000002
+  },
+  {
+   "custom_id": "C__pil-opus-r9-x__04",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031225
+  },
+  {
+   "custom_id": "C__pil-opus-r4-x__13",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00398
+  },
+  {
+   "custom_id": "C__pil-opus-r3-x__18",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031725
+  },
+  {
+   "custom_id": "C__pil-opus-r10-y__04",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031825
+  },
+  {
+   "custom_id": "C__pil-opus-r3-y__17",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0033750000000000004
+  },
+  {
+   "custom_id": "C__pil-opus-r4-x__10",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.003915
+  },
+  {
+   "custom_id": "C__pil-opus-r6-y__15",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0034374999999999996
+  },
+  {
+   "custom_id": "C__pil-opus-r6-x__24",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0040999999999999995
+  },
+  {
+   "custom_id": "C__pil-opus-r4-x__24",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.003945
+  },
+  {
+   "custom_id": "C__pil-opus-r6-x__26",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0032925000000000003
+  },
+  {
+   "custom_id": "C__pil-opus-r5-x__12",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00391
+  },
+  {
+   "custom_id": "C__pil-opus-r9-x__02",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.003215
+  },
+  {
+   "custom_id": "C__pil-opus-r6-x__14",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0030925
+  },
+  {
+   "custom_id": "C__pil-opus-r7-y__03",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0030824999999999997
+  },
+  {
+   "custom_id": "C__pil-opus-r8-y__15",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031100000000000004
+  },
+  {
+   "custom_id": "C__pil-opus-r10-y__21",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0030800000000000003
+  },
+  {
+   "custom_id": "C__pil-opus-r8-x__05",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0044
+  },
+  {
+   "custom_id": "C__pil-opus-r3-y__10",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0043974999999999995
+  },
+  {
+   "custom_id": "C__pil-opus-r10-x__23",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00442
+  },
+  {
+   "custom_id": "C__pil-opus-r10-y__26",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0038450000000000003
+  },
+  {
+   "custom_id": "C__pil-opus-r2-x__14",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031
+  },
+  {
+   "custom_id": "C__pil-opus-r5-y__15",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.005065
+  },
+  {
+   "custom_id": "C__pil-opus-r8-y__22",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.003335
+  },
+  {
+   "custom_id": "C__pil-opus-r2-y__10",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0050100000000000006
+  },
+  {
+   "custom_id": "C__pil-opus-r6-x__23",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031100000000000004
+  },
+  {
+   "custom_id": "C__pil-opus-r5-y__02",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031175
+  },
+  {
+   "custom_id": "C__pil-opus-r6-x__09",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031349999999999998
+  },
+  {
+   "custom_id": "C__pil-opus-r1-y__19",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00527
+  },
+  {
+   "custom_id": "C__pil-opus-r7-y__22",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00327
+  },
+  {
+   "custom_id": "C__pil-opus-r3-x__26",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0033175
+  },
+  {
+   "custom_id": "C__pil-opus-r7-x__28",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.003922500000000001
+  },
+  {
+   "custom_id": "C__pil-opus-r4-y__13",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0033550000000000003
+  },
+  {
+   "custom_id": "C__pil-opus-r1-x__17",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00299
+  },
+  {
+   "custom_id": "C__pil-opus-r4-x__09",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0030949999999999997
+  },
+  {
+   "custom_id": "C__pil-opus-r9-x__21",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.004200000000000001
+  },
+  {
+   "custom_id": "C__pil-opus-r2-y__06",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0037875
+  },
+  {
+   "custom_id": "C__pil-opus-r6-x__25",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00337
+  },
+  {
+   "custom_id": "C__pil-opus-r3-y__02",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0036049999999999997
+  },
+  {
+   "custom_id": "C__pil-opus-r1-x__20",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0037300000000000002
+  },
+  {
+   "custom_id": "C__pil-opus-r9-y__28",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.003885
+  },
+  {
+   "custom_id": "C__pil-opus-r1-y__10",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0047075
+  },
+  {
+   "custom_id": "C__pil-opus-r8-y__29",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.004335
+  },
+  {
+   "custom_id": "C__pil-opus-r1-y__16",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0045475
+  },
+  {
+   "custom_id": "C__pil-opus-r5-x__07",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.004335
+  },
+  {
+   "custom_id": "C__pil-opus-r3-x__15",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0042025
+  },
+  {
+   "custom_id": "C__pil-opus-r9-y__08",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.004347500000000001
+  },
+  {
+   "custom_id": "C__pil-opus-r10-x__16",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0035700000000000003
+  },
+  {
+   "custom_id": "C__pil-opus-r8-y__12",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031474999999999997
+  },
+  {
+   "custom_id": "C__pil-opus-r8-x__30",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0046500000000000005
+  },
+  {
+   "custom_id": "C__pil-opus-r5-x__26",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0039724999999999995
+  },
+  {
+   "custom_id": "C__pil-opus-r9-x__29",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031774999999999998
+  },
+  {
+   "custom_id": "C__pil-opus-r9-y__26",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0044
+  },
+  {
+   "custom_id": "C__pil-opus-r9-y__01",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031025
+  },
+  {
+   "custom_id": "C__pil-opus-r9-x__24",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031149999999999997
+  },
+  {
+   "custom_id": "C__pil-opus-r4-x__25",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.004125
+  },
+  {
+   "custom_id": "C__pil-opus-r4-x__07",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0038875
+  },
+  {
+   "custom_id": "C__pil-opus-r4-x__20",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0038725
+  },
+  {
+   "custom_id": "C__pil-opus-r1-x__16",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0038799999999999998
+  },
+  {
+   "custom_id": "C__pil-opus-r8-x__12",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031175
+  },
+  {
+   "custom_id": "C__pil-opus-r7-y__24",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031149999999999997
+  },
+  {
+   "custom_id": "C__pil-opus-r9-y__22",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031375
+  },
+  {
+   "custom_id": "C__pil-opus-r1-y__18",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.004635
+  },
+  {
+   "custom_id": "C__pil-opus-r3-y__11",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031875000000000002
+  },
+  {
+   "custom_id": "C__pil-opus-r2-x__21",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0050325000000000005
+  },
+  {
+   "custom_id": "C__pil-opus-r7-x__14",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00403
+  },
+  {
+   "custom_id": "C__pil-opus-r5-x__21",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031925
+  },
+  {
+   "custom_id": "C__pil-opus-r4-y__02",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0037149999999999996
+  },
+  {
+   "custom_id": "C__pil-opus-r7-x__25",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031349999999999998
+  },
+  {
+   "custom_id": "C__pil-opus-r3-x__09",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00376
+  },
+  {
+   "custom_id": "C__pil-opus-r4-y__20",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031825
+  },
+  {
+   "custom_id": "C__pil-opus-r5-x__17",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0037
+  },
+  {
+   "custom_id": "C__pil-opus-r4-y__05",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0041575
+  },
+  {
+   "custom_id": "C__pil-opus-r3-y__03",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031925
+  },
+  {
+   "custom_id": "C__pil-opus-r6-y__27",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031275
+  },
+  {
+   "custom_id": "C__pil-opus-r3-x__13",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0041625
+  },
+  {
+   "custom_id": "C__pil-opus-r2-y__24",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0039425
+  },
+  {
+   "custom_id": "C__pil-opus-r5-y__22",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031125
+  },
+  {
+   "custom_id": "C__pil-opus-r6-x__07",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00307
+  },
+  {
+   "custom_id": "C__pil-opus-r5-x__27",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00369
+  },
+  {
+   "custom_id": "C__pil-opus-r3-x__06",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00454
+  },
+  {
+   "custom_id": "C__pil-opus-r8-y__27",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0034374999999999996
+  },
+  {
+   "custom_id": "C__pil-opus-r10-y__13",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0039625
+  },
+  {
+   "custom_id": "C__pil-opus-r7-x__02",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.003325
+  },
+  {
+   "custom_id": "C__pil-opus-r10-y__03",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0030824999999999997
+  },
+  {
+   "custom_id": "C__pil-opus-r3-x__03",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031925
+  },
+  {
+   "custom_id": "C__pil-opus-r9-x__28",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0030600000000000002
+  },
+  {
+   "custom_id": "C__pil-opus-r8-x__20",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0046625
+  },
+  {
+   "custom_id": "C__pil-opus-r4-y__29",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.003365
+  },
+  {
+   "custom_id": "C__pil-opus-r5-y__06",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0033375
+  },
+  {
+   "custom_id": "C__pil-opus-r8-y__03",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.003285
+  },
+  {
+   "custom_id": "C__pil-opus-r7-x__21",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031799999999999997
+  },
+  {
+   "custom_id": "C__pil-opus-r1-y__29",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0040075
+  },
+  {
+   "custom_id": "C__pil-opus-r2-x__30",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00326
+  },
+  {
+   "custom_id": "C__pil-opus-r1-y__17",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0039625
+  },
+  {
+   "custom_id": "C__pil-opus-r5-x__13",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0034425
+  },
+  {
+   "custom_id": "C__pil-opus-r10-y__15",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0037350000000000005
+  },
+  {
+   "custom_id": "C__pil-opus-r4-x__18",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0033175
+  },
+  {
+   "custom_id": "C__pil-opus-r7-x__08",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0034525000000000003
+  },
+  {
+   "custom_id": "C__pil-opus-r4-y__09",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0046500000000000005
+  },
+  {
+   "custom_id": "C__pil-opus-r4-y__04",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0032124999999999996
+  },
+  {
+   "custom_id": "C__pil-opus-r5-x__09",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0047150000000000004
+  },
+  {
+   "custom_id": "C__pil-opus-r6-y__22",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0040625
+  },
+  {
+   "custom_id": "C__pil-opus-r5-y__08",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0032875
+  },
+  {
+   "custom_id": "C__pil-opus-r8-y__09",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.004845
+  },
+  {
+   "custom_id": "C__pil-opus-r2-x__23",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0042474999999999995
+  },
+  {
+   "custom_id": "C__pil-opus-r10-y__07",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00429
+  },
+  {
+   "custom_id": "C__pil-opus-r2-y__23",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031149999999999997
+  },
+  {
+   "custom_id": "C__pil-opus-r9-x__17",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0034400000000000003
+  },
+  {
+   "custom_id": "C__pil-opus-r4-x__01",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0045
+  },
+  {
+   "custom_id": "C__pil-opus-r3-x__12",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.005379999999999999
+  },
+  {
+   "custom_id": "C__pil-opus-r3-x__21",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0033325
+  },
+  {
+   "custom_id": "C__pil-opus-r6-y__08",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031100000000000004
+  },
+  {
+   "custom_id": "C__pil-opus-r10-x__05",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0040225
+  },
+  {
+   "custom_id": "C__pil-opus-r9-x__23",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031075
+  },
+  {
+   "custom_id": "C__pil-opus-r8-x__04",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.004375
+  },
+  {
+   "custom_id": "C__pil-opus-r6-x__10",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0045175
+  },
+  {
+   "custom_id": "C__pil-opus-r2-y__16",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0042325
+  },
+  {
+   "custom_id": "C__pil-opus-r4-y__14",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0030875
+  },
+  {
+   "custom_id": "C__pil-opus-r1-y__21",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00401
+  },
+  {
+   "custom_id": "C__pil-opus-r10-y__01",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0032075000000000003
+  },
+  {
+   "custom_id": "C__pil-opus-r1-x__22",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0040975000000000004
+  },
+  {
+   "custom_id": "C__pil-opus-r5-x__18",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0047425
+  },
+  {
+   "custom_id": "C__pil-opus-r2-y__17",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0034475
+  },
+  {
+   "custom_id": "C__pil-opus-r7-x__24",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0032075000000000003
+  },
+  {
+   "custom_id": "C__pil-opus-r7-x__16",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00339
+  },
+  {
+   "custom_id": "C__pil-opus-r3-x__07",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0032925000000000003
+  },
+  {
+   "custom_id": "C__pil-opus-r5-y__29",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0053075
+  },
+  {
+   "custom_id": "C__pil-opus-r2-x__13",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.003325
+  },
+  {
+   "custom_id": "C__pil-opus-r8-x__08",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.004065
+  },
+  {
+   "custom_id": "C__pil-opus-r8-x__25",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0041275
+  },
+  {
+   "custom_id": "C__pil-opus-r6-y__16",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0039074999999999995
+  },
+  {
+   "custom_id": "C__pil-opus-r1-x__28",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031825
+  },
+  {
+   "custom_id": "C__pil-opus-r10-x__26",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.004575
+  },
+  {
+   "custom_id": "C__pil-opus-r1-x__25",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0037725
+  },
+  {
+   "custom_id": "C__pil-opus-r4-y__21",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031774999999999998
+  },
+  {
+   "custom_id": "C__pil-opus-r7-x__04",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0039425
+  },
+  {
+   "custom_id": "C__pil-opus-r5-x__23",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031025
+  },
+  {
+   "custom_id": "C__pil-opus-r1-y__04",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.003285
+  },
+  {
+   "custom_id": "C__pil-opus-r2-y__05",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0043575
+  },
+  {
+   "custom_id": "C__pil-opus-r8-x__22",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0033125
+  },
+  {
+   "custom_id": "C__pil-opus-r8-y__04",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0051725
+  },
+  {
+   "custom_id": "C__pil-opus-r7-y__20",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0033274999999999997
+  },
+  {
+   "custom_id": "C__pil-opus-r3-y__12",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00386
+  },
+  {
+   "custom_id": "C__pil-opus-r8-x__23",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00317
+  },
+  {
+   "custom_id": "C__pil-opus-r5-y__23",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.003125
+  },
+  {
+   "custom_id": "C__pil-opus-r10-x__11",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.003315
+  },
+  {
+   "custom_id": "C__pil-opus-r2-x__28",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0030949999999999997
+  },
+  {
+   "custom_id": "C__pil-opus-r7-y__26",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0042875
+  },
+  {
+   "custom_id": "C__pil-opus-r9-x__26",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031975
+  },
+  {
+   "custom_id": "C__pil-opus-r2-y__19",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00364
+  },
+  {
+   "custom_id": "C__pil-opus-r5-x__22",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0041025
+  },
+  {
+   "custom_id": "C__pil-opus-r4-y__15",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0030800000000000003
+  },
+  {
+   "custom_id": "C__pil-opus-r3-x__01",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0036825
+  },
+  {
+   "custom_id": "C__pil-opus-r6-y__20",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0032949999999999998
+  },
+  {
+   "custom_id": "C__pil-opus-r6-y__24",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0033575000000000002
+  },
+  {
+   "custom_id": "C__pil-opus-r4-x__04",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031100000000000004
+  },
+  {
+   "custom_id": "C__pil-opus-r8-y__26",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.005545
+  },
+  {
+   "custom_id": "C__pil-opus-r3-y__04",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0039675000000000005
+  },
+  {
+   "custom_id": "C__pil-opus-r6-y__09",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.003925
+  },
+  {
+   "custom_id": "C__pil-opus-r2-y__27",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031225
+  },
+  {
+   "custom_id": "C__pil-opus-r10-y__28",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0038425
+  },
+  {
+   "custom_id": "C__pil-opus-r3-y__06",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0038225
+  },
+  {
+   "custom_id": "C__pil-opus-r1-y__03",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.003165
+  },
+  {
+   "custom_id": "C__pil-opus-r8-y__28",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0057
+  },
+  {
+   "custom_id": "C__pil-opus-r3-y__19",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0032624999999999998
+  },
+  {
+   "custom_id": "C__pil-opus-r7-x__05",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00424
+  },
+  {
+   "custom_id": "C__pil-opus-r5-x__14",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0041825000000000005
+  },
+  {
+   "custom_id": "C__pil-opus-r6-y__01",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0030800000000000003
+  },
+  {
+   "custom_id": "C__pil-opus-r6-x__17",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.003705
+  },
+  {
+   "custom_id": "C__pil-opus-r6-y__11",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0030124999999999996
+  },
+  {
+   "custom_id": "C__pil-opus-r4-x__12",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0029224999999999998
+  },
+  {
+   "custom_id": "C__pil-opus-r2-y__07",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0038675
+  },
+  {
+   "custom_id": "C__pil-opus-r9-y__11",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00382
+  },
+  {
+   "custom_id": "C__pil-opus-r7-x__29",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0042625
+  },
+  {
+   "custom_id": "C__pil-opus-r10-x__13",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.003995
+  },
+  {
+   "custom_id": "C__pil-opus-r9-y__20",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0033025
+  },
+  {
+   "custom_id": "C__pil-opus-r5-x__08",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.004015
+  },
+  {
+   "custom_id": "C__pil-opus-r2-x__07",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0046275
+  },
+  {
+   "custom_id": "C__pil-opus-r3-x__25",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00337
+  },
+  {
+   "custom_id": "C__pil-opus-r6-y__18",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.004685
+  },
+  {
+   "custom_id": "C__pil-opus-r5-y__05",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0053950000000000005
+  },
+  {
+   "custom_id": "C__pil-opus-r8-x__26",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0047550000000000005
+  },
+  {
+   "custom_id": "C__pil-opus-r8-x__07",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031149999999999997
+  },
+  {
+   "custom_id": "C__pil-opus-r7-y__11",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00332
+  },
+  {
+   "custom_id": "C__pil-opus-r6-y__23",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00327
+  },
+  {
+   "custom_id": "C__pil-opus-r9-y__17",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0030025
+  },
+  {
+   "custom_id": "C__pil-opus-r8-y__24",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0033825
+  },
+  {
+   "custom_id": "C__pil-opus-r2-x__03",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.003185
+  },
+  {
+   "custom_id": "C__pil-opus-r5-y__25",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00315
+  },
+  {
+   "custom_id": "C__pil-opus-r4-y__24",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0029950000000000003
+  },
+  {
+   "custom_id": "C__pil-opus-r2-y__01",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0040325000000000005
+  },
+  {
+   "custom_id": "C__pil-opus-r3-x__29",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00459
+  },
+  {
+   "custom_id": "C__pil-opus-r5-y__27",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031774999999999998
+  },
+  {
+   "custom_id": "C__pil-opus-r5-x__24",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.003922500000000001
+  },
+  {
+   "custom_id": "C__pil-opus-r6-x__21",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031825
+  },
+  {
+   "custom_id": "C__pil-opus-r7-x__10",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0037125
+  },
+  {
+   "custom_id": "C__pil-opus-r10-x__15",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00384
+  },
+  {
+   "custom_id": "C__pil-opus-r9-y__21",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0041325
+  },
+  {
+   "custom_id": "C__pil-opus-r9-y__30",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0041725
+  },
+  {
+   "custom_id": "C__pil-opus-r7-y__12",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00396
+  },
+  {
+   "custom_id": "C__pil-opus-r8-y__21",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.005095
+  },
+  {
+   "custom_id": "C__pil-opus-r4-x__14",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0052775
+  },
+  {
+   "custom_id": "C__pil-opus-r10-x__09",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.003165
+  },
+  {
+   "custom_id": "C__pil-opus-r3-x__28",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.003435
+  },
+  {
+   "custom_id": "C__pil-opus-r8-x__28",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00332
+  },
+  {
+   "custom_id": "C__pil-opus-r7-x__13",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0041025
+  },
+  {
+   "custom_id": "C__pil-opus-r3-x__22",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031125
+  },
+  {
+   "custom_id": "C__pil-opus-r6-x__29",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0033599999999999997
+  },
+  {
+   "custom_id": "C__pil-opus-r2-y__02",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00332
+  },
+  {
+   "custom_id": "C__pil-opus-r5-x__10",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0030800000000000003
+  },
+  {
+   "custom_id": "C__pil-opus-r10-y__10",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00432
+  },
+  {
+   "custom_id": "C__pil-opus-r4-y__06",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031025
+  },
+  {
+   "custom_id": "C__pil-opus-r2-y__18",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.003885
+  },
+  {
+   "custom_id": "C__pil-opus-r6-x__06",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031875000000000002
+  },
+  {
+   "custom_id": "C__pil-opus-r3-y__18",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.003205
+  },
+  {
+   "custom_id": "C__pil-opus-r2-y__03",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.005509999999999999
+  },
+  {
+   "custom_id": "C__pil-opus-r2-x__05",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.003165
+  },
+  {
+   "custom_id": "C__pil-opus-r3-x__20",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0030800000000000003
+  },
+  {
+   "custom_id": "C__pil-opus-r1-x__18",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0030824999999999997
+  },
+  {
+   "custom_id": "C__pil-opus-r6-x__28",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0043
+  },
+  {
+   "custom_id": "C__pil-opus-r1-y__15",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.004495
+  },
+  {
+   "custom_id": "C__pil-opus-r6-y__10",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.003195
+  },
+  {
+   "custom_id": "C__pil-opus-r6-y__26",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.005357499999999999
+  },
+  {
+   "custom_id": "C__pil-opus-r1-x__08",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0040225
+  },
+  {
+   "custom_id": "C__pil-opus-r2-x__24",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0042325
+  },
+  {
+   "custom_id": "C__pil-opus-r10-x__12",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0037974999999999997
+  },
+  {
+   "custom_id": "C__pil-opus-r9-y__13",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0038174999999999997
+  },
+  {
+   "custom_id": "C__pil-opus-r2-x__18",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0051525
+  },
+  {
+   "custom_id": "C__pil-opus-r2-y__15",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0042125
+  },
+  {
+   "custom_id": "C__pil-opus-r3-y__21",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031025
+  },
+  {
+   "custom_id": "C__pil-opus-r7-y__17",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0044525
+  },
+  {
+   "custom_id": "C__pil-opus-r2-x__22",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031125
+  },
+  {
+   "custom_id": "C__pil-opus-r3-y__09",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00335
+  },
+  {
+   "custom_id": "C__pil-opus-r1-x__06",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.004365
+  },
+  {
+   "custom_id": "C__pil-opus-r1-x__10",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0040775
+  },
+  {
+   "custom_id": "C__pil-opus-r2-y__30",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00383
+  },
+  {
+   "custom_id": "C__pil-opus-r4-x__08",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0030625
+  },
+  {
+   "custom_id": "C__pil-opus-r5-x__28",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031075
+  },
+  {
+   "custom_id": "C__pil-opus-r9-x__18",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0032975
+  },
+  {
+   "custom_id": "C__pil-opus-r1-y__12",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.004
+  },
+  {
+   "custom_id": "C__pil-opus-r1-x__15",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00406
+  },
+  {
+   "custom_id": "C__pil-opus-r7-y__10",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031
+  },
+  {
+   "custom_id": "C__pil-opus-r6-y__29",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.004235
+  },
+  {
+   "custom_id": "C__pil-opus-r1-y__08",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0032025
+  },
+  {
+   "custom_id": "C__pil-opus-r2-x__12",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00436
+  },
+  {
+   "custom_id": "C__pil-opus-r4-y__30",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00469
+  },
+  {
+   "custom_id": "C__pil-opus-r10-y__19",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0042975
+  },
+  {
+   "custom_id": "C__pil-opus-r8-y__19",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.004495
+  },
+  {
+   "custom_id": "C__pil-opus-r4-y__27",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00322
+  },
+  {
+   "custom_id": "C__pil-opus-r2-y__20",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0041475
+  },
+  {
+   "custom_id": "C__pil-opus-r7-x__26",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0032775
+  },
+  {
+   "custom_id": "C__pil-opus-r6-x__22",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0030975000000000004
+  },
+  {
+   "custom_id": "C__pil-opus-r4-y__10",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0040875
+  },
+  {
+   "custom_id": "C__pil-opus-r6-y__19",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00409
+  },
+  {
+   "custom_id": "C__pil-opus-r2-y__04",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00541
+  },
+  {
+   "custom_id": "C__pil-opus-r9-y__16",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0039275
+  },
+  {
+   "custom_id": "C__pil-opus-r7-y__27",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0041325
+  },
+  {
+   "custom_id": "C__pil-opus-r1-y__01",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00411
+  },
+  {
+   "custom_id": "C__pil-opus-r4-x__27",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00313
+  },
+  {
+   "custom_id": "C__pil-opus-r8-x__10",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031225
+  },
+  {
+   "custom_id": "C__pil-opus-r7-x__22",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0036825
+  },
+  {
+   "custom_id": "C__pil-opus-r4-y__22",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031550000000000003
+  },
+  {
+   "custom_id": "C__pil-opus-r10-x__07",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0035875000000000004
+  },
+  {
+   "custom_id": "C__pil-opus-r9-y__10",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.003165
+  },
+  {
+   "custom_id": "C__pil-opus-r1-y__22",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00374
+  },
+  {
+   "custom_id": "C__pil-opus-r1-y__25",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0046949999999999995
+  },
+  {
+   "custom_id": "C__pil-opus-r5-y__10",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.004477500000000001
+  },
+  {
+   "custom_id": "C__pil-opus-r9-x__01",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0030174999999999998
+  },
+  {
+   "custom_id": "C__pil-opus-r5-y__13",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.003315
+  },
+  {
+   "custom_id": "C__pil-opus-r8-x__18",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0044325
+  },
+  {
+   "custom_id": "C__pil-opus-r3-y__08",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00314
+  },
+  {
+   "custom_id": "C__pil-opus-r9-y__03",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.00444
+  },
+  {
+   "custom_id": "C__pil-opus-r10-x__03",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0030975000000000004
+  },
+  {
+   "custom_id": "C__pil-opus-r9-x__14",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031750000000000003
+  },
+  {
+   "custom_id": "C__pil-opus-r1-x__19",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0050525
+  },
+  {
+   "custom_id": "C__pil-opus-r4-y__07",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0030949999999999997
+  },
+  {
+   "custom_id": "C__pil-opus-r7-x__20",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0037575
+  },
+  {
+   "custom_id": "C__pil-opus-r7-y__09",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0031225
   }
  ],
+ "pending": [],
  "done": [
   {
    "batch": "msgbatch_01AZM4N89CH6LnEzBBaC3DnJ",
@@ -9007,6 +13185,14 @@
    "projected": 1.02794331249998,
    "submitted": "2026-12-12T01:49:12.317026+00:00",
    "ended": "2026-12-12T01:52:21.824712+00:00"
+  },
+  {
+   "batch": "msgbatch_01UFcEzberkeC9FJBz7wRue6",
+   "stage": "single-opus",
+   "n": 598,
+   "projected": 2.086272500000012,
+   "submitted": "2026-12-12T01:52:34.574410+00:00",
+   "ended": "2026-12-12T01:55:47.456442+00:00"
   }
  ]
 }
