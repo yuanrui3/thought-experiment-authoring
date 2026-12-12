@@ -1,0 +1,26 @@
+{
+ "custom_id": "S__b01__1__05",
+ "model": "claude-haiku-5-5",
+ "mode": "batch",
+ "attempt": 1,
+ "time": "2026-12-12T16:07:21.556369+00:00",
+ "stop_reason": "end_turn",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "inference_geo": "global",
+  "input_tokens": 873,
+  "output_tokens": 19,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "service_tier": "batch",
+  "speed": "standard"
+ },
+ "text": "{\"statement1\": 3, \"statement2\": 3}",
+ "cost": 6.050000000000001e-05
+}

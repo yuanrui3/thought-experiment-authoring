@@ -1,0 +1,26 @@
+{
+ "custom_id": "S__b17__2__05",
+ "model": "claude-sonnet-5-5",
+ "mode": "batch",
+ "attempt": 1,
+ "time": "2026-12-12T16:07:25.499016+00:00",
+ "stop_reason": "end_turn",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "inference_geo": "global",
+  "input_tokens": 674,
+  "output_tokens": 11,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "service_tier": "batch",
+  "speed": "standard"
+ },
+ "text": "{\"answer\": \"no\"}",
+ "cost": 0.0009112500000000001
+}
