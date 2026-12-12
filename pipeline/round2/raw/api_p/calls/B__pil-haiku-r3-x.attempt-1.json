@@ -1,0 +1,26 @@
+{
+ "custom_id": "B__pil-haiku-r3-x",
+ "model": "claude-haiku-5-5",
+ "mode": "batch",
+ "attempt": 1,
+ "time": "2026-12-12T01:49:00.395341+00:00",
+ "stop_reason": "end_turn",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "inference_geo": "global",
+  "input_tokens": 9553,
+  "output_tokens": 1400,
+  "output_tokens_details": {
+   "thinking_tokens": 820
+  },
+  "service_tier": "batch",
+  "speed": "standard"
+ },
+ "text": "{\"answers\":[{\"item\":1,\"rating\":5,\"check\":\"a\"},{\"item\":2,\"rating\":3,\"check\":\"b\"},{\"item\":3,\"rating\":6,\"check\":\"a\"},{\"item\":4,\"rating\":2,\"check\":\"b\"},{\"item\":5,\"rating\":4,\"check\":\"b\"},{\"item\":6,\"rating\":1,\"check\":\"a\"},{\"item\":7,\"rating\":5,\"check\":\"b\"},{\"item\":8,\"rating\":5,\"check\":\"a\"},{\"item\":9,\"rating\":5,\"check\":\"a\"},{\"item\":10,\"rating\":7,\"check\":\"a\"},{\"item\":11,\"rating\":5,\"check\":\"a\"},{\"item\":12,\"rating\":5,\"check\":\"a\"},{\"item\":13,\"rating\":5,\"check\":\"a\"},{\"item\":14,\"rating\":2,\"check\":\"a\"},{\"item\":15,\"rating\":5,\"check\":\"b\"},{\"item\":16,\"rating\":6,\"check\":\"a\"},{\"item\":17,\"rating\":6,\"check\":\"a\"},{\"item\":18,\"rating\":2,\"check\":\"a\"},{\"item\":19,\"rating\":7,\"check\":\"a\"},{\"item\":20,\"rating\":3,\"check\":\"b\"},{\"item\":21,\"rating\":5,\"check\":\"b\"},{\"item\":22,\"rating\":3,\"check\":\"b\"},{\"item\":23,\"rating\":3,\"check\":\"a\"},{\"item\":24,\"rating\":5,\"check\":\"a\"},{\"item\":25,\"rating\":3,\"check\":\"a\"},{\"item\":26,\"rating\":3,\"check\":\"b\"},{\"item\":27,\"rating\":3,\"check\":\"b\"},{\"item\":28,\"rating\":6,\"check\":\"b\"},{\"item\":29,\"rating\":5,\"check\":\"b\"},{\"item\":30,\"rating\":5,\"check\":\"b\"}]}",
+ "cost": 0.0010345625000000001
+}

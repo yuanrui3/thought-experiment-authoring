@@ -97,15 +97,529 @@
    "model": "claude-haiku-5-5",
    "mode": "sync",
    "cost": 0.000225125
+  },
+  {
+   "custom_id": "B__pil-fable-r8-y",
+   "attempt": 1,
+   "model": "claude-fable-5-2",
+   "mode": "batch",
+   "cost": 0.062095
+  },
+  {
+   "custom_id": "B__pil-fable-r8-x",
+   "attempt": 1,
+   "model": "claude-fable-5-2",
+   "mode": "batch",
+   "cost": 0.07805999999999999
+  },
+  {
+   "custom_id": "B__pil-sonnet-r10-x",
+   "attempt": 1,
+   "model": "claude-sonnet-5-5",
+   "mode": "batch",
+   "cost": 0.015521249999999999
+  },
+  {
+   "custom_id": "B__pil-opus-r2-x",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.031112499999999998
+  },
+  {
+   "custom_id": "B__pil-opus-r6-x",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.031142499999999997
+  },
+  {
+   "custom_id": "B__pil-opus-r10-x",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0311575
+  },
+  {
+   "custom_id": "B__pil-fable-r10-x",
+   "attempt": 1,
+   "model": "claude-fable-5-2",
+   "mode": "batch",
+   "cost": 0.06214
+  },
+  {
+   "custom_id": "B__pil-haiku-r3-x",
+   "attempt": 1,
+   "model": "claude-haiku-5-5",
+   "mode": "batch",
+   "cost": 0.0010345625000000001
+  },
+  {
+   "custom_id": "B__pil-haiku-r7-x",
+   "attempt": 1,
+   "model": "claude-haiku-5-5",
+   "mode": "batch",
+   "cost": 0.001103875
+  },
+  {
+   "custom_id": "B__pil-haiku-r2-x",
+   "attempt": 1,
+   "model": "claude-haiku-5-5",
+   "mode": "batch",
+   "cost": 0.0009705000000000001
+  },
+  {
+   "custom_id": "B__pil-fable-r7-x",
+   "attempt": 1,
+   "model": "claude-fable-5-2",
+   "mode": "batch",
+   "cost": 0.0621
+  },
+  {
+   "custom_id": "B__pil-opus-r2-y",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.031059999999999997
+  },
+  {
+   "custom_id": "B__pil-haiku-r6-x",
+   "attempt": 1,
+   "model": "claude-haiku-5-5",
+   "mode": "batch",
+   "cost": 0.0010289375000000001
+  },
+  {
+   "custom_id": "B__pil-sonnet-r4-x",
+   "attempt": 1,
+   "model": "claude-sonnet-5-5",
+   "mode": "batch",
+   "cost": 0.01554
+  },
+  {
+   "custom_id": "B__pil-sonnet-r10-y",
+   "attempt": 1,
+   "model": "claude-sonnet-5-5",
+   "mode": "batch",
+   "cost": 0.01554875
+  },
+  {
+   "custom_id": "B__pil-haiku-r6-y",
+   "attempt": 1,
+   "model": "claude-haiku-5-5",
+   "mode": "batch",
+   "cost": 0.0010111875
+  },
+  {
+   "custom_id": "B__pil-fable-r2-x",
+   "attempt": 1,
+   "model": "claude-fable-5-2",
+   "mode": "batch",
+   "cost": 0.06221499999999999
+  },
+  {
+   "custom_id": "B__pil-haiku-r7-y",
+   "attempt": 1,
+   "model": "claude-haiku-5-5",
+   "mode": "batch",
+   "cost": 0.0009661875
+  },
+  {
+   "custom_id": "B__pil-fable-r4-y",
+   "attempt": 1,
+   "model": "claude-fable-5-2",
+   "mode": "batch",
+   "cost": 0.07486
+  },
+  {
+   "custom_id": "B__pil-haiku-r5-y",
+   "attempt": 1,
+   "model": "claude-haiku-5-5",
+   "mode": "batch",
+   "cost": 0.00108025
+  },
+  {
+   "custom_id": "B__pil-sonnet-r3-x",
+   "attempt": 1,
+   "model": "claude-sonnet-5-5",
+   "mode": "batch",
+   "cost": 0.01560125
+  },
+  {
+   "custom_id": "B__pil-opus-r8-y",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.031115
+  },
+  {
+   "custom_id": "B__pil-sonnet-r5-y",
+   "attempt": 1,
+   "model": "claude-sonnet-5-5",
+   "mode": "batch",
+   "cost": 0.015588749999999998
+  },
+  {
+   "custom_id": "B__pil-sonnet-r7-x",
+   "attempt": 1,
+   "model": "claude-sonnet-5-5",
+   "mode": "batch",
+   "cost": 0.01555875
+  },
+  {
+   "custom_id": "B__pil-haiku-r3-y",
+   "attempt": 1,
+   "model": "claude-haiku-5-5",
+   "mode": "batch",
+   "cost": 0.0008688125
+  },
+  {
+   "custom_id": "B__pil-fable-r4-x",
+   "attempt": 1,
+   "model": "claude-fable-5-2",
+   "mode": "batch",
+   "cost": 0.062315
+  },
+  {
+   "custom_id": "B__pil-opus-r3-x",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.031092500000000002
+  },
+  {
+   "custom_id": "B__pil-opus-r6-y",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.031024999999999997
+  },
+  {
+   "custom_id": "B__pil-opus-r10-y",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0309825
+  },
+  {
+   "custom_id": "B__pil-fable-r9-x",
+   "attempt": 1,
+   "model": "claude-fable-5-2",
+   "mode": "batch",
+   "cost": 0.07788500000000001
+  },
+  {
+   "custom_id": "B__pil-sonnet-r6-x",
+   "attempt": 1,
+   "model": "claude-sonnet-5-5",
+   "mode": "batch",
+   "cost": 0.0155425
+  },
+  {
+   "custom_id": "B__pil-haiku-r8-y",
+   "attempt": 1,
+   "model": "claude-haiku-5-5",
+   "mode": "batch",
+   "cost": 0.00099275
+  },
+  {
+   "custom_id": "B__pil-haiku-r8-x",
+   "attempt": 1,
+   "model": "claude-haiku-5-5",
+   "mode": "batch",
+   "cost": 0.0007783125000000001
+  },
+  {
+   "custom_id": "B__pil-sonnet-r3-y",
+   "attempt": 1,
+   "model": "claude-sonnet-5-5",
+   "mode": "batch",
+   "cost": 0.01549
+  },
+  {
+   "custom_id": "B__pil-fable-r9-y",
+   "attempt": 1,
+   "model": "claude-fable-5-2",
+   "mode": "batch",
+   "cost": 0.06215
+  },
+  {
+   "custom_id": "B__pil-sonnet-r7-y",
+   "attempt": 1,
+   "model": "claude-sonnet-5-5",
+   "mode": "batch",
+   "cost": 0.015528750000000001
+  },
+  {
+   "custom_id": "B__pil-haiku-r2-y",
+   "attempt": 1,
+   "model": "claude-haiku-5-5",
+   "mode": "batch",
+   "cost": 0.0007779375
+  },
+  {
+   "custom_id": "B__pil-opus-r3-y",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.031077499999999997
+  },
+  {
+   "custom_id": "B__pil-opus-r5-x",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.031075
+  },
+  {
+   "custom_id": "B__pil-sonnet-r8-y",
+   "attempt": 1,
+   "model": "claude-sonnet-5-5",
+   "mode": "batch",
+   "cost": 0.01552625
+  },
+  {
+   "custom_id": "B__pil-haiku-r5-x",
+   "attempt": 1,
+   "model": "claude-haiku-5-5",
+   "mode": "batch",
+   "cost": 0.0010263750000000002
+  },
+  {
+   "custom_id": "B__pil-sonnet-r8-x",
+   "attempt": 1,
+   "model": "claude-sonnet-5-5",
+   "mode": "batch",
+   "cost": 0.015563750000000001
+  },
+  {
+   "custom_id": "B__pil-opus-r4-x",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0310475
+  },
+  {
+   "custom_id": "B__pil-fable-r3-y",
+   "attempt": 1,
+   "model": "claude-fable-5-2",
+   "mode": "batch",
+   "cost": 0.07615
+  },
+  {
+   "custom_id": "B__pil-opus-r4-y",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.0310975
+  },
+  {
+   "custom_id": "B__pil-haiku-r4-x",
+   "attempt": 1,
+   "model": "claude-haiku-5-5",
+   "mode": "batch",
+   "cost": 0.0010699375000000001
+  },
+  {
+   "custom_id": "B__pil-haiku-r10-x",
+   "attempt": 1,
+   "model": "claude-haiku-5-5",
+   "mode": "batch",
+   "cost": 0.0010078749999999999
+  },
+  {
+   "custom_id": "B__pil-sonnet-r2-y",
+   "attempt": 1,
+   "model": "claude-sonnet-5-5",
+   "mode": "batch",
+   "cost": 0.015555
+  },
+  {
+   "custom_id": "B__pil-opus-r7-x",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.03115
+  },
+  {
+   "custom_id": "B__pil-fable-r7-y",
+   "attempt": 1,
+   "model": "claude-fable-5-2",
+   "mode": "batch",
+   "cost": 0.071095
+  },
+  {
+   "custom_id": "B__pil-haiku-r9-y",
+   "attempt": 1,
+   "model": "claude-haiku-5-5",
+   "mode": "batch",
+   "cost": 0.0007749375000000001
+  },
+  {
+   "custom_id": "B__pil-haiku-r4-y",
+   "attempt": 1,
+   "model": "claude-haiku-5-5",
+   "mode": "batch",
+   "cost": 0.0010044375
+  },
+  {
+   "custom_id": "B__pil-fable-r3-x",
+   "attempt": 1,
+   "model": "claude-fable-5-2",
+   "mode": "batch",
+   "cost": 0.06221499999999999
+  },
+  {
+   "custom_id": "B__pil-sonnet-r9-y",
+   "attempt": 1,
+   "model": "claude-sonnet-5-5",
+   "mode": "batch",
+   "cost": 0.015582499999999999
+  },
+  {
+   "custom_id": "B__pil-fable-r2-y",
+   "attempt": 1,
+   "model": "claude-fable-5-2",
+   "mode": "batch",
+   "cost": 0.075975
+  },
+  {
+   "custom_id": "B__pil-opus-r9-x",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.031094999999999998
+  },
+  {
+   "custom_id": "B__pil-opus-r5-y",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.031105
+  },
+  {
+   "custom_id": "B__pil-sonnet-r5-x",
+   "attempt": 1,
+   "model": "claude-sonnet-5-5",
+   "mode": "batch",
+   "cost": 0.01549125
+  },
+  {
+   "custom_id": "B__pil-sonnet-r2-x",
+   "attempt": 1,
+   "model": "claude-sonnet-5-5",
+   "mode": "batch",
+   "cost": 0.015519999999999999
+  },
+  {
+   "custom_id": "B__pil-fable-r10-y",
+   "attempt": 1,
+   "model": "claude-fable-5-2",
+   "mode": "batch",
+   "cost": 0.08018
+  },
+  {
+   "custom_id": "B__pil-fable-r6-y",
+   "attempt": 1,
+   "model": "claude-fable-5-2",
+   "mode": "batch",
+   "cost": 0.062075000000000005
+  },
+  {
+   "custom_id": "B__pil-sonnet-r9-x",
+   "attempt": 1,
+   "model": "claude-sonnet-5-5",
+   "mode": "batch",
+   "cost": 0.015501250000000001
+  },
+  {
+   "custom_id": "B__pil-fable-r5-x",
+   "attempt": 1,
+   "model": "claude-fable-5-2",
+   "mode": "batch",
+   "cost": 0.074005
+  },
+  {
+   "custom_id": "B__pil-opus-r7-y",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.031039999999999998
+  },
+  {
+   "custom_id": "B__pil-sonnet-r4-y",
+   "attempt": 1,
+   "model": "claude-sonnet-5-5",
+   "mode": "batch",
+   "cost": 0.01555125
+  },
+  {
+   "custom_id": "B__pil-fable-r6-x",
+   "attempt": 1,
+   "model": "claude-fable-5-2",
+   "mode": "batch",
+   "cost": 0.0622
+  },
+  {
+   "custom_id": "B__pil-opus-r8-x",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.031059999999999997
+  },
+  {
+   "custom_id": "B__pil-haiku-r9-x",
+   "attempt": 1,
+   "model": "claude-haiku-5-5",
+   "mode": "batch",
+   "cost": 0.000944125
+  },
+  {
+   "custom_id": "B__pil-haiku-r10-y",
+   "attempt": 1,
+   "model": "claude-haiku-5-5",
+   "mode": "batch",
+   "cost": 0.00109125
+  },
+  {
+   "custom_id": "B__pil-opus-r9-y",
+   "attempt": 1,
+   "model": "claude-opus-5-5",
+   "mode": "batch",
+   "cost": 0.031077499999999997
+  },
+  {
+   "custom_id": "B__pil-fable-r5-y",
+   "attempt": 1,
+   "model": "claude-fable-5-2",
+   "mode": "batch",
+   "cost": 0.080795
+  },
+  {
+   "custom_id": "B__pil-sonnet-r6-y",
+   "attempt": 1,
+   "model": "claude-sonnet-5-5",
+   "mode": "batch",
+   "cost": 0.015545
   }
  ],
  "pending": [
+  {
+   "batch": "msgbatch_01XuDUa65VVSRoRLJDAuPhBv",
+   "stage": "single-sh",
+   "n": 1196,
+   "projected": 1.02794331249998,
+   "submitted": "2026-12-12T01:49:12.317026+00:00"
+  }
+ ],
+ "done": [
   {
    "batch": "msgbatch_01AZM4N89CH6LnEzBBaC3DnJ",
    "stage": "batched",
    "n": 72,
    "projected": 2.115893250000001,
-   "submitted": "2026-12-12T01:46:56.354877+00:00"
+   "submitted": "2026-12-12T01:46:56.354877+00:00",
+   "ended": "2026-12-12T01:49:00.464056+00:00"
   }
  ]
 }

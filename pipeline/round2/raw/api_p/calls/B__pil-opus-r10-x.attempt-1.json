@@ -1,0 +1,26 @@
+{
+ "custom_id": "B__pil-opus-r10-x",
+ "model": "claude-opus-5-5",
+ "mode": "batch",
+ "attempt": 1,
+ "time": "2026-12-12T01:49:00.393744+00:00",
+ "stop_reason": "end_turn",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "inference_geo": "global",
+  "input_tokens": 9563,
+  "output_tokens": 580,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "service_tier": "batch",
+  "speed": "standard"
+ },
+ "text": "{\"answers\":[{\"item\":1,\"rating\":6,\"check\":\"b\"},{\"item\":2,\"rating\":6,\"check\":\"b\"},{\"item\":3,\"rating\":2,\"check\":\"a\"},{\"item\":4,\"rating\":6,\"check\":\"a\"},{\"item\":5,\"rating\":5,\"check\":\"a\"},{\"item\":6,\"rating\":6,\"check\":\"a\"},{\"item\":7,\"rating\":5,\"check\":\"b\"},{\"item\":8,\"rating\":5,\"check\":\"b\"},{\"item\":9,\"rating\":2,\"check\":\"a\"},{\"item\":10,\"rating\":5,\"check\":\"a\"},{\"item\":11,\"rating\":3,\"check\":\"b\"},{\"item\":12,\"rating\":4,\"check\":\"a\"},{\"item\":13,\"rating\":5,\"check\":\"a\"},{\"item\":14,\"rating\":5,\"check\":\"a\"},{\"item\":15,\"rating\":4,\"check\":\"a\"},{\"item\":16,\"rating\":3,\"check\":\"b\"},{\"item\":17,\"rating\":5,\"check\":\"a\"},{\"item\":18,\"rating\":4,\"check\":\"b\"},{\"item\":19,\"rating\":5,\"check\":\"a\"},{\"item\":20,\"rating\":5,\"check\":\"a\"},{\"item\":21,\"rating\":5,\"check\":\"b\"},{\"item\":22,\"rating\":6,\"check\":\"b\"},{\"item\":23,\"rating\":3,\"check\":\"a\"},{\"item\":24,\"rating\":6,\"check\":\"a\"},{\"item\":25,\"rating\":4,\"check\":\"c\"},{\"item\":26,\"rating\":4,\"check\":\"a\"},{\"item\":27,\"rating\":4,\"check\":\"b\"},{\"item\":28,\"rating\":4,\"check\":\"b\"},{\"item\":29,\"rating\":7,\"check\":\"a\"},{\"item\":30,\"rating\":2,\"check\":\"a\"}]}",
+ "cost": 0.0311575
+}
