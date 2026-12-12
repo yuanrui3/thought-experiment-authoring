@@ -115,7 +115,7 @@ The fix: a model counts in C, for both `score.py` and Q2, only if its single-sce
 ## Caveats
 
 - **One API panel.** B is a single 80-judge panel on A1's personas and orders. Its agreement with A2 is the real test, and that is one comparison of 30 items.
-- **The wrapper test covers delivery, not reasoning effort.** The subagents ran at low reasoning effort under Claude Code. The API calls used each model's API default, with structured output. Q1 finds no difference, but it can't separate these parts of the wrapper from each other.
+- **The wrapper test covers delivery, not reasoning effort.** The subagent judges of A1 and A2 ran at Claude Code's default settings (`effort` = `default` in `judgments.csv`; only the original 15 November panel ran at low effort). The API calls used each model's API default, with structured output. *(Corrected 12 December: this line first said the subagents ran at low reasoning effort.)* Q1 finds no difference, but it can't separate these parts of the wrapper from each other.
 - **C changes two things at once:** one scenario per call, and the header reworded for one scenario (SINGLE_EDITS). The reword is minimal, but it is not zero.
 - **Q2's thresholds are per model, with 20 judges each.** NR estimates on 30 items are noisy. Haiku's verdict is near its threshold; Sonnet's and Opus's are not.
 - **No Fable under C, by design.** The batching question is open for Fable.
