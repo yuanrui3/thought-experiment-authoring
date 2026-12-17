@@ -110,6 +110,12 @@
     - **Recommendation:** the fixed rule says to judge one story per call through the API. I recommend against it for now, because the benchmark's pairs are near-minimal edits and on such pairs single-story judging showed no gain, at about $15 per two-panel round. That reading rests on the exploratory breakdown. Your call.
     - **Run:** 1,440 calls, no refusals, errors or retries. $5.20 by the accounting, so $15.22 of the $16.70 in total. The single-story stage ran 53% over its projection, because the smoke calls happened to answer without thinking. `pipeline/calibration/analyse.py` now skips a story a judge did not answer; the published persona-panel numbers rebuild identically.
     - **As fixed in advance, no score, verdict or headline changes.** Details: `reports/Calibration delivery check.md`.
+28. **On 17 December, at your request, the human survey's guide and analysis plan were brought up to date, before any human data.** No one has taken the survey yet.
+    - **People are now compared with the pilot's standard panel** (runs `pilot-std` and `pilot-std-p2` pooled), not the original November panel. The original is still reported for context.
+    - **A delivery comparison was added.** It asks whether the one-scenario-per-call answers of 12 December (item 26) or the batched panel give gaps closer to people's, with the calibration check's thresholds (item 27). The model answers for both already exist, so it costs nothing.
+    - **`compare_panels.py` now prints whether the proposed bar for using the model panel alone is met.** The bar is unchanged and still yours to confirm.
+    - **The guide now covers recruiting and costs:** about £107 for 40 people on Prolific at its minimum pay with an academic account. A paid panel needs a form to collect answer codes, which is not built yet.
+    - Details: `docs/human-survey.md`, section "Changes since 15 November".
 
 ## What the checks showed
 

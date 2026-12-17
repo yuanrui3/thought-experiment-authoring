@@ -1,11 +1,26 @@
 #!/usr/bin/env python3
 """Compare the human panel with the model panel, pair by pair.
 
-    python3 compare_panels.py                       # runs "human-1" against "main"
-    python3 compare_panels.py --human-run human-1 --model-run main --min-per-version 8
+    python3 compare_panels.py              # "human-1" against the pilot's standard panel (pilot-std + pilot-std-p2)
+    python3 compare_panels.py --human-run human-1 --model-run pilot-std,pilot-std-p2 --min-per-version 8
 
 Uses the same effect, interval and gap rules as score.py. Writes
 out/panel_comparison.csv and prints the summary the methods note asks for.
+
+Updated 17 December 2026, before any human data existed (see docs/human-survey.md, "Changes since 15 November"):
+  - The model panel is the pilot's current standard, the two persona panels pooled (runs pilot-std and
+    pilot-std-p2), instead of the original November panel ("main"). "main" is still reported, for context.
+  - The proposed bar for using the model panel alone is checked and printed (it needs all 30 pairs).
+  - Delivery comparison: which way of delivering scenarios to the model judges gives gaps closer to people's.
+    Batched = run pilot-std (80 subagent judges, 30 scenarios each); single = runs pilot-api-single and
+    pilot-api-single-fable (the same 80 judges, personas and versions, one scenario per API call).
+      I = 1 - sum over pairs of (single gap - human gap)^2 / sum of (batched gap - human gap)^2,
+    over the pairs with enough human data; 95% interval from 4,000 resamples of pairs (seed 20261217).
+    Verdict: "single closer to people" if I >= 0.10 and the interval's lower end > 0; "batched closer to people"
+    if I <= -0.10 and the upper end < 0; "no material difference" if the interval lies within [-0.15, +0.15];
+    otherwise "inconclusive". Also reported for each delivery: correlation and rank correlation with people's
+    gaps, pairs with the same verdict as people, and inflation (mean |model gap| / mean |human gap|); the batched
+    API run (pilot-api) and "main" are shown for context. Written to out/delivery_vs_people.json.
 
 Exclusions, fixed before any human data existed (see docs/human-survey.md):
 a participant is dropped if they answered at least five scenarios and got
@@ -45,7 +60,12 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--root", default=ROOT)
     ap.add_argument("--human-run", default="human-1")
-    ap.add_argument("--model-run", default="main")
+    ap.add_argument("--model-run", default="pilot-std,pilot-std-p2")
+    ap.add_argument("--batched-run", default="pilot-std", help="delivery comparison: the batched panel")
+    ap.add_argument("--single-run", default="pilot-api-single,pilot-api-single-fable", help="delivery comparison: the one-scenario-per-call panel")
+    ap.add_argument("--context-runs", default="main;pilot-api", help="other model runs shown for context, separated by ';'")
+    ap.add_argument("--delivery-boot", type=int, default=4000)
+    ap.add_argument("--delivery-seed", type=int, default=20261217)
     ap.add_argument("--min-per-version", type=int, default=8, help="fewest human ratings per version for a pair to count")
     ap.add_argument("--boot", type=int, default=5000)
     ap.add_argument("--seed", type=int, default=7)
@@ -153,6 +173,79 @@ def main():
         rs = [r for r in au if r["author"] == a]
         print("   %-8s %d of %d" % (a, sum(1 for r in rs if r["prediction_direction_hit_on_people"]), len(rs)))
     print("wrote", os.path.join(args.root, "out", "panel_comparison.csv"))
+
+    # ---- the proposed bar for using the model panel alone (still to be confirmed by the owner)
+    same = sum(1 for r in usable if r["panels_agree_on_direction"])
+    nulls_missed = [r["pair_id"] for r in usable if r["pair_type"] == "control_null"
+                    and r["human_direction"] in ("A_higher", "B_higher") and r["model_direction"] != r["human_direction"]]
+    if len(usable) == len(out):
+        met = same >= 24 and r_s is not None and r_s >= 0.7 and not nulls_missed
+        print("proposed bar for using the model panel alone: same verdict on %d of %d (needs 24), rank correlation %s "
+              "(needs 0.70), null controls with a gap in people the panel missed: %d (needs 0) -> %s" % (
+                  same, len(out), fmt(r_s), len(nulls_missed), "MET" if met else "NOT MET"))
+    else:
+        print("proposed bar for using the model panel alone: not assessable, it needs all %d pairs (have %d)" % (len(out), len(usable)))
+
+    # ---- delivery comparison: batched against one scenario per call, each against people
+    hum = {r["pair_id"]: r for r in usable}
+    J = os.path.join(args.root, "judgments.csv")
+
+    def run_effects(run):
+        c = cells(S.load_judgments(J, run))
+        res = {}
+        for pid in hum:
+            es = S.effect_stats(c[pid], args.boot, random.Random(zlib.crc32(("d%d|%s|%s" % (args.seed, run, pid)).encode())))
+            if es:
+                res[pid] = (es["effect"], S.classify(es)["direction"])
+        return res
+
+    def describe(eff, pids):
+        hx = [hum[p]["human_effect"] for p in pids]
+        mx = [eff[p][0] for p in pids]
+        mh = S.mean([abs(x) for x in hx])
+        return {"pairs": len(pids), "correlation": pearson(hx, mx), "rank_correlation": pearson(ranks(hx), ranks(mx)),
+                "same_verdict_as_people": sum(1 for p in pids if eff[p][1] == hum[p]["human_direction"]),
+                "inflation": S.mean([abs(x) for x in mx]) / mh if mh else None}
+
+    E = {"batched": run_effects(args.batched_run), "single": run_effects(args.single_run)}
+    ctx = [r for r in args.context_runs.split(";") if r]
+    for r in ctx:
+        E[r] = run_effects(r)
+    pids = sorted(p for p in hum if p in E["batched"] and p in E["single"])
+    res = {"design": "compare_panels.py docstring and docs/human-survey.md (fixed 17 December 2026, before any human data)",
+           "batched_run": args.batched_run, "single_run": args.single_run, "pairs": pids}
+    if len(pids) < 3:
+        res["verdict"] = "not assessable: fewer than 3 pairs with human data in both deliveries"
+    else:
+        def I(ps):
+            eb = sum((E["batched"][p][0] - hum[p]["human_effect"]) ** 2 for p in ps)
+            es_ = sum((E["single"][p][0] - hum[p]["human_effect"]) ** 2 for p in ps)
+            return 1 - es_ / eb if eb else None
+        rng = random.Random(args.delivery_seed)
+        bs = sorted(x for x in (I([rng.choice(pids) for _ in pids]) for _ in range(args.delivery_boot)) if x is not None)
+        point = I(pids)
+        lo, hi = bs[int(0.025 * len(bs))], bs[int(0.975 * len(bs)) - 1]
+        if point >= 0.10 and lo > 0:
+            v = "single closer to people"
+        elif point <= -0.10 and hi < 0:
+            v = "batched closer to people"
+        elif lo >= -0.15 and hi <= 0.15:
+            v = "no material difference"
+        else:
+            v = "inconclusive"
+        res.update({"I": round(point, 3), "I_ci95": [round(lo, 3), round(hi, 3)], "verdict": v})
+        au = [p for p in pids if hum[p]["pair_type"] == "authored"]
+        res["by_delivery"] = {k: {"all_pairs": describe(E[k], [p for p in pids if p in E[k]]),
+                                  "authored_pairs": describe(E[k], [p for p in au if p in E[k]]) if len(au) >= 3 else None}
+                              for k in E}
+        res["per_pair"] = {p: {"human": hum[p]["human_effect"], **{k: E[k][p][0] for k in E if p in E[k]}} for p in pids}
+        print("delivery: one scenario per call against batched, closer to people's gaps by I = %.2f [%.2f, %.2f] -> %s" % (point, lo, hi, v))
+        for k in E:
+            d = res["by_delivery"][k]["all_pairs"]
+            print("   %-22s correlation %s, same verdict as people %d of %d, inflation %s" % (
+                k, fmt(d["correlation"]), d["same_verdict_as_people"], d["pairs"], fmt(d["inflation"])))
+    json.dump(res, open(os.path.join(args.root, "out", "delivery_vs_people.json"), "w"), indent=1, default=lambda x: round(x, 4))
+    print("wrote", os.path.join(args.root, "out", "delivery_vs_people.json"))
 
 
 if __name__ == "__main__":
