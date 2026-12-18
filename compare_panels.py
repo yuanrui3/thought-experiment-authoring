@@ -1,19 +1,20 @@
 #!/usr/bin/env python3
 """Compare the human panel with the model panel, pair by pair, and score the authors on people.
 
-    python3 compare_panels.py --human-run human-students            # round 2c (the survey's pairs since 18 December)
-    python3 compare_panels.py --human-run human-students --philosophy little
-    python3 compare_panels.py --vignettes vignettes.json --model-run pilot-std,pilot-std-p2 \
-        --batched-run pilot-std --single-run pilot-api-single,pilot-api-single-fable --context-runs "main;pilot-api" \
-        --shared-manifest "" --human-run ...                          # the pilot's set, as planned on 17 December
+    python3 compare_panels.py --human-run human-panel               # the pilot's 30 pairs (the survey's set again)
+    python3 compare_panels.py --human-run human-panel --philosophy little
+    python3 compare_panels.py --vignettes round2/vignettes_c.json --model-run round2c,round2c-p2 --batched-run "" \
+        --single-run "" --context-runs "round2c;round2c-p2" \
+        --shared-manifest pipeline/round2/shared_pool_manifest_c.json --human-run ...   # round 2c, if surveyed later
 
 Uses the same effect, interval and gap rules as score.py. Writes out/panel_comparison.csv and prints the summary
 the methods note asks for. People's individual answers are read from private/ (git ignores it); only summaries
 are written to out/.
 
 Updated 18 December 2026, before any human data existed (see docs/human-survey.md, "Changes on 18 December"):
-  - The survey's pairs are round 2c's 46 (round2/vignettes_c.json), and the model panel is round 2c's pooled
-    standard (runs round2c and round2c-p2); each panel alone is shown for context.
+  - The survey's pairs were briefly round 2c's 46; the same day the owner went back to the pilot's 30 for cost.
+    Defaults are the pilot's set again (pooled standard panel pilot-std + pilot-std-p2, delivery comparison on);
+    round 2c runs with the flags above.
   - The bar for using the model panel alone is stated as a share: the same verdict on at least 80% of the pairs
     (24 of 30 in the pilot's set, 37 of 46 in round 2c), rank correlation at least 0.70, no null control with a gap
     in people that the panel missed. It is checked only when every pair has enough human data.
@@ -84,17 +85,17 @@ def ranks(xs):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--root", default=ROOT)
-    ap.add_argument("--vignettes", default="round2/vignettes_c.json", help="pair file, relative to --root")
-    ap.add_argument("--human-run", default="human-students")
+    ap.add_argument("--vignettes", default="vignettes.json", help="pair file, relative to --root")
+    ap.add_argument("--human-run", default="human-panel")
     ap.add_argument("--human-judgments", default=os.path.join("private", "judgments_human.csv"), help="relative to --root")
     ap.add_argument("--participants", default=os.path.join("private", "participants.csv"), help="relative to --root")
-    ap.add_argument("--model-run", default="round2c,round2c-p2")
-    ap.add_argument("--batched-run", default="", help="delivery comparison: the batched panel (pilot set: pilot-std)")
-    ap.add_argument("--single-run", default="", help="delivery comparison: the one-scenario-per-call panel "
-                    "(pilot set: pilot-api-single,pilot-api-single-fable)")
-    ap.add_argument("--context-runs", default="round2c;round2c-p2", help="other model runs shown for context, separated by ';'")
+    ap.add_argument("--model-run", default="pilot-std,pilot-std-p2")
+    ap.add_argument("--batched-run", default="pilot-std", help="delivery comparison: the batched panel ('' skips it)")
+    ap.add_argument("--single-run", default="pilot-api-single,pilot-api-single-fable",
+                    help="delivery comparison: the one-scenario-per-call panel ('' skips it)")
+    ap.add_argument("--context-runs", default="main;pilot-api", help="other model runs shown for context, separated by ';'")
     ap.add_argument("--audit-run", default="main,round2,round2b,round2c", help="author scores: the round's audits")
-    ap.add_argument("--shared-manifest", default="pipeline/round2/shared_pool_manifest_c.json", help="author scores; '' skips them")
+    ap.add_argument("--shared-manifest", default="", help="author scores on people (round 2c on; the pilot has no shared pool)")
     ap.add_argument("--shared-answers", default="pipeline/round2/raw/shared_pool_c")
     ap.add_argument("--shared-provenance", default="pipeline/round2/raw/provenance_pool_c.json")
     ap.add_argument("--model-summary", default="reports/summary_round2c_pooled_numbers.json")

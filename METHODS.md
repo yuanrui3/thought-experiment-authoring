@@ -131,6 +131,11 @@
     - **Individual answers are now kept in `private/`, not in the public `judgments.csv`,** because the consent text promises results in summary form.
     - Tested in a browser and dry-run on 44 invented participants in a scratch copy that was then deleted. The round 2c shared-pool numbers reproduce exactly after the change to `pipeline/shared_pool.py`.
     - Details: `docs/human-survey.md`.
+31. **Later on 18 December you went back to the pilot's 30 pairs, on Prolific at minimum pay, for cost.** That is about £107 for 40 people with an academic account, against £160 for round 2c. Nothing had been collected.
+    - **The 17 December plan applies again,** including the delivery comparison, with the additions of items 29 and 30 that are not specific to round 2c: the AI-use exclusion, the philosophy subgroups, the bar as a share (24 of 30) and individual answers kept in `private/`.
+    - **What was built for round 2c stays usable,** including scoring the authors on people, if round 2c is surveyed later.
+    - **A Prolific version of the page was built.** Participants paste their code into your form, then return to Prolific; the return button appears only for people who finished. The form link and completion code are read from `private/panel.json`, and the page is written to `private/`, because a completion code in the public repository would let anyone claim payment. Tested in a browser.
+    - **The student sample was set aside:** about the same cost, plus a university ethics approval before any recruiting.
 
 ## What the checks showed
 
@@ -156,7 +161,7 @@
 
 ## Next steps
 
-1. Run round 2c's pairs on people (chosen 18 December, item 30) and re-set the size bins on that data. The survey and its analysis plan are ready (`docs/human-survey.md`); the project is paused until participants are found.
+1. Run the pilot's pairs on people (item 31) and re-set the size bins on that data. The survey and its analysis plan are ready (`docs/human-survey.md`); the project is paused until participants are found.
 2. Add judges from other vendors; `judgments.csv` already carries type, vendor, model and group.
 3. Replace easy factors with contested ones (done in round 2), and have authors hit a target size (not yet). Round 2b added pairs per author and a second panel. The agreement rule was settled on 24 November (item 14). A points target was then tested on the round-2b pairs (`reports/Point predictions.md`): on their own nine pairs Sonnet and Opus did not separate, but on all 37 shared items Opus was clearly the best predictor. That suggests scoring prediction on a shared pool, next to the authoring score. This was adopted on 25 November (item 15) and first used in round 2c (item 16), where the two scores ranked authors differently: Opus and Sonnet lead on the composite, while Fable and Opus lead on the shared pool. The own-pair prediction score also has a weakness. When every author misjudges a factor's size the same way, as all four did on knowledge and causation, it ranks them by how strong their manipulation happened to be. Since 26 November the two scores carry equal weight in a summary score (item 17).
 4. Score originality across the whole set, so shared settings count against a pair.

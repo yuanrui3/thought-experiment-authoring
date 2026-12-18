@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""Build the human survey (protocol survey-v2, 18 December 2026) from a pair file: round 2c by default.
+"""Build the human survey (protocol survey-v2, 18 December 2026) from a pair file: the pilot's by default.
+
+Paid-panel build: python3 pipeline/make_survey.py --panel-config private/panel.json
+  panel.json = {"form": "<URL of the form people paste their code into>", "cc": "<Prolific completion code>"}.
+  Writes private/survey_panel.html and private/survey_panel_page.html (git ignores private/), because a completion
+  code in the public repository would let anyone claim payment. The public survey/ files stay the volunteer version.
+
 
 Writes:
   survey/survey.html            standalone page (send the file, or host it anywhere)
@@ -20,10 +26,15 @@ ALPHABET = "abcdefghjkmnpqrstuvwxyz23456789"   # no i, l, o, 0, 1: safe to read 
 ap = argparse.ArgumentParser()
 ap.add_argument("--seed", type=int, default=20261115)
 ap.add_argument("--form-pairs", type=int, default=10, help="number of complementary form pairs")
-ap.add_argument("--vignettes", default="round2/vignettes_c.json", help="pair file, relative to the project folder")
+ap.add_argument("--vignettes", default="vignettes.json", help="pair file, relative to the project folder")
+ap.add_argument("--panel-config", help="JSON with the paid panel's code form URL and completion code; output goes to private/")
 args = ap.parse_args()
 
 doc = json.load(open(os.path.join(ROOT, args.vignettes), encoding="utf-8"))
+panel = None
+if args.panel_config:
+    panel = json.load(open(args.panel_config, encoding="utf-8"))
+    assert set(panel) == {"form", "cc"} and panel["form"].startswith("https://") and panel["cc"], "panel.json needs form (https URL) and cc"
 pairs = doc["pairs"]
 rng = random.Random(args.seed)
 
@@ -70,14 +81,17 @@ TEMPLATE = open(os.path.join(HERE, "survey_template.html"), encoding="utf-8").re
 page = (TEMPLATE.replace("/*__ITEMS__*/{}", json.dumps(items, ensure_ascii=False))
                 .replace("/*__FORMS__*/{}", json.dumps(forms))
                 .replace("/*__TOPICS__*/[]", json.dumps(topics, ensure_ascii=False))
+                .replace("/*__PANEL__*/null", json.dumps(panel) if panel else "null")
                 .replace("__N_ITEMS__", str(len(pairs)))
                 .replace("__MINUTES__", str(minutes)))
-assert not any(t in page for t in ("__ITEMS__", "__FORMS__", "__TOPICS__", "__N_ITEMS__", "__MINUTES__"))
-os.makedirs(os.path.join(ROOT, "survey"), exist_ok=True)
-open(os.path.join(ROOT, "survey", "survey_page.html"), "w", encoding="utf-8").write(page)
+assert not any(t in page for t in ("__ITEMS__", "__FORMS__", "__TOPICS__", "__N_ITEMS__", "__MINUTES__", "__PANEL__"))
+outdir, stem = (os.path.join(ROOT, "private"), "survey_panel") if panel else (os.path.join(ROOT, "survey"), "survey")
+os.makedirs(outdir, exist_ok=True)
+open(os.path.join(outdir, stem + "_page.html"), "w", encoding="utf-8").write(page)
 full = ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
         '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
         '</head>\n<body>\n' + page + "\n</body>\n</html>\n")
-open(os.path.join(ROOT, "survey", "survey.html"), "w", encoding="utf-8").write(full)
+open(os.path.join(outdir, stem + ".html"), "w", encoding="utf-8").write(full)
 leak = [w for w in ("pair_id", "au_", "cc_", "nc_", "A_higher", "B_higher", "factor_id", "correct") if w in page]
-print("survey: %d items, %d forms, %d KB | words that would leak the design: %s" % (len(items), len(forms), len(full) // 1024, leak or "none"))
+print("survey%s: %d items, %d forms, %d KB, written to %s | words that would leak the design: %s" % (
+    " (paid panel)" if panel else "", len(items), len(forms), len(full) // 1024, os.path.relpath(outdir, ROOT), leak or "none"))

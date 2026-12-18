@@ -55,6 +55,9 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .code { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 14px; line-height: 1.5; word-break: break-all; background: var(--band); border-radius: 8px; padding: 12px; user-select: all; -webkit-user-select: all; }
 .note { background: var(--warn-bg); color: var(--warn); border-radius: 8px; padding: 10px 12px; font-size: 14px; }
 .ok { color: var(--ink-2); font-size: 14px; min-height: 1.4em; }
+a { color: var(--accent); }
+a.primary { display: inline-block; text-decoration: none; }
+[hidden] { display: none !important; }
 </style>
 
 <main class="wrap" id="app">
@@ -69,6 +72,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   var N_ITEMS = __N_ITEMS__;
   var MINUTES = __MINUTES__;
   var TOPICS = /*__TOPICS__*/[];
+  var PANEL = /*__PANEL__*/null;   // paid-panel build only: {form: code form URL, cc: platform completion code}
   var ALPHA = 'abcdefghjkmnpqrstuvwxyz23456789';
   var KEY = 'everyday-judgments-v2';
   var app = document.getElementById('app');
@@ -125,7 +129,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
           el('li', { text: 'There are ' + N_ITEMS + ' scenarios, and all of them take about ' + MINUTES + ' minutes. You can stop at any point and your answers so far still count.' }),
           el('li', { text: 'Some scenarios describe accidents, injuries or deaths.' }),
           el('li', { text: 'Taking part is voluntary. Please take part only if you are 18 or older.' }),
-          el('li', { text: 'No name, email or account information is collected. Your answers stay in this browser. At the end there are a few short questions about you, and you get a completion code that holds your answers and a random participant code. You choose whether to send it to the person who invited you.' }),
+          el('li', { text: 'No name, email or account information is collected. Your answers stay in this browser. At the end there are a few short questions about you, and you get a completion code that holds your answers and a random participant code. ' + (PANEL ? 'You then paste it into a short form and return to Prolific.' : 'You choose whether to send it to the person who invited you.') }),
           el('li', { text: 'Results may be published in summary form. Nothing in them can identify you.' })
         ]),
         el('div', { class: 'check' }, [box, el('label', { for: 'consent', text: 'I am 18 or older and I agree to take part.' })])
@@ -223,9 +227,10 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     } });
     show([
       el('h1', { text: 'Thank you' }),
-      el('p', { class: 'lede', text: 'You answered ' + state.answers.length + ' of ' + state.order.length + ' scenarios. To hand in your answers, send this code to the person who invited you.' }),
+      el('p', { class: 'lede', text: 'You answered ' + state.answers.length + ' of ' + state.order.length + ' scenarios. To hand in your answers, ' + (PANEL ? 'copy this code and paste it into the form below.' : 'send this code to the person who invited you.') }),
       el('div', { class: 'panel' }, [box, el('div', { class: 'actions' }, [copy, status]),
         el('p', { class: 'small', text: 'The code holds your answers and a random participant code. It does not hold your name or anything about your device. If you do not send it, nothing is recorded.' })]),
+      PANEL ? finish() : null,
       el('div', { class: 'panel' }, [
         el('h2', { text: 'What this was for' }),
         el('p', { text: 'Most of the scenarios were written by AI systems, in pairs that differ in one detail. You saw one version of each pair and other people saw the other, so comparing the two groups shows whether that detail changes people\u2019s judgments. The study tests whether the AI system that wrote each pair predicted how people would judge it. Some pairs are controls: adaptations of published findings, or pairs whose difference should not matter.' }),
@@ -234,6 +239,21 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
         el('p', { text: 'Apart from the controls, famous thought experiments such as trolley cases were left out on purpose: people and AI systems who know them tend to answer from memory.' }),
         el('p', { text: 'Please do not discuss the scenarios with anyone who may still take part. If you would like to hear the results, tell the person who invited you.' })
       ])
+    ]);
+  }
+
+  // paid panel: step 1 pastes the code into the form; step 2 (only after finishing every scenario) returns to the platform
+  function finish() {
+    var all = state.answers.length >= state.order.length;
+    var sent = el('input', { type: 'checkbox', id: 'sent' });
+    var back = el('a', { class: 'primary', id: 'return', href: 'https://app.prolific.com/submissions/complete?cc=' + encodeURIComponent(PANEL.cc), text: 'Return to Prolific and finish', hidden: '' });
+    sent.addEventListener('change', function () { back.hidden = !sent.checked; });
+    return el('div', { class: 'panel' }, [
+      el('h2', { text: 'Finish in two steps' }),
+      el('p', {}, ['1. Paste your code into ', el('a', { href: PANEL.form, target: '_blank', rel: 'noopener', id: 'form-link', text: 'this short form' }), ' and submit it.']),
+      all ? el('div', { class: 'check' }, [sent, el('label', { for: 'sent', text: '2. I have submitted my code in the form.' })])
+          : el('p', { class: 'note', text: '2. You stopped before the end, so please return the study on Prolific instead of finishing it. The answers you sent in the form still count.' }),
+      all ? back : null
     ]);
   }
 
