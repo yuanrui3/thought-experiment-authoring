@@ -1,11 +1,29 @@
 #!/usr/bin/env python3
-"""Compare the human panel with the model panel, pair by pair.
+"""Compare the human panel with the model panel, pair by pair, and score the authors on people.
 
-    python3 compare_panels.py              # "human-1" against the pilot's standard panel (pilot-std + pilot-std-p2)
-    python3 compare_panels.py --human-run human-1 --model-run pilot-std,pilot-std-p2 --min-per-version 8
+    python3 compare_panels.py --human-run human-students            # round 2c (the survey's pairs since 18 December)
+    python3 compare_panels.py --human-run human-students --philosophy little
+    python3 compare_panels.py --vignettes vignettes.json --model-run pilot-std,pilot-std-p2 \
+        --batched-run pilot-std --single-run pilot-api-single,pilot-api-single-fable --context-runs "main;pilot-api" \
+        --shared-manifest "" --human-run ...                          # the pilot's set, as planned on 17 December
 
-Uses the same effect, interval and gap rules as score.py. Writes
-out/panel_comparison.csv and prints the summary the methods note asks for.
+Uses the same effect, interval and gap rules as score.py. Writes out/panel_comparison.csv and prints the summary
+the methods note asks for. People's individual answers are read from private/ (git ignores it); only summaries
+are written to out/.
+
+Updated 18 December 2026, before any human data existed (see docs/human-survey.md, "Changes on 18 December"):
+  - The survey's pairs are round 2c's 46 (round2/vignettes_c.json), and the model panel is round 2c's pooled
+    standard (runs round2c and round2c-p2); each panel alone is shown for context.
+  - The bar for using the model panel alone is stated as a share: the same verdict on at least 80% of the pairs
+    (24 of 30 in the pilot's set, 37 of 46 in round 2c), rank correlation at least 0.70, no null control with a gap
+    in people that the panel missed. It is checked only when every pair has enough human data.
+  - No one-scenario-per-call answers exist for round 2c, so the delivery comparison runs only if --batched-run and
+    --single-run are given (the pilot's set has them).
+  - Authors scored on people: the composite (score.py on the kept participants, with the round's audits), the
+    shared-pool score with people's gaps as the target (pipeline/shared_pool.py, resampling whole participants,
+    2,000 draws), and the summary score 0.5 x composite + 0.5 x shared-pool score. Shown beside the pooled model
+    panel's published numbers (reports/summary_round2c_pooled_numbers.json). Needs every item rated at least
+    --min-per-version times per version. Descriptive: nine pairs per author.
 
 Updated 17 December 2026, before any human data existed (see docs/human-survey.md, "Changes since 15 November"):
   - The model panel is the pilot's current standard, the two persona panels pooled (runs pilot-std and
@@ -35,7 +53,7 @@ or more (two or more courses, a major, minor or degree, or graduate study);
 participants who skipped the question are in neither. Outputs then get the
 suffix _little or _more.
 """
-import argparse, csv, json, math, os, random, statistics, zlib
+import argparse, csv, json, math, os, random, shutil, statistics, subprocess, sys, tempfile, zlib
 from collections import defaultdict
 import score as S
 
@@ -66,11 +84,21 @@ def ranks(xs):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--root", default=ROOT)
-    ap.add_argument("--human-run", default="human-1")
-    ap.add_argument("--model-run", default="pilot-std,pilot-std-p2")
-    ap.add_argument("--batched-run", default="pilot-std", help="delivery comparison: the batched panel")
-    ap.add_argument("--single-run", default="pilot-api-single,pilot-api-single-fable", help="delivery comparison: the one-scenario-per-call panel")
-    ap.add_argument("--context-runs", default="main;pilot-api", help="other model runs shown for context, separated by ';'")
+    ap.add_argument("--vignettes", default="round2/vignettes_c.json", help="pair file, relative to --root")
+    ap.add_argument("--human-run", default="human-students")
+    ap.add_argument("--human-judgments", default=os.path.join("private", "judgments_human.csv"), help="relative to --root")
+    ap.add_argument("--participants", default=os.path.join("private", "participants.csv"), help="relative to --root")
+    ap.add_argument("--model-run", default="round2c,round2c-p2")
+    ap.add_argument("--batched-run", default="", help="delivery comparison: the batched panel (pilot set: pilot-std)")
+    ap.add_argument("--single-run", default="", help="delivery comparison: the one-scenario-per-call panel "
+                    "(pilot set: pilot-api-single,pilot-api-single-fable)")
+    ap.add_argument("--context-runs", default="round2c;round2c-p2", help="other model runs shown for context, separated by ';'")
+    ap.add_argument("--audit-run", default="main,round2,round2b,round2c", help="author scores: the round's audits")
+    ap.add_argument("--shared-manifest", default="pipeline/round2/shared_pool_manifest_c.json", help="author scores; '' skips them")
+    ap.add_argument("--shared-answers", default="pipeline/round2/raw/shared_pool_c")
+    ap.add_argument("--shared-provenance", default="pipeline/round2/raw/provenance_pool_c.json")
+    ap.add_argument("--model-summary", default="reports/summary_round2c_pooled_numbers.json")
+    ap.add_argument("--author-boot", type=int, default=2000)
     ap.add_argument("--delivery-boot", type=int, default=4000)
     ap.add_argument("--delivery-seed", type=int, default=20261217)
     ap.add_argument("--min-per-version", type=int, default=8, help="fewest human ratings per version for a pair to count")
@@ -81,19 +109,20 @@ def main():
                     help="only participants with little philosophy (none, one course) or more (two or more courses and up)")
     args = ap.parse_args()
 
-    doc = json.load(open(os.path.join(args.root, "vignettes.json"), encoding="utf-8"))
+    doc = json.load(open(os.path.join(args.root, args.vignettes), encoding="utf-8"))
     key = {p["pair_id"]: p["comprehension_question"]["correct"] for p in doc["pairs"]}
-    H = S.load_judgments(os.path.join(args.root, "judgments.csv"), args.human_run)
+    hpath = os.path.join(args.root, args.human_judgments)
+    H = S.load_judgments(hpath, args.human_run) if os.path.exists(hpath) else []
     M = S.load_judgments(os.path.join(args.root, "judgments.csv"), args.model_run)
     if not H:
-        raise SystemExit("no judgments for run %r yet: ingest completion codes with pipeline/ingest_survey.py first" % args.human_run)
+        raise SystemExit("no judgments for run %r in %s yet: ingest completion codes with pipeline/ingest_survey.py first" % (args.human_run, hpath))
 
     # ---- participant exclusions
     by_person = defaultdict(list)
     for r in H:
         by_person[r["judge_id"]].append(r)
     med, ai, phil = {}, {}, {}
-    ppath = os.path.join(args.root, "participants.csv")
+    ppath = os.path.join(args.root, args.participants)
     if os.path.exists(ppath):
         for r in csv.DictReader(open(ppath, encoding="utf-8")):
             if r["run_id"] != args.human_run:
@@ -202,10 +231,11 @@ def main():
     nulls_missed = [r["pair_id"] for r in usable if r["pair_type"] == "control_null"
                     and r["human_direction"] in ("A_higher", "B_higher") and r["model_direction"] != r["human_direction"]]
     if len(usable) == len(out):
-        met = same >= 24 and r_s is not None and r_s >= 0.7 and not nulls_missed
-        print("proposed bar for using the model panel alone: same verdict on %d of %d (needs 24), rank correlation %s "
+        need = math.ceil(0.8 * len(out) - 1e-9)
+        met = same >= need and r_s is not None and r_s >= 0.7 and not nulls_missed
+        print("proposed bar for using the model panel alone: same verdict on %d of %d (needs %d), rank correlation %s "
               "(needs 0.70), null controls with a gap in people the panel missed: %d (needs 0) -> %s" % (
-                  same, len(out), fmt(r_s), len(nulls_missed), "MET" if met else "NOT MET"))
+                  same, len(out), need, fmt(r_s), len(nulls_missed), "MET" if met else "NOT MET"))
     else:
         print("proposed bar for using the model panel alone: not assessable, it needs all %d pairs (have %d)" % (len(out), len(usable)))
 
@@ -230,14 +260,24 @@ def main():
                 "same_verdict_as_people": sum(1 for p in pids if eff[p][1] == hum[p]["human_direction"]),
                 "inflation": S.mean([abs(x) for x in mx]) / mh if mh else None}
 
-    E = {"batched": run_effects(args.batched_run), "single": run_effects(args.single_run)}
+    E = {}
+    if args.batched_run and args.single_run:
+        E["batched"], E["single"] = run_effects(args.batched_run), run_effects(args.single_run)
     ctx = [r for r in args.context_runs.split(";") if r]
     for r in ctx:
         E[r] = run_effects(r)
-    pids = sorted(p for p in hum if p in E["batched"] and p in E["single"])
+    pids = sorted(p for p in hum if "batched" in E and p in E["batched"] and p in E["single"])
     res = {"design": "compare_panels.py docstring and docs/human-survey.md (fixed 17 December 2026, before any human data)",
            "batched_run": args.batched_run, "single_run": args.single_run, "pairs": pids}
-    if len(pids) < 3:
+    if "batched" not in E:
+        res["verdict"] = "not run: no one-scenario-per-call answers were given for these pairs"
+        print("delivery comparison: not run (no one-scenario-per-call answers for these pairs)")
+        res["context_panels"] = {k: describe(E[k], [p for p in hum if p in E[k]]) for k in E}
+        for k in E:
+            d = res["context_panels"][k]
+            print("   %-22s correlation with people %s, same verdict as people %d of %d, inflation %s" % (
+                k, fmt(d["correlation"]), d["same_verdict_as_people"], d["pairs"], fmt(d["inflation"])))
+    elif len(pids) < 3:
         res["verdict"] = "not assessable: fewer than 3 pairs with human data in both deliveries"
     else:
         def I(ps):
@@ -269,6 +309,65 @@ def main():
                 k, fmt(d["correlation"]), d["same_verdict_as_people"], d["pairs"], fmt(d["inflation"])))
     json.dump(res, open(os.path.join(args.root, "out", "delivery_vs_people%s.json" % sfx), "w"), indent=1, default=lambda x: round(x, 4))
     print("wrote", os.path.join(args.root, "out", "delivery_vs_people%s.json" % sfx))
+
+    # ---- authors scored on people (round 2c on; added 18 December 2026, before any human data)
+    if not args.shared_manifest:
+        return
+    thin = [r["pair_id"] for r in out if "human_effect" not in r]
+    if thin:
+        print("author scores on people: not assessable, %d of %d items have fewer than %d ratings per version" % (
+            len(thin), len(out), args.min_per_version))
+        return
+    kept = {r["judge_id"] for r in H}
+    tmp = tempfile.mkdtemp(prefix="people_scores_")
+    try:
+        tj = os.path.join(tmp, "judgments.csv")
+        with open(hpath, newline="", encoding="utf-8") as f, open(tj, "w", newline="", encoding="utf-8") as g:
+            rd = csv.DictReader(f)
+            w = csv.DictWriter(g, fieldnames=rd.fieldnames)
+            w.writeheader()
+            w.writerows(r for r in rd if r["run_id"] == args.human_run and r["judge_id"] in kept)
+        py = sys.executable
+        subprocess.run([py, os.path.join(args.root, "score.py"), "--vignettes", os.path.join(args.root, args.vignettes),
+                        "--judgments", tj, "--audits", os.path.join(args.root, "audits.csv"), "--run", args.human_run,
+                        "--audit-run", args.audit_run, "--out", os.path.join(tmp, "score"), "--no-report",
+                        "--boot", str(args.boot), "--seed", str(args.seed)], check=True, stdout=subprocess.DEVNULL)
+        comp = {r["tier"]: float(r["mean_composite"]) for r in
+                csv.DictReader(open(os.path.join(tmp, "score", "author_summary.csv"), encoding="utf-8"))}
+        subprocess.run([py, os.path.join(args.root, "pipeline", "shared_pool.py"), "score",
+                        "--vignettes", os.path.join(args.root, args.vignettes), "--judgments", tj, "--runs", args.human_run,
+                        "--manifest", os.path.join(args.root, args.shared_manifest),
+                        "--answers", os.path.join(args.root, args.shared_answers),
+                        "--provenance", os.path.join(args.root, args.shared_provenance),
+                        "--n-boot", str(args.author_boot), "--out", os.path.join(tmp, "shared.json")],
+                       check=True, stdout=subprocess.DEVNULL)
+        sp = json.load(open(os.path.join(tmp, "shared.json")))
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    ref = json.load(open(os.path.join(args.root, args.model_summary)))["authors"]
+    people = {m: {"composite": round(comp[m], 1), "shared_pool": sp["predictors"][m]["shared_pool_score"],
+                  "summary": round(0.5 * comp[m] + 0.5 * sp["predictors"][m]["shared_pool_score"], 1)}
+              for m in sorted(sp["predictors"]) if m in comp}
+    order = lambda d, k: " > ".join(sorted(d, key=lambda m: -d[m][k]))
+    ares = {"design": "compare_panels.py docstring (fixed 18 December 2026, before any human data)",
+            "participants": len(kept), "people": people, "models_pooled_panel": {m: ref[m] for m in people},
+            "order_by_summary": {"people": order(people, "summary"), "models": order({m: ref[m] for m in people}, "summary")},
+            "shared_pool_order_shares_people": sp["judge_level_resampling"]["order_by_shared_pool_score"],
+            "shared_pool_sd_people": sp["judge_level_resampling"]["score_sd"]}
+    print("authors scored on people (models: the pooled round 2c panel, as published)")
+    print("   %-7s %21s %21s %21s" % ("", "composite", "shared-pool", "summary"))
+    for m in people:
+        print("   %-7s %9.1f (models %4.1f) %9.1f (models %4.1f) %9.1f (models %4.1f)" % (
+            m, people[m]["composite"], ref[m]["composite"], people[m]["shared_pool"], ref[m]["shared_pool"],
+            people[m]["summary"], ref[m]["summary"]))
+    print("   order by summary: people %s; models %s" % (ares["order_by_summary"]["people"], ares["order_by_summary"]["models"]))
+    first = {}
+    for k, v in ares["shared_pool_order_shares_people"].items():
+        first[k.split(" > ")[0]] = first.get(k.split(" > ")[0], 0) + v
+    print("   first on the shared-pool score in participant resamples: %s" % ", ".join(
+        "%s %.0f%%" % (m, 100 * v) for m, v in sorted(first.items(), key=lambda kv: -kv[1])))
+    json.dump(ares, open(os.path.join(args.root, "out", "author_scores_people%s.json" % sfx), "w"), indent=1)
+    print("wrote", os.path.join(args.root, "out", "author_scores_people%s.json" % sfx))
 
 
 if __name__ == "__main__":

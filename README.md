@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24448806.svg)](https://doi.org/10.5281/zenodo.24448806)
 
-**Status, 18 December 2026: the model-side work is done through the calibration delivery check; the human side is waiting for participants.** The human survey is built and tested, but nobody has taken it. To run it, follow `docs/human-survey.md`.
+**Status, 18 December 2026: the model-side work is done through the calibration delivery check; the human side is waiting for participants.** The human survey, on round 2c's 46 pairs, is built and tested, but nobody has taken it. To run it, follow `docs/human-survey.md`.
 
 A small benchmark: an author model gets one philosophical factor, writes a pair of
 short scenarios that differ only in that factor, and predicts how readers will judge
@@ -20,7 +20,7 @@ This release is a pilot of the pipeline. All authors and judges are Claude model
 | `METHODS.md` | One-page methods note: judgment calls, limitations, next steps. |
 | `docs/prior-art.md` | Prior-art check and verdict. |
 | `docs/control-references.md` | Check of the classic controls' references against their source papers. |
-| `docs/human-survey.md` | How to run the human survey: what participants see, recruiting and costs, the commands for when answers come back, and the analysis plan fixed in advance (updated 17 December and, for a student sample, 18 December, before any human data). |
+| `docs/human-survey.md` | How to run the human survey: what participants see, recruiting and costs, the commands for when answers come back, and the analysis plan fixed in advance (updated 17 December, and on 18 December for a student sample and round 2c's pairs, before any human data). |
 | `survey/survey.html` | The human survey as a single file. `survey/survey_page.html` is the same page for publishing. |
 | `compare_panels.py` | Compares the human panel with the model panel once human data exists. |
 | `reports/Mathematical analysis of the benchmark.md` | What the pilot data imply about factor choice, the prediction score, human sample sizes, the calibration bar and the survey design. Rebuilt by `pipeline/math_analysis.py`. |

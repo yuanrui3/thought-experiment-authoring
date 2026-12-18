@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the human survey from vignettes.json (protocol survey-v2, 18 December 2026).
+"""Build the human survey (protocol survey-v2, 18 December 2026) from a pair file: round 2c by default.
 
 Writes:
   survey/survey.html            standalone page (send the file, or host it anywhere)
@@ -20,9 +20,10 @@ ALPHABET = "abcdefghjkmnpqrstuvwxyz23456789"   # no i, l, o, 0, 1: safe to read 
 ap = argparse.ArgumentParser()
 ap.add_argument("--seed", type=int, default=20261115)
 ap.add_argument("--form-pairs", type=int, default=10, help="number of complementary form pairs")
+ap.add_argument("--vignettes", default="round2/vignettes_c.json", help="pair file, relative to the project folder")
 args = ap.parse_args()
 
-doc = json.load(open(os.path.join(ROOT, "vignettes.json"), encoding="utf-8"))
+doc = json.load(open(os.path.join(ROOT, args.vignettes), encoding="utf-8"))
 pairs = doc["pairs"]
 rng = random.Random(args.seed)
 
@@ -54,7 +55,7 @@ for _ in range(args.form_pairs):
         n += 1
         forms["f%02d" % n] = [code_of[(p["pair_id"], "A" if ((p["pair_id"] in gets_a) != flip) else "B")] for p in pairs]
 
-manifest = {"protocol": "survey-v2", "seed": args.seed, "items": key, "forms": forms,
+manifest = {"protocol": "survey-v2", "seed": args.seed, "vignettes": args.vignettes, "items": key, "forms": forms,
             "code_format": "TE2-<participant>-<form>-<background>-<answers>-<check>; background is 4 digits "
                            "(philosophy 0-5, English 0-3, familiar 0-3, AI use 0-3; 0 = not answered); each answer is "
                            "item code (2) + rating (1) + option (1) + seconds in base 36 (2)"}

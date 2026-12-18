@@ -150,11 +150,14 @@ def score_cmd(a):
     pairs = load_pairs(a.vignettes)
     man = json.load(open(a.manifest))
     prov = json.load(open(a.provenance))
-    rows = score.load_judgments(os.path.join(ROOT, "judgments.csv"), a.runs)
+    rows = score.load_judgments(a.judgments or os.path.join(ROOT, "judgments.csv"), a.runs)
     units = {}
     for r in rows:
         if r["pair_id"] in pairs:
-            units.setdefault((r["run_id"], r["judge_group"], r["repeat"]), {}).setdefault(r["pair_id"], {}).setdefault(r["version"], []).append(r["rating"])
+            # model judges: one unit per repeat of a judge model; people (added 18 December 2026, before any
+            # human data): one unit per participant, so the resampling draws whole participants
+            unit = r["judge_id"] if r.get("judge_type") == "human" else r["repeat"]
+            units.setdefault((r["run_id"], r["judge_group"], unit), {}).setdefault(r["pair_id"], {}).setdefault(r["version"], []).append(r["rating"])
     gap = gaps(units, list(units))
     assert set(gap) == set(pairs), "some items have no judgments in %s" % a.runs
     preds = {}
@@ -233,6 +236,7 @@ if __name__ == "__main__":
     ap.add_argument("--manifest")
     ap.add_argument("--transcripts")
     ap.add_argument("--runs")
+    ap.add_argument("--judgments", help="score: judgments file (default judgments.csv in the project folder)")
     ap.add_argument("--answers")
     ap.add_argument("--provenance")
     ap.add_argument("--judge-models", type=int, default=4, help="build: number of judge models, for the task text")

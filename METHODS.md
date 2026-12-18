@@ -122,6 +122,15 @@
     - **The closing explanation now lists the questions the pairs were built around.**
     - **A student sample is analysed as its own run.** A pass on the bar there is not taken as confirming it for the general readers the benchmark is about. Students also cost more than Prolific's floor (about $3.56 a person) if each is paid more than that.
     - Details: `docs/human-survey.md`, "Changes on 18 December".
+30. **On 18 December you chose round 2c's 46 pairs for the human survey, instead of the pilot's 30; the analysis plan was fixed again before any human data.** The pilot's easy factors barely test authoring, and round 2c is where the benchmark's results are.
+    - **People are compared with round 2c's pooled standard panel** (runs `round2c` and `round2c-p2`).
+    - **A new primary result scores the authors on people** with the benchmark's own code: the composite, the shared-pool score with people's gaps as the target, and the summary. They are shown beside the pooled panel's published numbers (Opus 77.0, Fable 73.6, Sonnet 70.0, Haiku 63.8). With nine pairs per author this is descriptive.
+    - **The bar is now a share:** the same verdict on 80% of the pairs (37 of 46), plus the two unchanged conditions. It is still yours to confirm.
+    - **The delivery comparison of item 28 is dropped for this survey.** Round 2c has no one-scenario-per-call answers, and collecting them would cost about $11, more than the budget left.
+    - **The survey now takes about 30 minutes.** On Prolific that is about £160 for 40 people with an academic account; students paid $5 each cost about the same.
+    - **Individual answers are now kept in `private/`, not in the public `judgments.csv`,** because the consent text promises results in summary form.
+    - Tested in a browser and dry-run on 44 invented participants in a scratch copy that was then deleted. The round 2c shared-pool numbers reproduce exactly after the change to `pipeline/shared_pool.py`.
+    - Details: `docs/human-survey.md`.
 
 ## What the checks showed
 
@@ -147,7 +156,7 @@
 
 ## Next steps
 
-1. Run the same pairs on people and re-set the size bins on that data. The survey and its analysis plan are ready (`docs/human-survey.md`); the project is paused until participants are found.
+1. Run round 2c's pairs on people (chosen 18 December, item 30) and re-set the size bins on that data. The survey and its analysis plan are ready (`docs/human-survey.md`); the project is paused until participants are found.
 2. Add judges from other vendors; `judgments.csv` already carries type, vendor, model and group.
 3. Replace easy factors with contested ones (done in round 2), and have authors hit a target size (not yet). Round 2b added pairs per author and a second panel. The agreement rule was settled on 24 November (item 14). A points target was then tested on the round-2b pairs (`reports/Point predictions.md`): on their own nine pairs Sonnet and Opus did not separate, but on all 37 shared items Opus was clearly the best predictor. That suggests scoring prediction on a shared pool, next to the authoring score. This was adopted on 25 November (item 15) and first used in round 2c (item 16), where the two scores ranked authors differently: Opus and Sonnet lead on the composite, while Fable and Opus lead on the shared pool. The own-pair prediction score also has a weakness. When every author misjudges a factor's size the same way, as all four did on knowledge and causation, it ranks them by how strong their manipulation happened to be. Since 26 November the two scores carry equal weight in a summary score (item 17).
 4. Score originality across the whole set, so shared settings count against a pair.

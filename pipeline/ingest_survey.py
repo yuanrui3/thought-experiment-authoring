@@ -1,14 +1,19 @@
 #!/usr/bin/env python3
-"""Turn survey completion codes into rows of judgments.csv.
+"""Turn survey completion codes into judgment rows.
 
     python3 pipeline/ingest_survey.py codes.txt            # one code per line; blank lines and notes are skipped
-    python3 pipeline/ingest_survey.py codes.txt --run human-1
+    python3 pipeline/ingest_survey.py codes.txt --run human-students --group human/students
 
 Each code is checked (format, checksum, that its items belong to its form) and
-decoded with pipeline/survey_manifest.json. Rows are appended to judgments.csv
-with judge_type "human"; a participant who is ingested twice replaces their
-earlier rows. Also writes participants.csv (one row per participant, no
-personal data: the survey collects none).
+decoded with pipeline/survey_manifest.json, which also names the pair file the
+survey was built from. Rows go to private/judgments_human.csv with judge_type
+"human"; a participant who is ingested twice replaces their earlier rows. Also
+writes private/participants.csv (one row per participant, no personal data:
+the survey collects none).
+
+Since 18 December 2026 individual answers are kept in private/, which git
+ignores, and not in the public judgments.csv: the consent text promises
+results "in summary form". Summaries (out/, reports/) can be published.
 """
 import argparse, csv, datetime, json, os, re, statistics, sys
 
@@ -75,11 +80,12 @@ def main():
     ap.add_argument("codes", help="text file with one completion code per line")
     ap.add_argument("--run", default="human-1")
     ap.add_argument("--group", default="human/volunteers", help="judge_group for these participants")
-    ap.add_argument("--root", default=ROOT, help="project folder holding vignettes.json and judgments.csv")
+    ap.add_argument("--root", default=ROOT, help="project folder holding the pair file")
+    ap.add_argument("--out-dir", default=os.path.join(ROOT, "private"), help="where judgments_human.csv and participants.csv go")
     args = ap.parse_args()
 
     manifest = json.load(open(os.path.join(HERE, "survey_manifest.json")))
-    doc = json.load(open(os.path.join(args.root, "vignettes.json"), encoding="utf-8"))
+    doc = json.load(open(os.path.join(args.root, manifest.get("vignettes", "vignettes.json")), encoding="utf-8"))
     key = {p["pair_id"]: p["comprehension_question"]["correct"] for p in doc["pairs"]}
     today = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")
 
@@ -123,9 +129,11 @@ def main():
             w.writerows(kept + new)
         return len(kept) + len(new)
 
-    total = merge(os.path.join(args.root, "judgments.csv"), J_COLS, rows, lambda r: (r["run_id"], r["judge_id"]))
-    merge(os.path.join(args.root, "participants.csv"), P_COLS, people, lambda r: (r["run_id"], r["participant"]))
-    print("ingested %d participants, %d ratings into run %r; judgments.csv now has %d rows" % (len(people), len(rows), args.run, total))
+    os.makedirs(args.out_dir, exist_ok=True)
+    jpath = os.path.join(args.out_dir, "judgments_human.csv")
+    total = merge(jpath, J_COLS, rows, lambda r: (r["run_id"], r["judge_id"]))
+    merge(os.path.join(args.out_dir, "participants.csv"), P_COLS, people, lambda r: (r["run_id"], r["participant"]))
+    print("ingested %d participants, %d ratings into run %r; %s now has %d rows" % (len(people), len(rows), args.run, jpath, total))
     for n, why in bad:
         print("  line %d skipped: %s" % (n, why))
     if people:
