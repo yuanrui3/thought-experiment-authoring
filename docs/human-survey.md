@@ -1,6 +1,6 @@
 # Human survey: how to run it and how it will be analysed
 
-Prepared on 15 November 2026 and brought up to date on 17 December 2026. Nobody has taken it yet. The human side of the project is waiting for participants.
+Prepared on 15 November 2026, brought up to date on 17 December, and adapted on 18 December so it also suits a student sample. Nobody has taken it yet. The human side of the project is waiting for participants.
 
 ## What it is for
 
@@ -15,10 +15,15 @@ The survey covers only the pilot's 30 pairs (`vignettes.json`). The pairs writte
 ## What a participant sees
 
 - A short introduction and one consent tick box. Adults only; a note that some scenarios describe accidents, injuries or deaths.
-- Two optional questions (philosophy background, English reading).
+- Instructions, including a request to answer alone: no AI tools, no searching, no talking it over with anyone.
 - Up to 30 scenarios, one per screen, in random order. Each has the same two questions the model judges answered: a 1 to 7 judgment and a three-option factual question. No going back.
 - They can stop at any point; what they have answered still counts.
-- One optional closing question (did any scenario seem familiar), then a **completion code** and a short explanation of what the study was for.
+- Four questions about themselves, asked after the scenarios so they cannot colour the answers:
+  - did any scenario seem familiar, from a philosophy course, a book or an article;
+  - how much philosophy they have studied, from none to graduate study;
+  - how well they read English;
+  - whether they used an AI tool for any answer. This one must be answered to get the code; the others are optional.
+- A **completion code**, then an explanation of what the study tests and the questions the pairs were built around (taken from the factor list in `vignettes.json`). Readers interested in philosophy and AI get the substance at the end, after their answers are fixed.
 
 Each participant sees one version of every pair. The page contains no pair names, authors, factors, predictions or answer keys.
 
@@ -34,11 +39,11 @@ The survey is published as a private page ("Everyday Judgments Study"; its link 
 
 ## How answers reach you
 
-Nothing is sent automatically. The participant copies the completion code (text starting `TE1-`, about 200 characters) and sends it to you.
+Nothing is sent automatically. The participant copies the completion code (text starting `TE2-`, about 200 characters) and sends it to you.
 
 This is deliberate. The publishing platform's data store accepts writes only from the owner and members of the owner's own workspace, so it cannot collect answers from outside volunteers. The code works for anyone who can open the page.
 
-The code holds the answers, time per scenario, the three optional background answers and a random participant code. It holds no name, email, device or account information. The channel a code arrives by can tell you who sent it, so keep the codes in a file without names if you want the answers unlinked from people.
+The code holds the answers, time per scenario, the four background answers and a random participant code. It holds no name, email, device or account information. The channel a code arrives by can tell you who sent it, so keep the codes in a file without names if you want the answers unlinked from people.
 
 ## Recruiting
 
@@ -59,6 +64,25 @@ Prolific and CloudResearch Connect both work. Two things need setting up first, 
 
 Set the study's time to 20 minutes and the pay at or above the platform's minimum. Restrict it to fluent English readers if the platform allows.
 
+### Option 3: students interested in philosophy and AI
+
+Added 18 December. Students like these are engaged and easy to reach. But they are not the readers the benchmark is about, and they are not necessarily cheaper.
+
+- **What it measures.** The benchmark asks authors to predict how ordinary adult readers judge their pairs. Students drawn to philosophy have often met the textbook versions of these questions, and that may change how they judge them. A student run therefore answers a narrower question: do the pairs split *these* readers the way the authors predicted? The analysis reports participants with little and with more philosophy separately (see the analysis plan). With 40 people that split is descriptive.
+- **What stays the same.** The scenarios are unchanged. The model ratings are tied to their exact wording, so rewriting them for a more sophisticated reader would break the comparison with the model panels. The changes of 18 December are around the scenarios and apply to every sample.
+- **Cost.** Prolific's floor for a 20-minute study is about $3.56 a person ($8 an hour plus the 33.3% academic fee), or $142 for 40 people. Students are cheaper only if each is paid less than that. A $5 gift card each comes to $200 for 40.
+- **How to run it.**
+  1. Hand out forms in order (`#f01`, `#f02`, …) as in option 1, so the versions stay balanced. Keep a note of which numbers you have sent.
+  2. Recruit beyond a single philosophy club if you can. The less philosophy the sample has studied, the closer it is to the benchmark's readers.
+  3. Set a closing date and ask people not to discuss the scenarios until then. Friends who compare notes see both versions of a pair.
+  4. Pay per person, not per code, and never depending on the answers. You know who sent each code, so paying once per sender also stops repeat attempts.
+  5. Ingest them as their own run (`--run human-students --group human/students`; see "When codes come back").
+- **Invitation.** It says what the study is part of without saying what it tests:
+
+  > I'm running a short study for a project on evaluating AI systems. You read 30 short scenarios and give your judgment on each; it takes about 20 minutes. There are no right answers, and no name or email is collected. At the end you get a completion code to send back to me, and an explanation of what the study tests and the philosophical questions behind it. [How and how much you pay.] Please do it on your own, without AI tools, and don't discuss the scenarios with anyone until [closing date].
+
+- **Ethics.** If results will be published, a university's research ethics board (IRB) usually has to review or exempt a study before its students are recruited, and paying participants can have its own rules. Ask the university's IRB office before recruiting.
+
 ## How many people, and what it costs
 
 | Complete responses | Ratings per version of each pair | What it supports |
@@ -70,7 +94,9 @@ Set the study's time to 20 minutes and the pay at or above the platform's minimu
 
 These figures assume balanced forms. People who stop early count for the scenarios they answered.
 
-**Cost for the 20-minute survey** (fees and minimums checked on 17 December 2026; check the platform's own calculator, including any VAT, before paying):
+For a student sample, see option 3 above.
+
+**Cost for the 20-minute survey on a paid panel** (fees and minimums checked on 17 December 2026; check the platform's own calculator, including any VAT, before paying):
 
 | People | Prolific at its minimum, £6/h: academic / standard fee | Prolific at its recommended £9/h, academic fee | Connect at its minimum, $7.50/h: academic / standard fee |
 |---|---|---|---|
@@ -104,17 +130,38 @@ python3 compare_panels.py --human-run human-1
 python3 score.py --run human-1 --out out/human-1 --no-report
 ```
 
+For a student sample, use its own run and repeat the comparison for each philosophy subgroup:
+
+```bash
+python3 pipeline/ingest_survey.py codes.txt --run human-students --group human/students
+```
+
+```bash
+python3 compare_panels.py --human-run human-students
+```
+
+```bash
+python3 compare_panels.py --human-run human-students --philosophy little
+```
+
+```bash
+python3 compare_panels.py --human-run human-students --philosophy more
+```
+
 - **The first** adds rows to `judgments.csv` with `judge_type` "human" and writes `participants.csv`. A code that was cut or altered in copying fails its checksum and is reported, not ingested.
 - **The second** compares people with the model panel. It writes `out/panel_comparison.csv` and `out/delivery_vs_people.json` and prints the summary: the analysis plan's primary results, whether the proposed bar is met, and the delivery comparison.
 - **The third** scores the human panel alone with the same rules as the model panel.
 
-The ingest-and-compare path was dry-run on invented participants on 15 November, in a scratch copy that was then deleted. The parts added on 17 December were dry-run with a model run standing in for people, also in a scratch copy. No invented data is in the project.
+The ingest-and-compare path was dry-run on invented participants on 15 November, in a scratch copy that was then deleted. The parts added on 17 December were dry-run with a model run standing in for people, also in a scratch copy. The survey-v2 page and codes of 18 December were tested in a browser and dry-run on 44 invented participants in a scratch copy, also deleted. No invented data is in the project. The subgroup runs write their own files (`out/panel_comparison_little.csv` and so on).
 
 ## Analysis plan, fixed before any human data
 
 - **Same rules as the model panel.** A gap counts if it is at least 0.5 points and its 95% bootstrap interval excludes zero. People form one group, so the rule that judge models must agree does not apply to them. Size bins are unchanged for this run.
 - **The model panel** is the pilot's current standard: the two persona panels pooled (runs `pilot-std` and `pilot-std-p2`), scored with the benchmark's current rules. The original November panel (run `main`) is reported for context.
-- **Exclusions.** A participant is dropped if they answered at least five scenarios and got fewer than 80% of the factual questions right, or if their median time per scenario was under eight seconds. Results are also reported without exclusions.
+- **Exclusions.** A participant is dropped if they answered at least five scenarios and got fewer than 80% of the factual questions right, if their median time per scenario was under eight seconds, or *(added 18 December)* if they report using an AI tool for any answer. Results are also reported without exclusions.
+- **Samples are analysed separately** *(added 18 December)*. Each source (volunteers, a paid panel, students) is its own run. Results are reported per run; a pooled result, if any, comes after the per-run results.
+- **Philosophy background** *(added 18 December)*. The primary results are repeated for participants with little philosophy (none or one course) and with more (two or more courses, a major, minor or degree, or graduate study). People who skipped the question are in neither group. These subgroup results are descriptive.
+- **A student sample and the bar** *(added 18 December)*. The bar below is checked on any run. A pass on a student sample is reported as a result for that sample; it does not confirm the bar for the general readers the benchmark is about.
 - **Minimum data.** A pair is reported only with at least 8 human ratings per version.
 - **Primary results.**
   1. Authored pairs whose predicted direction holds in people, overall and per author.
@@ -138,16 +185,31 @@ All made on 17 December 2026, before any human data existed. The plan above alre
 3. **The bar check is now printed by the script.** The bar itself is unchanged and still unconfirmed.
 4. **Recruiting and costs were added** (the sections above).
 
+### Changes on 18 December
+
+Made at your request, so the survey also suits students interested in philosophy and AI, before any human data existed. The scenarios, and which version each form shows, are unchanged.
+
+1. **The background questions moved after the scenarios.** Asking about philosophy first could prompt people to answer like philosophers. The philosophy question now has five levels instead of three.
+2. **A question on AI use was added, and it is required.** Anyone who reports using an AI tool is excluded. The instructions now ask people to answer alone, without AI tools or searching.
+3. **The closing explanation is fuller.** It describes the minimal-pair design and lists the questions the pairs were built around.
+4. **The time estimate comes from the number of scenarios** (about 40 seconds each), so a rebuilt survey states its own length.
+5. **Codes now start `TE2-` and carry four background answers.** Codes from the 15 November page are refused with a message saying so.
+6. **`compare_panels.py --philosophy little|more`** runs the subgroup analysis.
+7. **Option 3 (a student sample)** was added under Recruiting.
+
 ## Things only you can decide or do
 
 - **Confirm the bar** for using the model panel alone, before the data comes in.
 - **Choose how to recruit and how many people.** For a paid panel, also say whether you have an academic account, and I'll build the code form and the completion step.
+- **For a student sample:** the pay per person, the closing date, and the check with the university's IRB office.
 - **Ethics.** The survey collects no identifying information, is voluntary, is limited to adults, warns about content and explains itself at the end. Whether that is enough depends on where you work and who you recruit. If your institution requires review for surveys of people, get it before recruiting.
 
 ## Known limits of this survey
 
 - Nothing stops one person taking it twice; each attempt gets a new random code.
-- The page's source contains both versions of every scenario. A participant who goes looking can find them.
+- The AI-use question relies on honesty. Very short times per scenario are the only other check.
+- A student sample, however careful, is not a cross-section of readers, and the philosophy question shows only one way in which it differs.
+- The page's source contains both versions of every scenario, and the closing explanation. A participant who goes looking can find them.
 - People judge 30 scenarios in one sitting, several on the same theme, as the batched model judges did. This is the batched delivery, so the delivery comparison asks which model delivery matches people who also read in a batch.
 - On a paid panel, forms are assigned at random unless the page is changed, so versions are only roughly balanced.
 - Answers are tied to this exact set of scenarios. If `vignettes.json` changes, rebuild the survey with `python3 pipeline/make_survey.py`; codes from the old survey are then no longer valid for the new one.

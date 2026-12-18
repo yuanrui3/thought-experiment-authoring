@@ -17,11 +17,14 @@ ROOT = os.path.dirname(HERE)
 J_COLS = ["run_id", "wave", "judge_id", "judge_type", "judge_vendor", "judge_model", "judge_group", "batch_id",
           "repeat", "arm", "position", "batch_size", "pair_id", "version", "rating", "comprehension_answer",
           "effort", "protocol", "collected_on"]
-P_COLS = ["run_id", "participant", "form", "philosophy", "english", "familiar", "n_answered", "n_correct",
+P_COLS = ["run_id", "participant", "form", "philosophy", "english", "familiar", "ai_use", "n_answered", "n_correct",
           "median_seconds", "collected_on"]
-BG = {"philosophy": {"0": "", "1": "none", "2": "a course or two", "3": "a degree or more"},
+# protocol survey-v2 (18 December 2026): four background digits, asked after the scenarios
+BG = {"philosophy": {"0": "", "1": "none", "2": "one course", "3": "two or more courses",
+                     "4": "major, minor or degree", "5": "graduate study"},
       "english": {"0": "", "1": "first language", "2": "fluent", "3": "with some effort"},
-      "familiar": {"0": "", "1": "no", "2": "one or two", "3": "several"}}
+      "familiar": {"0": "", "1": "no", "2": "one or two", "3": "several"},
+      "ai_use": {"0": "", "1": "no", "2": "one or two scenarios", "3": "more than two scenarios"}}
 
 
 def check(s):
@@ -40,9 +43,9 @@ def check(s):
 def decode(code, manifest):
     """Returns (participant dict, answers list) or raises ValueError with the reason."""
     code = re.sub(r"\s+", "", code)
-    m = re.fullmatch(r"(TE1-([a-z2-9]{8})-(f\d\d)-([0-3]{3})-([a-z0-9]*))-([a-z0-9]+)", code)
+    m = re.fullmatch(r"(TE2-([a-z2-9]{8})-(f\d\d)-([0-5][0-3]{3})-([a-z0-9]*))-([a-z0-9]+)", code)
     if not m:
-        raise ValueError("not a completion code")
+        raise ValueError("not a completion code for this survey (codes from the 15 November page start TE1- and are no longer valid)")
     body, pid, form, bg, answers, chk = m.groups()
     if check(body) != chk:
         raise ValueError("checksum does not match (the code was probably cut or altered when copied)")
@@ -63,7 +66,7 @@ def decode(code, manifest):
         out.append({"position": len(out) + 1, "pair_id": key["pair_id"], "version": key["version"],
                     "rating": int(rating), "comprehension_answer": opt, "seconds": int(secs, 36)})
     person = {"participant": pid, "form": form, "philosophy": BG["philosophy"][bg[0]],
-              "english": BG["english"][bg[1]], "familiar": BG["familiar"][bg[2]]}
+              "english": BG["english"][bg[1]], "familiar": BG["familiar"][bg[2]], "ai_use": BG["ai_use"][bg[3]]}
     return person, out
 
 
@@ -82,7 +85,7 @@ def main():
 
     rows, people, bad = [], [], []
     for n, line in enumerate(open(args.codes, encoding="utf-8"), 1):
-        found = re.search(r"TE1-[A-Za-z0-9\-\s]+", line)
+        found = re.search(r"TE\d-[A-Za-z0-9\-\s]+", line)
         if not found:
             continue
         try:

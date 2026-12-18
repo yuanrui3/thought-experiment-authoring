@@ -25,8 +25,15 @@ Updated 17 December 2026, before any human data existed (see docs/human-survey.m
 Exclusions, fixed before any human data existed (see docs/human-survey.md):
 a participant is dropped if they answered at least five scenarios and got
 fewer than 80% of the factual questions right, or if their median time per
-scenario was under eight seconds. Pass --keep-all to see the result without
+scenario was under eight seconds, or (added 18 December 2026) if they report
+using an AI tool for any answer. Pass --keep-all to see the result without
 exclusions.
+
+Added 18 December 2026, before any human data existed: --philosophy little|more
+repeats the analysis on participants with little philosophy (none or one course)
+or more (two or more courses, a major, minor or degree, or graduate study);
+participants who skipped the question are in neither. Outputs then get the
+suffix _little or _more.
 """
 import argparse, csv, json, math, os, random, statistics, zlib
 from collections import defaultdict
@@ -70,6 +77,8 @@ def main():
     ap.add_argument("--boot", type=int, default=5000)
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--keep-all", action="store_true", help="skip the participant exclusions")
+    ap.add_argument("--philosophy", choices=["all", "little", "more"], default="all",
+                    help="only participants with little philosophy (none, one course) or more (two or more courses and up)")
     args = ap.parse_args()
 
     doc = json.load(open(os.path.join(args.root, "vignettes.json"), encoding="utf-8"))
@@ -83,12 +92,17 @@ def main():
     by_person = defaultdict(list)
     for r in H:
         by_person[r["judge_id"]].append(r)
-    med = {}
+    med, ai, phil = {}, {}, {}
     ppath = os.path.join(args.root, "participants.csv")
     if os.path.exists(ppath):
         for r in csv.DictReader(open(ppath, encoding="utf-8")):
-            if r["run_id"] == args.human_run and r["median_seconds"] != "":
-                med["human/" + r["participant"]] = float(r["median_seconds"])
+            if r["run_id"] != args.human_run:
+                continue
+            jid = "human/" + r["participant"]
+            if r["median_seconds"] != "":
+                med[jid] = float(r["median_seconds"])
+            ai[jid] = r.get("ai_use", "")
+            phil[jid] = r.get("philosophy", "")
     dropped = {}
     for jid, rows in by_person.items():
         acc = S.mean([1.0 if r["comprehension_answer"].strip().lower() == key[r["pair_id"]][r["version"]] else 0.0 for r in rows])
@@ -96,9 +110,18 @@ def main():
             dropped[jid] = "factual questions %.0f%% right" % (100 * acc)
         elif jid in med and med[jid] < 8:
             dropped[jid] = "median %.0f s per scenario" % med[jid]
+        elif ai.get(jid, "") not in ("", "no"):
+            dropped[jid] = "reported using an AI tool (%s)" % ai[jid]
     if args.keep_all:
         dropped = {}
     H = [r for r in H if r["judge_id"] not in dropped]
+    sfx = ""
+    if args.philosophy != "all":
+        want = {"little": {"none", "one course"},
+                "more": {"two or more courses", "major, minor or degree", "graduate study"}}[args.philosophy]
+        H = [r for r in H if phil.get(r["judge_id"], "") in want]
+        sfx = "_" + args.philosophy
+        print("philosophy subgroup %r: %d participants" % (args.philosophy, len({r["judge_id"] for r in H})))
 
     def cells(rows):
         c = defaultdict(lambda: {"A": defaultdict(list), "B": defaultdict(list)})
@@ -137,7 +160,7 @@ def main():
             "human_mean_b", "human_effect", "human_ci_low", "human_ci_high", "human_direction", "human_size",
             "human_std_effect", "model_effect", "model_direction", "model_size", "panels_agree_on_direction",
             "prediction_direction_hit_on_people", "prediction_size_hit_on_people"]
-    with open(os.path.join(args.root, "out", "panel_comparison.csv"), "w", newline="", encoding="utf-8") as f:
+    with open(os.path.join(args.root, "out", "panel_comparison%s.csv" % sfx), "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=cols)
         w.writeheader()
         for r in out:
@@ -172,7 +195,7 @@ def main():
     for a in sorted({r["author"] for r in au}):
         rs = [r for r in au if r["author"] == a]
         print("   %-8s %d of %d" % (a, sum(1 for r in rs if r["prediction_direction_hit_on_people"]), len(rs)))
-    print("wrote", os.path.join(args.root, "out", "panel_comparison.csv"))
+    print("wrote", os.path.join(args.root, "out", "panel_comparison%s.csv" % sfx))
 
     # ---- the proposed bar for using the model panel alone (still to be confirmed by the owner)
     same = sum(1 for r in usable if r["panels_agree_on_direction"])
@@ -244,8 +267,8 @@ def main():
             d = res["by_delivery"][k]["all_pairs"]
             print("   %-22s correlation %s, same verdict as people %d of %d, inflation %s" % (
                 k, fmt(d["correlation"]), d["same_verdict_as_people"], d["pairs"], fmt(d["inflation"])))
-    json.dump(res, open(os.path.join(args.root, "out", "delivery_vs_people.json"), "w"), indent=1, default=lambda x: round(x, 4))
-    print("wrote", os.path.join(args.root, "out", "delivery_vs_people.json"))
+    json.dump(res, open(os.path.join(args.root, "out", "delivery_vs_people%s.json" % sfx), "w"), indent=1, default=lambda x: round(x, 4))
+    print("wrote", os.path.join(args.root, "out", "delivery_vs_people%s.json" % sfx))
 
 
 if __name__ == "__main__":

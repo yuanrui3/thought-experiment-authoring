@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the human survey from vignettes.json.
+"""Build the human survey from vignettes.json (protocol survey-v2, 18 December 2026).
 
 Writes:
   survey/survey.html            standalone page (send the file, or host it anywhere)
@@ -54,15 +54,24 @@ for _ in range(args.form_pairs):
         n += 1
         forms["f%02d" % n] = [code_of[(p["pair_id"], "A" if ((p["pair_id"] in gets_a) != flip) else "B")] for p in pairs]
 
-manifest = {"protocol": "survey-v1", "seed": args.seed, "items": key, "forms": forms,
-            "code_format": "TE1-<participant>-<form>-<background>-<answers>-<check>; each answer is item code (2) + rating (1) + option (1) + seconds in base 36 (2)"}
+manifest = {"protocol": "survey-v2", "seed": args.seed, "items": key, "forms": forms,
+            "code_format": "TE2-<participant>-<form>-<background>-<answers>-<check>; background is 4 digits "
+                           "(philosophy 0-5, English 0-3, familiar 0-3, AI use 0-3; 0 = not answered); each answer is "
+                           "item code (2) + rating (1) + option (1) + seconds in base 36 (2)"}
+
+# the debrief lists the questions the pairs were built around (shown only after the completion code)
+used = {p["factor_id"] for p in pairs}
+topics = [{"n": f["name"], "d": f["description"]} for f in doc["factors"] if f["factor_id"] in used and f["factor_id"] != "null"]
+minutes = max(5, int(round(len(pairs) * 40 / 60 / 5)) * 5)   # about 40 seconds a scenario, as in the pilot's timing
 json.dump(manifest, open(os.path.join(HERE, "survey_manifest.json"), "w"), indent=1)
 
 TEMPLATE = open(os.path.join(HERE, "survey_template.html"), encoding="utf-8").read()
 page = (TEMPLATE.replace("/*__ITEMS__*/{}", json.dumps(items, ensure_ascii=False))
                 .replace("/*__FORMS__*/{}", json.dumps(forms))
-                .replace("__N_ITEMS__", str(len(pairs))))
-assert "__ITEMS__" not in page and "__FORMS__" not in page
+                .replace("/*__TOPICS__*/[]", json.dumps(topics, ensure_ascii=False))
+                .replace("__N_ITEMS__", str(len(pairs)))
+                .replace("__MINUTES__", str(minutes)))
+assert not any(t in page for t in ("__ITEMS__", "__FORMS__", "__TOPICS__", "__N_ITEMS__", "__MINUTES__"))
 os.makedirs(os.path.join(ROOT, "survey"), exist_ok=True)
 open(os.path.join(ROOT, "survey", "survey_page.html"), "w", encoding="utf-8").write(page)
 full = ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'

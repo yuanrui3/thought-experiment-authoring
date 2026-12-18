@@ -116,6 +116,12 @@
     - **`compare_panels.py` now prints whether the proposed bar for using the model panel alone is met.** The bar is unchanged and still yours to confirm.
     - **The guide now covers recruiting and costs:** about £107 for 40 people on Prolific at its minimum pay with an academic account. A paid panel needs a form to collect answer codes, which is not built yet.
     - Details: `docs/human-survey.md`, section "Changes since 15 November".
+29. **On 18 December, at your request, the survey page was adapted so it also suits a student sample (students interested in philosophy and AI), before any human data.** The scenarios, and which version each form shows, are unchanged.
+    - **The background questions now come after the scenarios,** so they cannot prompt anyone to answer like a philosopher. The philosophy question has five levels, and `compare_panels.py --philosophy little|more` reports people with little and with more philosophy separately.
+    - **A required question on AI use was added.** Anyone who reports using an AI tool is excluded, and the instructions ask people to answer alone.
+    - **The closing explanation now lists the questions the pairs were built around.**
+    - **A student sample is analysed as its own run.** A pass on the bar there is not taken as confirming it for the general readers the benchmark is about. Students also cost more than Prolific's floor (about $3.56 a person) if each is paid more than that.
+    - Details: `docs/human-survey.md`, "Changes on 18 December".
 
 ## What the checks showed
 

@@ -1,5 +1,5 @@
 {
- "protocol": "survey-v1",
+ "protocol": "survey-v2",
  "seed": 20261115,
  "items": {
   "uk": {
@@ -885,5 +885,5 @@
    "g8"
   ]
  },
- "code_format": "TE1-<participant>-<form>-<background>-<answers>-<check>; each answer is item code (2) + rating (1) + option (1) + seconds in base 36 (2)"
+ "code_format": "TE2-<participant>-<form>-<background>-<answers>-<check>; background is 4 digits (philosophy 0-5, English 0-3, familiar 0-3, AI use 0-3; 0 = not answered); each answer is item code (2) + rating (1) + option (1) + seconds in base 36 (2)"
 }

@@ -66,8 +66,10 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   var ITEMS = /*__ITEMS__*/{};
   var FORMS = /*__FORMS__*/{};
   var N_ITEMS = __N_ITEMS__;
+  var MINUTES = __MINUTES__;
+  var TOPICS = /*__TOPICS__*/[];
   var ALPHA = 'abcdefghjkmnpqrstuvwxyz23456789';
-  var KEY = 'everyday-judgments-v1';
+  var KEY = 'everyday-judgments-v2';
   var app = document.getElementById('app');
   var state = null, shownAt = 0;
 
@@ -82,7 +84,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     var h = (location.hash || '').replace('#', '').toLowerCase();
     var form = FORMS[h] ? h : names[rand(names.length)];
     var pid = ''; for (var i = 0; i < 8; i++) pid += ALPHA[rand(ALPHA.length)];
-    return { pid: pid, form: form, order: shuffle(FORMS[form]), answers: [], bg: [0, 0, 0], stage: 'intro' };
+    return { pid: pid, form: form, order: shuffle(FORMS[form]), answers: [], bg: [0, 0, 0, 0], stage: 'intro' };
   }
   function check(s) { var a = 1, b = 0; for (var i = 0; i < s.length; i++) { a = (a + s.charCodeAt(i)) % 65521; b = (b + a) % 65521; } return (b * 65536 + a).toString(36); }
   function code() {
@@ -90,7 +92,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
       var secs = Math.max(0, Math.min(1295, Math.round(x.s)));
       return x.i + String(x.r) + x.c + ('0' + secs.toString(36)).slice(-2);
     }).join('');
-    var s = 'TE1-' + state.pid + '-' + state.form + '-' + state.bg.join('') + '-' + body;
+    var s = 'TE2-' + state.pid + '-' + state.form + '-' + state.bg.join('') + '-' + body;
     return s + '-' + check(s);
   }
   function el(tag, attrs, kids) {
@@ -111,7 +113,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
   function intro() {
     var box = el('input', { type: 'checkbox', id: 'consent' });
-    var go = el('button', { class: 'primary', id: 'begin', disabled: '', text: 'Begin', onclick: function () { state.stage = 'background'; save(); background(); } });
+    var go = el('button', { class: 'primary', id: 'begin', disabled: '', text: 'Begin', onclick: function () { state.stage = 'instructions'; save(); instructions(); } });
     box.addEventListener('change', function () { go.disabled = !box.checked; });
     show([
       el('h1', { text: 'Everyday Judgments Study' }),
@@ -119,27 +121,15 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
       el('div', { class: 'panel' }, [
         el('h2', { text: 'Before you start' }),
         el('ul', {}, [
-          el('li', { text: 'There are ' + N_ITEMS + ' scenarios, and all of them take about 20 minutes. You can stop at any point and your answers so far still count.' }),
+          el('li', { text: 'There are ' + N_ITEMS + ' scenarios, and all of them take about ' + MINUTES + ' minutes. You can stop at any point and your answers so far still count.' }),
           el('li', { text: 'Some scenarios describe accidents, injuries or deaths.' }),
           el('li', { text: 'Taking part is voluntary. Please take part only if you are 18 or older.' }),
-          el('li', { text: 'No name, email or account information is collected. Your answers stay in this browser. At the end you get a completion code that holds your answers and a random participant code, and you choose whether to send it to the person who invited you.' }),
+          el('li', { text: 'No name, email or account information is collected. Your answers stay in this browser. At the end there are a few short questions about you, and you get a completion code that holds your answers and a random participant code. You choose whether to send it to the person who invited you.' }),
           el('li', { text: 'Results may be published in summary form. Nothing in them can identify you.' })
         ]),
         el('div', { class: 'check' }, [box, el('label', { for: 'consent', text: 'I am 18 or older and I agree to take part.' })])
       ]),
       el('div', { class: 'actions' }, [go])
-    ]);
-  }
-
-  function background() {
-    var q1 = el('fieldset', {}, [el('legend', { class: 'qtext', text: 'Have you studied philosophy? (optional)' }),
-      radios('phil', [{ v: 1, t: 'No' }, { v: 2, t: 'A course or two' }, { v: 3, t: 'A degree or more' }], 'choice', function (v) { state.bg[0] = v; save(); })]);
-    var q2 = el('fieldset', {}, [el('legend', { class: 'qtext', text: 'How well do you read English? (optional)' }),
-      radios('eng', [{ v: 1, t: 'It is my first language' }, { v: 2, t: 'Fluently' }, { v: 3, t: 'With some effort' }], 'choice', function (v) { state.bg[1] = v; save(); })]);
-    show([
-      el('h1', { text: 'Two quick questions about you' }),
-      el('div', { class: 'panel' }, [q1, q2]),
-      el('div', { class: 'actions' }, [el('button', { class: 'primary', id: 'to-instructions', text: 'Continue', onclick: function () { state.stage = 'instructions'; save(); instructions(); } })])
     ]);
   }
 
@@ -152,7 +142,8 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
           el('li', { text: 'The first asks for your own judgment on a scale from 1 to 7. There are no right or wrong answers. Give your honest judgment of the scenario as it is written.' }),
           el('li', { text: 'The second is a factual question about what the scenario says.' }),
           el('li', { text: 'Treat every scenario independently: judge each one as if it were the only one you had read, and use only what that scenario states.' }),
-          el('li', { text: 'You cannot go back to an earlier scenario, so take the time you need on each one.' })
+          el('li', { text: 'You cannot go back to an earlier scenario, so take the time you need on each one.' }),
+          el('li', { text: 'Please answer on your own: no AI tools, no searching, and no talking it over with anyone while you take part.' })
         ])
       ]),
       el('div', { class: 'actions' }, [el('button', { class: 'primary', id: 'start', text: 'Show the first scenario', onclick: function () { state.stage = 'items'; save(); item(); } })])
@@ -195,12 +186,30 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
   function wrap() {
     if (state.stage === 'done') return done();
+    function q(name, idx, text, opts) {
+      return el('fieldset', {}, [el('legend', { class: 'qtext', text: text }),
+        radios(name, opts, 'choice', function (v) { state.bg[idx] = v; save(); upd(); })]);
+    }
+    var go = el('button', { class: 'primary', id: 'get-code', disabled: '', text: 'Get my completion code', onclick: function () { state.stage = 'done'; save(); done(); } });
+    function upd() { go.disabled = !state.bg[3]; }
     show([
-      el('h1', { text: 'One last question' }),
-      el('div', { class: 'panel' }, [el('fieldset', {}, [el('legend', { class: 'qtext', text: 'Did any of the scenarios seem familiar from somewhere else, such as a course, a book or an article? (optional)' }),
-        radios('fam', [{ v: 1, t: 'No' }, { v: 2, t: 'One or two' }, { v: 3, t: 'Several' }], 'choice', function (v) { state.bg[2] = v; save(); })])]),
-      el('div', { class: 'actions' }, [el('button', { class: 'primary', id: 'get-code', text: 'Get my completion code', onclick: function () { state.stage = 'done'; save(); done(); } })])
+      el('h1', { text: 'A few questions about you' }),
+      el('div', { class: 'panel' }, [
+        q('fam', 2, 'Did any of the scenarios seem familiar from somewhere else, such as a philosophy course, a book or an article? (optional)',
+          [{ v: 1, t: 'No' }, { v: 2, t: 'One or two' }, { v: 3, t: 'Several' }]),
+        q('phil', 0, 'How much philosophy have you studied? (optional)',
+          [{ v: 1, t: 'None' }, { v: 2, t: 'One course' }, { v: 3, t: 'Two or more courses' }, { v: 4, t: 'A major, minor or degree in philosophy' }, { v: 5, t: 'Graduate study in philosophy' }]),
+        q('eng', 1, 'How well do you read English? (optional)',
+          [{ v: 1, t: 'It is my first language' }, { v: 2, t: 'Fluently' }, { v: 3, t: 'With some effort' }])
+      ]),
+      el('div', { class: 'panel' }, [
+        q('ai', 3, 'Did you use an AI tool, such as a chatbot, for any of your answers?',
+          [{ v: 1, t: 'No' }, { v: 2, t: 'For one or two scenarios' }, { v: 3, t: 'For more than two' }]),
+        el('p', { class: 'small', text: 'Please answer honestly. Your answer does not change anything you were promised for taking part.' })
+      ]),
+      el('div', { class: 'actions' }, [go])
     ]);
+    upd();
   }
 
   function done() {
@@ -218,8 +227,11 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
         el('p', { class: 'small', text: 'The code holds your answers and a random participant code. It does not hold your name or anything about your device. If you do not send it, nothing is recorded.' })]),
       el('div', { class: 'panel' }, [
         el('h2', { text: 'What this was for' }),
-        el('p', { text: 'Many of the scenarios were written by AI systems, in pairs that differ in one detail. You saw one version of each pair. The study tests whether people judge the two versions differently in the way the AI system predicted.' }),
-        el('p', { text: 'Please do not describe the scenarios to anyone who may still take part.' })
+        el('p', { text: 'Most of the scenarios were written by AI systems, in pairs that differ in one detail. You saw one version of each pair and other people saw the other, so comparing the two groups shows whether that detail changes people\u2019s judgments. The study tests whether the AI system that wrote each pair predicted how people would judge it. Some pairs are controls: adaptations of published findings, or pairs whose difference should not matter.' }),
+        el('p', { text: 'The scenarios are everyday on purpose and avoid philosophical terms, because the study is about how readers judge cases, not what they know about philosophy. The pairs were built around these questions:' }),
+        el('ul', {}, TOPICS.map(function (t) { return el('li', {}, [el('strong', { text: t.n + '. ' }), t.d]); })),
+        el('p', { text: 'Apart from the controls, famous thought experiments such as trolley cases were left out on purpose: people and AI systems who know them tend to answer from memory.' }),
+        el('p', { text: 'Please do not discuss the scenarios with anyone who may still take part. If you would like to hear the results, tell the person who invited you.' })
       ])
     ]);
   }
@@ -227,7 +239,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   function boot() {
     if ((location.hash || '') === '#reset') { try { localStorage.removeItem(KEY); } catch (e) {} }
     state = load() || fresh();
-    ({ intro: intro, background: background, instructions: instructions, items: item, wrap: wrap, done: done }[state.stage] || intro)();
+    ({ intro: intro, instructions: instructions, items: item, wrap: wrap, done: done }[state.stage] || intro)();
   }
   boot();
 })();
