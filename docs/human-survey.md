@@ -208,7 +208,7 @@ Made before any human data.
 ## Things only you can decide or do
 
 - **Confirm the bar** for using the model panel alone, before the data comes in.
-- **Ethics.** You chose the academic account (£107 for 40). Running the study through a university usually makes it that university's research, which may need its ethics office's approval before launch; your advisor can tell you.
+- **Ethics.** You chose the academic account (£107 for 40). Running the study through a university usually makes it that university's research, which may need its ethics office's approval before launch; your advisor can tell you. Paying out of your own pocket does not change that: the review is about the research and the participants, not who pays. An advisor's approval of the project is also not the ethics office's; the advisor is usually the faculty sponsor on the application. An anonymous, low-risk online survey like this one usually gets the lightest kind of review ("exempt"), often within a few weeks.
 - **On Prolific:** make the code form, create the study with Taskflow, and send me the form's link and the completion code.
 - **Ethics, more generally.** The survey collects no identifying information, is voluntary, is limited to adults, warns about content and explains itself at the end. Whether that is enough depends on where you work and who you recruit.
 
