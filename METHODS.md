@@ -140,7 +140,7 @@
     - **The review's point:** the analysis needs 8 retained ratings per version, and random forms miss that on some pair in 62% of panels with 24 retained people, 4.6% with 32 and 0.1% with 40. These were reproduced exactly in 60,000 simulations per row (`pipeline/survey_balance.py`, `reports/survey_balance_numbers.json`).
     - **Two per form:** the forms are exact complements, so every version starts at 20 ratings and any 12 whole-response exclusions keep 8. With 20% of people excluded at random, random forms miss on 7.1% of panels and two per form on 0.06%. This is coverage only, not power, and the exclusion rates are assumptions.
     - **A silent fallback was found and fixed:** links like `#f01?PROLIFIC_PID=…` and `?form=f01` used to open a random form. They now open the named one; checked in clean browser sessions.
-    - **Not verified:** that Prolific's Taskflow can give each link exactly two places for this study. The fallback is 20 two-place studies that exclude each other's participants.
+    - **Prolific's Taskflow** (academic accounts) takes a CSV of links with a number per link and refills returned places on the same link, per its help page read on 19 December. Not yet tried on a real study; the fallback is 20 two-place studies that exclude each other's participants.
 
 ## What the checks showed
 
