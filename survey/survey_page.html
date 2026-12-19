@@ -86,8 +86,12 @@ a.primary { display: inline-block; text-decoration: none; }
   function load() { try { var s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.pid && FORMS[s.form] && s.order) return s; } catch (e) {} return null; }
   function fresh() {
     var names = Object.keys(FORMS).sort();
-    var h = (location.hash || '').replace('#', '').toLowerCase();
-    var form = FORMS[h] ? h : names[rand(names.length)];
+    // a form named in the link (#f01, also when a platform appends ?PARAM=... after it, or ?form=f01) wins;
+    // otherwise one at random. Fixed per-link allocation relies on this not falling back silently.
+    var h = (location.hash || '').toLowerCase().match(/\bf\d\d\b/);
+    var q = (location.search || '').toLowerCase().match(/[?&]form=(f\d\d)\b/);
+    var want = h ? h[0] : (q ? q[1] : '');
+    var form = FORMS[want] ? want : names[rand(names.length)];
     var pid = ''; for (var i = 0; i < 8; i++) pid += ALPHA[rand(ALPHA.length)];
     return { pid: pid, form: form, order: shuffle(FORMS[form]), answers: [], bg: [0, 0, 0, 0], stage: 'intro' };
   }

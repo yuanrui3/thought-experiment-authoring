@@ -1,6 +1,6 @@
 # Human survey: how to run it and how it will be analysed
 
-Prepared on 15 November 2026 and brought up to date on 17 December. On 18 December the page was improved, the survey briefly moved to round 2c's pairs and came back to the pilot's for cost, and a version for Prolific was added. Nobody has taken it yet.
+Prepared on 15 November 2026 and brought up to date on 17 December. On 18 December the page was improved, the survey briefly moved to round 2c's pairs and came back to the pilot's for cost, and a version for Prolific was added. On 19 December the Prolific plan moved to a fixed two completes per form. Nobody has taken it yet.
 
 ## What it is for
 
@@ -50,17 +50,33 @@ The code holds the answers, time per scenario, the four background answers and a
 
 ## Running it on Prolific
 
-This is the plan: 40 people at Prolific's minimum pay.
+This is the plan: 40 people at Prolific's minimum pay, **two completes on each of the 20 forms**.
+
+**Why fixed, not random, forms** (19 December; `pipeline/survey_balance.py`, numbers in `reports/survey_balance_numbers.json`). The analysis needs 8 retained ratings on each version of every pair. The forms come in exact complements, so two completes per form give every version exactly 20 ratings, and any 12 whole-response exclusions still leave at least 8. With random forms, some pair misses the cutoff by chance. Share of 60,000 simulated panels in which at least one pair misses it:
+
+| Simulated panel | Random forms | Two per form |
+|---|---|---|
+| 40 completes, none excluded | 0.1% | 0% |
+| 40 completes, 10% excluded | 1.1% | 0% |
+| 40 completes, 20% excluded | 7.1% | 0.06% |
+| 40 completes, 30% excluded | 26% | 2.8% |
+| 40 completes, one form's people all lost, 10% of the rest excluded | 3.9% | 0% |
+| 24 retained, random forms | 62% | (not applicable) |
+
+This is a coverage check, not a power calculation, and the exclusion rates are assumptions. Completed responses always have every item (the page needs all of them to finish; early stoppers return the study and their place is refilled), so missing single answers cannot break the guarantee.
 
 1. **Decide the account type first** (see "Things only you can decide"). The academic rate needs an academic account.
 2. **Make the code form.** A one-question form (Google Forms or Microsoft Forms) with a long-answer box: "Paste your completion code". Turn off email collection and sign-in, so the form stays anonymous.
-3. **Create the study on Prolific.**
-   - Completion: a completion code. Prolific shows the code to use.
-   - Estimated time 20 minutes; pay £2.00 a person (£6 an hour, the minimum); 40 places.
+3. **Create the study on Prolific, with one link per form and two places each.**
+   - Each link is the page's link with a form at the end: `…#f01`, `…#f02`, … `…#f20`; 2 places each, 40 in all.
+   - Prolific's Taskflow is described as sending participants to several links with set numbers per link (academic accounts). **That is not yet verified for this study:** check it in the study setup.
+   - Fallback without Taskflow: 20 small studies (one per link, 2 places each), each excluding everyone who took an earlier one, so nobody does two forms. Same total cost.
+   - Completion: a completion code (the same for every link). Estimated time 20 minutes; pay £2.00 a person (£6 an hour, the minimum).
    - Filter on fluent English if you want, as the page asks about English but does not screen on it.
+   - A returned or timed-out place is refilled on the same link, so each form still ends with two completes.
 4. **Send me the form's link and Prolific's completion code** in this chat, never in a public place: anyone holding the code could claim payment. I put them in `private/panel.json` and build the Prolific version with `python3 pipeline/make_survey.py --panel-config private/panel.json`. It goes to `private/`, never to the repository.
 5. **Give Prolific the study link.** The page must open for anyone with the link, without an account. If the published page's Share menu can't do that, host the single file `private/survey_panel.html` on any static web host. Either way, keep the link out of public places: the completion code is in the page's source, as it is in every Prolific study that redirects back.
-6. **Preview it yourself, then launch.** The page assigns one of its 20 forms at random. With 40 people, each version of a pair gets roughly 16 to 24 ratings instead of exactly 20; the analysis copes with that.
+6. **Preview two complementary links yourself, each in a private browser window, then launch** (`f01`'s complement is `f02`; all pairs are listed in `reports/survey_balance_numbers.json`). The page takes the form from the link even when Prolific adds its own `?PROLIFIC_PID=…` parameters before or after it, and also reads `?form=f01`. Only a link with no valid form gets a random one. Checked in clean browser sessions on 19 December: every link form opened its intended form, and a reload resumed it with the answers kept.
 7. **Approve payments on Prolific.** I recommend paying everyone who comes back with the completion code. The exclusions below decide what enters the analysis, not who is paid.
 8. **When it closes,** export the form's answers, put the codes in `codes.txt`, and run the commands under "When codes come back".
 
@@ -156,6 +172,13 @@ The ingest-and-compare path was dry-run on invented participants on 15 November,
   - Consequence: if single delivery is closer to people on these pairs, that supports judging one scenario per call in future rounds (about $15 of API credit per two-panel round). Otherwise the batched subagents stay. Either way you decide, and no published score changes.
 - **After this run, not before:** re-set the size bins on the human data, and decide on harder factors.
 
+### Changes on 19 December
+
+Made before any human data, after an outside review of form balance.
+
+1. **The Prolific plan is now two completes per form** (40 in all), instead of one link with random forms. The coverage check above is `pipeline/survey_balance.py`.
+2. **The page reads the form from the link more robustly.** Before, `#f01?PROLIFIC_PID=…`, `#f01&…` and `?form=f01` all fell back to a random form without warning; now they open `f01`. Nothing else on the page changed.
+
 ### Changes on 18 December
 
 All made before any human data existed. The scenarios, and which version each form shows, are unchanged since 15 November.
@@ -193,7 +216,7 @@ Made before any human data.
 - Volunteers can take it twice; each attempt gets a new random code. On Prolific, one account can take a study only once.
 - The AI-use question relies on honesty. Very short times per scenario are the only other check.
 - The page's source contains both versions of every scenario and the closing explanation; the Prolific version's source also contains the completion code. A participant who goes looking can find them.
-- On Prolific, forms are assigned at random, so versions are only roughly balanced.
+- Balance relies on the per-form links. If they are set up as one plain link, forms fall back to random and the coverage shares above apply.
 - Participants who skip the code form after returning to Prolific are paid, but their answers are lost.
 - People judge 30 scenarios in one sitting, several on the same theme, as the batched model judges did. The delivery comparison therefore asks which model delivery matches people who also read in a batch.
 - Answers are tied to this exact set of scenarios. If the pair file changes, rebuild with `python3 pipeline/make_survey.py --vignettes FILE`; codes from the old survey are then no longer valid for the new one.
