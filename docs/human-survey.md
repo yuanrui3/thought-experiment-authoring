@@ -75,7 +75,7 @@ This is a coverage check, not a power calculation, and the exclusion rates are a
    - Completion: a completion code (the same for every link). Estimated time 20 minutes; pay £2.00 a person (£6 an hour, the minimum).
    - Filter on fluent English if you want, as the page asks about English but does not screen on it.
    - With Taskflow a returned place is refilled on the same link, so each form still ends with two completes.
-4. **Send me the form's link and Prolific's completion code** in this chat, never in a public place: anyone holding the code could claim payment. I put them in `private/panel.json` and build the Prolific version with `python3 pipeline/make_survey.py --panel-config private/panel.json`. It goes to `private/`, never to the repository. Once the page has its own link (step 5), I add it to `panel.json` as `"url"`, and the same command also writes `private/taskflow.csv`.
+4. **Send me the form's link, Prolific's completion code and the consent contacts** in this chat, never in a public place: anyone holding the code could claim payment. The consent screen of the Prolific version shows the pay, the investigators' contact and the ethics office's contact (with the study number once there is one); the build refuses to run without them, and they never enter the public files. I put them in `private/panel.json` and build the Prolific version with `python3 pipeline/make_survey.py --panel-config private/panel.json`. It goes to `private/`, never to the repository. Once the page has its own link (step 5), I add it to `panel.json` as `"url"`, and the same command also writes `private/taskflow.csv`.
 5. **Give Prolific the study link.** The page must open for anyone with the link, without an account. If the published page's Share menu can't do that, host the single file `private/survey_panel.html` on any static web host. Either way, keep the link out of public places: the completion code is in the page's source, as it is in every Prolific study that redirects back.
 6. **Preview two complementary links yourself, each in a private browser window, then launch** (`f01`'s complement is `f02`; all pairs are listed in `reports/survey_balance_numbers.json`). The page takes the form from the link even when Prolific adds its own `?PROLIFIC_PID=…` parameters before or after it, and also reads `?form=f01`. Only a link with no valid form gets a random one. Checked in clean browser sessions on 19 December: every link form opened its intended form, and a reload resumed it with the answers kept.
 7. **Approve payments on Prolific.** I recommend paying everyone who comes back with the completion code. The exclusions below decide what enters the analysis, not who is paid.
@@ -178,7 +178,8 @@ The ingest-and-compare path was dry-run on invented participants on 15 November,
 Made before any human data, after an outside review of form balance.
 
 1. **The Prolific plan is now two completes per form** (40 in all), instead of one link with random forms. The coverage check above is `pipeline/survey_balance.py`.
-2. **The page reads the form from the link more robustly.** Before, `#f01?PROLIFIC_PID=…`, `#f01&…` and `?form=f01` all fell back to a random form without warning; now they open `f01`. Nothing else on the page changed.
+2. **The consent screen gains contact lines.** The Prolific version states the pay and gives the investigators' and the ethics office's contacts, taken from `private/panel.json`; the volunteer version says to ask the person who invited you.
+3. **The page reads the form from the link more robustly.** Before, `#f01?PROLIFIC_PID=…`, `#f01&…` and `?form=f01` all fell back to a random form without warning; now they open `f01`. Nothing else on the page changed.
 
 ### Changes on 18 December
 

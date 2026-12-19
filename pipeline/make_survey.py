@@ -3,7 +3,10 @@
 
 Paid-panel build: python3 pipeline/make_survey.py --panel-config private/panel.json
   panel.json = {"form": "<URL of the form people paste their code into>", "cc": "<Prolific completion code>",
+                "pay": "<e.g. £2.00>", "researcher": "<investigators' names and contact email>",
+                "ethics": "<the ethics office's name, contact and study number>",
                 "url": "<optional: the hosted panel page's link, without a #form>"}.
+  pay, researcher and ethics are shown on the consent screen; they stay out of the public build.
   Writes private/survey_panel.html and private/survey_panel_page.html (git ignores private/), because a completion
   code in the public repository would let anyone claim payment. The public survey/ files stay the volunteer version.
   With "url", also writes private/taskflow.csv for Prolific's Taskflow: one row per form, link#fNN and 2 places.
@@ -36,8 +39,9 @@ doc = json.load(open(os.path.join(ROOT, args.vignettes), encoding="utf-8"))
 panel = None
 if args.panel_config:
     panel = json.load(open(args.panel_config, encoding="utf-8"))
-    assert {"form", "cc"} <= set(panel) <= {"form", "cc", "url"} and panel["form"].startswith("https://") and panel["cc"], \
-        "panel.json needs form (https URL) and cc, and may have url"
+    need = {"form", "cc", "pay", "researcher", "ethics"}
+    assert need <= set(panel) <= need | {"url"} and panel["form"].startswith("https://") and all(panel[k].strip() for k in need), \
+        "panel.json needs form (https URL), cc, pay, researcher and ethics, and may have url"
     panel_url = panel.pop("url", "")
     assert not panel_url or (panel_url.startswith("https://") and "#" not in panel_url), "url: https, no #form"
 pairs = doc["pairs"]

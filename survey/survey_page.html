@@ -72,7 +72,7 @@ a.primary { display: inline-block; text-decoration: none; }
   var N_ITEMS = 30;
   var MINUTES = 20;
   var TOPICS = [{"n": "Intention vs. accident", "d": "Whether a person brings about an outcome on purpose or by accident; the physical act and the outcome are held fixed."}, {"n": "Doing vs. allowing", "d": "Whether a person actively brings about an outcome or merely allows it when they could have prevented it; outcome, knowledge, motive and ease of acting otherwise are held fixed."}, {"n": "Knowledge vs. lucky true belief", "d": "Whether a true, well-supported belief is true in the normal way or only by luck; the belief, its truth and the evidence as the person sees it are held fixed."}, {"n": "Moral luck (outcome luck)", "d": "Whether one and the same choice, made with the same knowledge and risk, happens to turn out harmlessly or harmfully for reasons outside the person's control."}, {"n": "Norm violation and causal judgment", "d": "Whether a person's contribution to an outcome broke a rule or was permitted, with the physical contribution held fixed; the judgment is how much that person caused the outcome."}];
-  var PANEL = null;   // paid-panel build only: {form: code form URL, cc: platform completion code}
+  var PANEL = null;   // paid-panel build only: {form, cc, pay, researcher, ethics} (see make_survey.py)
   var ALPHA = 'abcdefghjkmnpqrstuvwxyz23456789';
   var KEY = 'everyday-judgments-v2';
   var app = document.getElementById('app');
@@ -134,7 +134,10 @@ a.primary { display: inline-block; text-decoration: none; }
           el('li', { text: 'Some scenarios describe accidents, injuries or deaths.' }),
           el('li', { text: 'Taking part is voluntary. Please take part only if you are 18 or older.' }),
           el('li', { text: 'No name, email or account information is collected. Your answers stay in this browser. At the end there are a few short questions about you, and you get a completion code that holds your answers and a random participant code. ' + (PANEL ? 'You then paste it into a short form and return to Prolific.' : 'You choose whether to send it to the person who invited you.') }),
-          el('li', { text: 'Results may be published in summary form. Nothing in them can identify you.' })
+          el('li', { text: 'Results may be published in summary form. Nothing in them can identify you.' }),
+          PANEL ? el('li', { text: 'You are paid ' + PANEL.pay + ' through Prolific when you finish and submit your code.' }) : null,
+          el('li', { text: PANEL ? 'Questions about the study: ' + PANEL.researcher + '. Questions about your rights as a participant: ' + PANEL.ethics + '.'
+                                 : 'Questions about the study: ask the person who invited you.' })
         ]),
         el('div', { class: 'check' }, [box, el('label', { for: 'consent', text: 'I am 18 or older and I agree to take part.' })])
       ]),
