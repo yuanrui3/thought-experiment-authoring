@@ -2,9 +2,11 @@
 """Build the human survey (protocol survey-v2, 18 December 2026) from a pair file: the pilot's by default.
 
 Paid-panel build: python3 pipeline/make_survey.py --panel-config private/panel.json
-  panel.json = {"form": "<URL of the form people paste their code into>", "cc": "<Prolific completion code>"}.
+  panel.json = {"form": "<URL of the form people paste their code into>", "cc": "<Prolific completion code>",
+                "url": "<optional: the hosted panel page's link, without a #form>"}.
   Writes private/survey_panel.html and private/survey_panel_page.html (git ignores private/), because a completion
   code in the public repository would let anyone claim payment. The public survey/ files stay the volunteer version.
+  With "url", also writes private/taskflow.csv for Prolific's Taskflow: one row per form, link#fNN and 2 places.
 
 
 Writes:
@@ -34,7 +36,10 @@ doc = json.load(open(os.path.join(ROOT, args.vignettes), encoding="utf-8"))
 panel = None
 if args.panel_config:
     panel = json.load(open(args.panel_config, encoding="utf-8"))
-    assert set(panel) == {"form", "cc"} and panel["form"].startswith("https://") and panel["cc"], "panel.json needs form (https URL) and cc"
+    assert {"form", "cc"} <= set(panel) <= {"form", "cc", "url"} and panel["form"].startswith("https://") and panel["cc"], \
+        "panel.json needs form (https URL) and cc, and may have url"
+    panel_url = panel.pop("url", "")
+    assert not panel_url or (panel_url.startswith("https://") and "#" not in panel_url), "url: https, no #form"
 pairs = doc["pairs"]
 rng = random.Random(args.seed)
 
@@ -92,6 +97,11 @@ full = ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
         '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
         '</head>\n<body>\n' + page + "\n</body>\n</html>\n")
 open(os.path.join(outdir, stem + ".html"), "w", encoding="utf-8").write(full)
+if panel and panel_url:
+    # Two completed places per form: the forms are exact complements, so every version gets 20 (pipeline/survey_balance.py).
+    with open(os.path.join(outdir, "taskflow.csv"), "w", encoding="utf-8") as f:
+        f.writelines("%s#%s,2\n" % (panel_url, name) for name in sorted(forms))
+    print("taskflow: %d links x 2 places written to private/taskflow.csv" % len(forms))
 leak = [w for w in ("pair_id", "au_", "cc_", "nc_", "A_higher", "B_higher", "factor_id", "correct") if w in page]
 print("survey%s: %d items, %d forms, %d KB, written to %s | words that would leak the design: %s" % (
     " (paid panel)" if panel else "", len(items), len(forms), len(full) // 1024, os.path.relpath(outdir, ROOT), leak or "none"))

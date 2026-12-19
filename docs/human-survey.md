@@ -65,17 +65,17 @@ This is the plan: 40 people at Prolific's minimum pay, **two completes on each o
 
 This is a coverage check, not a power calculation, and the exclusion rates are assumptions. Completed responses always have every item (the page needs all of them to finish; early stoppers return the study and their place is refilled), so missing single answers cannot break the guarantee.
 
-1. **Decide the account type first** (see "Things only you can decide"). The academic rate needs an academic account.
+1. **Account: academic** (decided 19 December). £107 for 40 at the minimum pay, and it is the account type that offers Taskflow. Check whether your institution's ethics office needs to approve the study first (see "Things only you can decide").
 2. **Make the code form.** A one-question form (Google Forms or Microsoft Forms) with a long-answer box: "Paste your completion code". Turn off email collection and sign-in, so the form stays anonymous.
 3. **Create the study on Prolific, with one link per form and two places each.**
    - Each link is the page's link with a form at the end: `…#f01`, `…#f02`, … `…#f20`; 2 places each, 40 in all.
-   - Use **Taskflow** (academic accounts): under Data collection type pick Taskflow and upload a CSV with 20 rows, the link in column A and `2` in column B. Prolific's help page (read 19 December) says column B sets the number per link, and a returned task is given to another participant on the same link. It also says Taskflow does not work with representative or quota samples or in-study screening; ordinary filters are fine.
+   - Use **Taskflow**: under Data collection type pick Taskflow and upload `private/taskflow.csv` (step 4 writes it: 20 rows, the link in column A and `2` in column B). Prolific's help page (read 19 December) says column B sets the number per link, and a returned task is given to another participant on the same link. It also says Taskflow does not work with representative or quota samples or in-study screening; ordinary filters are fine.
    - Prolific adds its own parameters to each link. The page copes with that, but the claude.ai host may not pass on anything beyond a plain `#f01`; if Prolific lets you, turn its URL parameters off (the page does not record them), and check in step 6.
    - Fallback on a standard account: 20 small studies (one per link, 2 places each), each excluding everyone who took an earlier one, so nobody does two forms. Same total cost, but the academic rate is the cheaper one anyway.
    - Completion: a completion code (the same for every link). Estimated time 20 minutes; pay £2.00 a person (£6 an hour, the minimum).
    - Filter on fluent English if you want, as the page asks about English but does not screen on it.
    - With Taskflow a returned place is refilled on the same link, so each form still ends with two completes.
-4. **Send me the form's link and Prolific's completion code** in this chat, never in a public place: anyone holding the code could claim payment. I put them in `private/panel.json` and build the Prolific version with `python3 pipeline/make_survey.py --panel-config private/panel.json`. It goes to `private/`, never to the repository.
+4. **Send me the form's link and Prolific's completion code** in this chat, never in a public place: anyone holding the code could claim payment. I put them in `private/panel.json` and build the Prolific version with `python3 pipeline/make_survey.py --panel-config private/panel.json`. It goes to `private/`, never to the repository. Once the page has its own link (step 5), I add it to `panel.json` as `"url"`, and the same command also writes `private/taskflow.csv`.
 5. **Give Prolific the study link.** The page must open for anyone with the link, without an account. If the published page's Share menu can't do that, host the single file `private/survey_panel.html` on any static web host. Either way, keep the link out of public places: the completion code is in the page's source, as it is in every Prolific study that redirects back.
 6. **Preview two complementary links yourself, each in a private browser window, then launch** (`f01`'s complement is `f02`; all pairs are listed in `reports/survey_balance_numbers.json`). The page takes the form from the link even when Prolific adds its own `?PROLIFIC_PID=…` parameters before or after it, and also reads `?form=f01`. Only a link with no valid form gets a random one. Checked in clean browser sessions on 19 December: every link form opened its intended form, and a reload resumed it with the answers kept.
 7. **Approve payments on Prolific.** I recommend paying everyone who comes back with the completion code. The exclusions below decide what enters the analysis, not who is paid.
@@ -208,8 +208,8 @@ Made before any human data.
 ## Things only you can decide or do
 
 - **Confirm the bar** for using the model panel alone, before the data comes in.
-- **The account type, and ethics.** The academic rate (£107 for 40) needs an academic account. Running the study through a university usually makes it that university's research, which may need its ethics office's approval before launch; your advisor can tell you. A standard account costs £114 for 40.
-- **On Prolific:** make the code form, create the study, and send me the form's link and the completion code.
+- **Ethics.** You chose the academic account (£107 for 40). Running the study through a university usually makes it that university's research, which may need its ethics office's approval before launch; your advisor can tell you.
+- **On Prolific:** make the code form, create the study with Taskflow, and send me the form's link and the completion code.
 - **Ethics, more generally.** The survey collects no identifying information, is voluntary, is limited to adults, warns about content and explains itself at the end. Whether that is enough depends on where you work and who you recruit.
 
 ## Known limits of this survey
